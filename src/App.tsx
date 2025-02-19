@@ -1,10 +1,12 @@
 import "./App.css";
-import Text from "./atoms/text/Text";
+// import Headings from "./atoms/headings/Headings";
+import Login from "./pages/login/Login";
 
 function App() {
     return (
         <>
-            <Text type="heading" content="Hello World" />
+            {/* <Headings type="h1" content="Hello World" /> */}
+            <Login />
         </>
     );
 }
