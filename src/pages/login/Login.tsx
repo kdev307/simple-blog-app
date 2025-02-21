@@ -3,8 +3,13 @@ import SubmitButton from "../../atoms/buttons/SubmitButton";
 import Headings from "../../atoms/headings/Headings";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
+// import { Link } from "react-router-dom";
 
-function Login() {
+interface LoginProps {
+    handleLogin: () => void;
+}
+
+function Login({ handleLogin }: LoginProps) {
     const dummyUserData = [
         {
             email: "john.doe@example.com",
@@ -59,41 +64,54 @@ function Login() {
         } else {
             alert(`Email: ${email} and ${password}`);
         }
+        handleLogin();
         setEmail("");
         setPassword("");
     };
 
     return (
         <>
-            <Headings type="h1" content="Login Form" />
-            <div>
-                <Labels text="Email" htmlFor="email" />
-                <br />
-                <Inputs
-                    type="email"
-                    placeholder="john.doe@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+            <div className="w-xl mx-auto my-20 p-6 bg-white shadow-lg rounded-lg">
+                <Headings
+                    type="h1"
+                    content="Login"
+                    classname="font-bold text-5xl m-4 p-4"
                 />
-                <br />
-                <br />
+                <form>
+                    <Labels text="Email" htmlFor="email" />
+                    <br />
+                    <Inputs
+                        type="email"
+                        placeholder="john.doe@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
+                    <br />
+                    <br />
 
-                <Labels text="Password" htmlFor="password" />
-                <br />
-                <Inputs
-                    type="password"
-                    placeholder="Enter your password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                />
-                <br />
-                <br />
+                    <Labels text="Password" htmlFor="password" />
+                    <br />
+                    <Inputs
+                        type="password"
+                        placeholder="Enter your password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
+                    <br />
+                    <br />
 
-                <SubmitButton
-                    value="Login"
-                    type="submit"
-                    onClick={handleSubmit}
-                />
+                    <SubmitButton
+                        value="Login"
+                        type="submit"
+                        onClick={handleSubmit}
+                    />
+                </form>
+            </div>
+            <div className="w-xl mx-auto p-6 my-10 bg-white shadow-lg rounded-lg">
+                <p className="text-2xl">
+                    Don't have an account ?
+                    {/* <Link to="/login">Log In</Link> */}
+                </p>
             </div>
         </>
     );
