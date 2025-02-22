@@ -9,10 +9,10 @@ interface HeaderProps {
 
 function Header({ isLoggedIn, handleLogout }: HeaderProps) {
     return (
-        <div className="px-4 py-2 flex items-center justify-between">
+        <div className="px-6 py-3 flex items-center justify-between shadow-lg shadow-[#d1a6a1]">
             <Logo />
             {isLoggedIn && (
-                <ul className="flex items-center justify-center gap-8">
+                <ul className=" px-4 flex items-center justify-center gap-24 text-3xl font-medium">
                     <li>
                         <Link to="/">Home</Link>
                     </li>
@@ -27,8 +27,12 @@ function Header({ isLoggedIn, handleLogout }: HeaderProps) {
             <div className="flex items-center justify-center gap-8">
                 {!isLoggedIn ? (
                     <>
-                        <Buttons content="Log In" />
-                        <Buttons content="Sign Up" />
+                        <Link to="/login">
+                            <Buttons content="Log In" />
+                        </Link>
+                        <Link to="/register">
+                            <Buttons content="Sign Up" />
+                        </Link>
                     </>
                 ) : (
                     <Buttons content="Log Out" onClick={handleLogout} />

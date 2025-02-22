@@ -15,7 +15,7 @@ function Inputs({ type, placeholder, value, onChange }: InputProps) {
             value={value}
             onChange={onChange}
             required
-            className="w-full p-4 text-2xl box-border border rounded-md border-[#222] text-[#000] placeholder:-[#222] placeholder:text-xl placeholder-opacity-50 bg-[#eee]"
+            className="w-full p-4 text-xl box-border border rounded-md border-[#222] text-[#000] placeholder:-[#222] placeholder:text-xl placeholder-opacity-50 bg-[#fff]"
         />
     );
 }

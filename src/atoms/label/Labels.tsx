@@ -7,7 +7,7 @@ function Labels({ text, htmlFor }: LabelsProps) {
     return (
         <label
             htmlFor={htmlFor}
-            className="text-[1.8rem] font-semibold text-[#014210]"
+            className="text-[1.8rem] font-semibold text-[#333] text-left"
         >
             {text}
         </label>

@@ -3,7 +3,7 @@ import SubmitButton from "../../atoms/buttons/SubmitButton";
 import Headings from "../../atoms/headings/Headings";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
-// import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 interface LoginProps {
     handleLogin: () => void;
@@ -71,11 +71,11 @@ function Login({ handleLogin }: LoginProps) {
 
     return (
         <>
-            <div className="w-xl mx-auto my-20 p-6 bg-white shadow-lg rounded-lg">
+            <div className="w-xl mx-auto mt-30 p-6 bg-[#fffff0] shadow-lg rounded-lg">
                 <Headings
                     type="h1"
                     content="Login"
-                    classname="font-bold text-5xl m-4 p-4"
+                    classname="font-bold text-5xl m-4 p-4 text-center text-[#333]"
                 />
                 <form>
                     <Labels text="Email" htmlFor="email" />
@@ -107,10 +107,12 @@ function Login({ handleLogin }: LoginProps) {
                     />
                 </form>
             </div>
-            <div className="w-xl mx-auto p-6 my-10 bg-white shadow-lg rounded-lg">
-                <p className="text-2xl">
-                    Don't have an account ?
-                    {/* <Link to="/login">Log In</Link> */}
+            <div className="w-xl mx-auto p-6 my-12 bg-[#fffff0]  shadow-lg rounded-lg">
+                <p className="text-2xl text-center">
+                    Don't have an account ?{" "}
+                    <Link to="/register" className="font-semibold">
+                        Register
+                    </Link>
                 </p>
             </div>
         </>

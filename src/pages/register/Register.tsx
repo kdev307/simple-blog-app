@@ -16,66 +16,88 @@ function Register() {
     const handleSubmit = () => {};
 
     return (
-        <div className="w-xl mx-auto my-36 p-6 bg-white shadow-lg rounded-lg">
-            <Headings
-                type="h2"
-                content="Register"
-                classname="font-bold text-5xl m-4 p-4"
-            />
+        <>
+            <div className="w-xl mx-auto mt-30 p-6 bg-[#fffff0] shadow-lg rounded-lg">
+                <Headings
+                    type="h2"
+                    content="Register"
+                    classname="font-bold text-5xl m-4 p-4 text-center text-[#333]"
+                />
 
-            <form
+                <form
                 // onSubmit={handleSubmit}
-                className="w-full flex flex-col items-center justify-center gap-4 py-6 px-12"
-            >
-                <Labels text="First Name" htmlFor="firstName" />
-                <Inputs
-                    type="text"
-                    placeholder="John"
-                    value={firstName}
-                    onChange={(e) => setFirstName(e.target.value)}
-                />
+                // className="w-full flex flex-col items-center justify-center gap-4 py-6 px-12"
+                >
+                    <Labels text="First Name" htmlFor="firstName" />
+                    <br />
+                    <Inputs
+                        type="text"
+                        placeholder="John"
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                    />
+                    <br />
+                    <br />
 
-                <Labels text="Last Name" htmlFor="lastName" />
-                <Inputs
-                    type="text"
-                    placeholder="Doe"
-                    value={lastName}
-                    onChange={(e) => setLastName(e.target.value)}
-                />
+                    <Labels text="Last Name" htmlFor="lastName" />
+                    <br />
+                    <Inputs
+                        type="text"
+                        placeholder="Doe"
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                    />
+                    <br />
+                    <br />
 
-                <Labels text="Email" htmlFor="email" />
-                <Inputs
-                    type="email"
-                    placeholder="john.doe@example.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                />
+                    <Labels text="Email" htmlFor="email" />
+                    <br />
+                    <Inputs
+                        type="email"
+                        placeholder="john.doe@example.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
+                    <br />
+                    <br />
 
-                <Labels text="Password" htmlFor="password" />
-                <Inputs
-                    type="password"
-                    placeholder="Enter password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                />
+                    <Labels text="Password" htmlFor="password" />
+                    <br />
+                    <Inputs
+                        type="password"
+                        placeholder="Enter password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
+                    <br />
+                    <br />
 
-                <Labels text="Confirm Password" htmlFor="confirmPassword" />
-                <Inputs
-                    type="password"
-                    placeholder="Re-enter password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                />
-                <SubmitButton
-                    value="Register"
-                    type="submit"
-                    onClick={handleSubmit}
-                />
-            </form>
-            <p className="text-2xl">
-                Already have an account ?{/* <Link to="/login">Log In</Link> */}
-            </p>
-        </div>
+                    <Labels text="Confirm Password" htmlFor="confirmPassword" />
+                    <br />
+                    <Inputs
+                        type="password"
+                        placeholder="Re-enter password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                    />
+                    <br />
+                    <br />
+                    <SubmitButton
+                        value="Register"
+                        type="submit"
+                        onClick={handleSubmit}
+                    />
+                </form>
+            </div>
+            <div className="w-xl mx-auto p-6 my-12 bg-[#fffff0]  shadow-lg rounded-lg">
+                <p className="text-2xl text-center">
+                    Already have an account ?{" "}
+                    <Link to="/login" className="font-semibold">
+                        Log In
+                    </Link>
+                </p>
+            </div>
+        </>
     );
 }
 
