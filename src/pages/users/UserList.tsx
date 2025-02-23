@@ -45,11 +45,17 @@ function UserCard({ user }: UserCardProps) {
                     <Text
                         type="pre"
                         content={`Total Posts: ${user.totalPosts}`}
+                        className="text-2xl"
                     />
-                    <Text type="pre" content={`Followers: ${user.followers}`} />
+                    <Text
+                        type="pre"
+                        content={`Followers: ${user.followers}`}
+                        className="text-2xl"
+                    />
                     <Text
                         type="pre"
                         content={`Followings: ${user.following}`}
+                        className="text-2xl"
                     />
                 </div>
             </div>

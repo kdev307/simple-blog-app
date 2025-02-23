@@ -3,17 +3,16 @@ import SubmitButton from "../../atoms/buttons/SubmitButton";
 import Headings from "../../atoms/headings/Headings";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import dummyUserData from "../../users.json";
+import useAuth from "../../hooks/useAuth";
 
-interface LoginProps {
-    handleLogin: () => void;
-}
-
-function Login({ handleLogin }: LoginProps) {
+function Login() {
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
     // const [error, setError] = useState<string>("");
+    const { login } = useAuth();
+    const navigate = useNavigate();
 
     const validateUser = (email: string, password: string) => {
         if (!email || !password) {
@@ -41,17 +40,18 @@ function Login({ handleLogin }: LoginProps) {
             return "Invalid Password";
         }
 
-        return "";
+        return user;
     };
 
     const handleSubmit = () => {
-        const error = validateUser(email, password);
-        if (error) {
-            alert(error);
+        const user = validateUser(email, password);
+        if (typeof user === "string") {
+            alert(user);
         } else {
             alert(`Email: ${email} and ${password}`);
+            login();
+            navigate("/");
         }
-        handleLogin();
         setEmail("");
         setPassword("");
     };

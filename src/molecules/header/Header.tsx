@@ -1,13 +1,10 @@
 import { Link } from "react-router-dom";
 import Buttons from "../../atoms/buttons/Buttons";
 import Logo from "../../atoms/logo/Logo";
+import useAuth from "../../hooks/useAuth";
 
-interface HeaderProps {
-    isLoggedIn: boolean;
-    handleLogout: () => void;
-}
-
-function Header({ isLoggedIn, handleLogout }: HeaderProps) {
+function Header() {
+    const { isLoggedIn, logout } = useAuth();
     return (
         <div className="px-6 py-3 flex items-center justify-between shadow-lg shadow-[#d1a6a1]">
             <Logo />
@@ -35,7 +32,7 @@ function Header({ isLoggedIn, handleLogout }: HeaderProps) {
                         </Link>
                     </>
                 ) : (
-                    <Buttons content="Log Out" onClick={handleLogout} />
+                    <Buttons content="Log Out" onClick={logout} />
                 )}
             </div>
         </div>
