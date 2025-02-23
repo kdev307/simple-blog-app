@@ -4,26 +4,13 @@ import Headings from "../../atoms/headings/Headings";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
 import { Link } from "react-router-dom";
+import dummyUserData from "../../users.json";
 
 interface LoginProps {
     handleLogin: () => void;
 }
 
 function Login({ handleLogin }: LoginProps) {
-    const dummyUserData = [
-        {
-            email: "john.doe@example.com",
-            password: "Abcd1234!@#$",
-        },
-        {
-            email: "jane.doe@example.com",
-            password: "Test1234!@#$",
-        },
-        {
-            email: "jatin.doe@example.com",
-            password: "1234!@#$",
-        },
-    ];
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
     // const [error, setError] = useState<string>("");

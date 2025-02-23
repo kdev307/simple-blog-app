@@ -8,7 +8,7 @@ interface PublicProps {
 
 function PrivateRoutes({ isLoggedIn, children }: PublicProps) {
     if (isLoggedIn) {
-        return <Navigate to="/login" />;
+        return <Navigate to="/" />;
     }
     return children;
 }

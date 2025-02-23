@@ -1,0 +1,170 @@
+[
+    {
+        "email": "john.doe@example.com",
+        "password": "Abcd1234!@#$",
+        "firstName": "John",
+        "lastName": "Doe",
+        "username": "johndoe",
+        "age": 30,
+        "gender": "Male",
+        "bio": "Tech enthusiast and avid blogger. I write about the latest in technology, gadgets, and software.",
+        "profilePicture": "https://i.pravatar.cc/1000/u=433844",
+        "socialLinks": {
+            "twitter": "https://twitter.com/johndoe",
+            "facebook": "https://facebook.com/johndoe",
+            "instagram": "https://instagram.com/johndoe"
+        },
+        "totalPosts": 25,
+        "followers": 1500,
+        "following": 180,
+        "subscriptionPlan": "Premium",
+        "lastLogin": "2025-02-20T14:32:00Z"
+    },
+    {
+        "email": "jane.doe@example.com",
+        "password": "Test1234!@#$",
+        "firstName": "Jane",
+        "lastName": "Doe",
+        "username": "janedoe",
+        "age": 28,
+        "gender": "Female",
+        "bio": "Passionate writer and traveler. My blog covers everything from travel tips to personal experiences.",
+        "profilePicture": "https://i.pravatar.cc/1000/u=433847",
+        "socialLinks": {
+            "twitter": "https://twitter.com/janedoe",
+            "facebook": "https://facebook.com/janedoe",
+            "instagram": "https://instagram.com/janedoe"
+        },
+        "totalPosts": 15,
+        "followers": 1200,
+        "following": 250,
+        "subscriptionPlan": "Basic",
+        "lastLogin": "2025-02-21T09:15:00Z"
+    },
+    {
+        "email": "joe.doe@example.com",
+        "password": "1234!@#$",
+        "firstName": "Joe",
+        "lastName": "Doe",
+        "username": "joe",
+        "age": 25,
+        "gender": "Male",
+        "bio": "A budding writer with a love for storytelling. I write articles about gaming and pop culture.",
+        "profilePicture": "https://i.pravatar.cc/1000/u=433849",
+        "socialLinks": {
+            "twitter": "https://twitter.com/jatindoe",
+            "facebook": "https://facebook.com/jatindoe",
+            "instagram": "https://instagram.com/jatindoe"
+        },
+        "totalPosts": 5,
+        "followers": 500,
+        "following": 120,
+        "subscriptionPlan": "Standard",
+        "lastLogin": "2025-02-22T16:47:00Z"
+    },
+    {
+        "email": "alice.smith@example.com",
+        "password": "Alice1234!@#",
+        "firstName": "Alice",
+        "lastName": "Smith",
+        "username": "alicesmith",
+        "age": 32,
+        "gender": "Female",
+        "bio": "Food and lifestyle blogger. Sharing recipes, cooking tips, and my adventures in the kitchen.",
+        "profilePicture": "https://i.pravatar.cc/1000/u=433840",
+        "socialLinks": {
+            "twitter": "https://twitter.com/alicesmith",
+            "facebook": "https://facebook.com/alicesmith",
+            "instagram": "https://instagram.com/alicesmith"
+        },
+        "totalPosts": 50,
+        "followers": 2200,
+        "following": 400,
+        "subscriptionPlan": "Premium",
+        "lastLogin": "2025-02-19T12:10:00Z"
+    },
+    {
+        "email": "bob.jones@example.com",
+        "password": "Bob1234!@#$",
+        "firstName": "Bob",
+        "lastName": "Jones",
+        "username": "bobjones",
+        "age": 45,
+        "gender": "Male",
+        "bio": "Veteran blogger who writes about politics, current events, and social issues.",
+        "profilePicture": "https://i.pravatar.cc/1000/u=433867",
+        "socialLinks": {
+            "twitter": "https://twitter.com/bobjones",
+            "facebook": "https://facebook.com/bobjones",
+            "instagram": "https://instagram.com/bobjones"
+        },
+        "totalPosts": 150,
+        "followers": 5000,
+        "following": 300,
+        "subscriptionPlan": "Basic",
+        "lastLogin": "2025-02-18T08:05:00Z"
+    },
+    {
+        "email": "emily.brown@example.com",
+        "password": "Em1234!@#$",
+        "firstName": "Emily",
+        "lastName": "Brown",
+        "username": "emilybrown",
+        "age": 40,
+        "gender": "Female",
+        "bio": "Lifestyle and health blogger. Focused on fitness, well-being, and mindful living.",
+        "profilePicture": "https://i.pravatar.cc/1000/u=433845",
+        "socialLinks": {
+            "twitter": "https://twitter.com/emilybrown",
+            "facebook": "https://facebook.com/emilybrown",
+            "instagram": "https://instagram.com/emilybrown"
+        },
+        "totalPosts": 30,
+        "followers": 1800,
+        "following": 250,
+        "subscriptionPlan": "Standard",
+        "lastLogin": "2025-02-20T17:30:00Z"
+    },
+    {
+        "email": "david.green@example.com",
+        "password": "David1234!@#$",
+        "firstName": "David",
+        "lastName": "Green",
+        "username": "davidgreen",
+        "age": 35,
+        "gender": "Male",
+        "bio": "Sports enthusiast and commentator. I write about various sports including basketball and soccer.",
+        "profilePicture": "https://i.pravatar.cc/1000/u=433842",
+        "socialLinks": {
+            "twitter": "https://twitter.com/davidgreen",
+            "facebook": "https://facebook.com/davidgreen",
+            "instagram": "https://instagram.com/davidgreen"
+        },
+        "totalPosts": 80,
+        "followers": 3000,
+        "following": 450,
+        "subscriptionPlan": "Premium",
+        "lastLogin": "2025-02-22T10:25:00Z"
+    },
+    {
+        "email": "lisa.white@example.com",
+        "password": "Lisa1234!@#$",
+        "firstName": "Lisa",
+        "lastName": "White",
+        "username": "lisawhite",
+        "age": 29,
+        "gender": "Female",
+        "bio": "Fashion and beauty blogger. Follow me for daily fashion tips, makeup tutorials, and more!",
+        "profilePicture": "https://i.pravatar.cc/1000/u=433850",
+        "socialLinks": {
+            "twitter": "https://twitter.com/lisawhite",
+            "facebook": "https://facebook.com/lisawhite",
+            "instagram": "https://instagram.com/lisawhite"
+        },
+        "totalPosts": 60,
+        "followers": 2500,
+        "following": 320,
+        "subscriptionPlan": "Basic",
+        "lastLogin": "2025-02-23T11:00:00Z"
+    }
+]
