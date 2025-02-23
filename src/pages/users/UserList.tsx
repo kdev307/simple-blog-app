@@ -1,8 +1,10 @@
+import { Link } from "react-router-dom";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
 import dummyUserData from "../../users.json";
 
 interface User {
+    id: number;
     firstName: string;
     lastName: string;
     username: string;
@@ -32,11 +34,13 @@ function UserCard({ user }: UserCardProps) {
     return (
         <div className="flex flex-col gap-8 border-2 p-12 rounded-lg border-[#8b6f4e]">
             <div className="flex items-center justify-between px-4">
-                <img
-                    src={user.profilePicture}
-                    alt={`${user.firstName} ${user.lastName}`}
-                    className="w-60 rounded-[50%]"
-                />
+                <Link to={`/user/${user.id}`}>
+                    <img
+                        src={user.profilePicture}
+                        alt={`${user.firstName} ${user.lastName}`}
+                        className="w-60 rounded-[50%]"
+                    />
+                </Link>
                 <div className="flex flex-col items-start justify-start gap-12">
                     <Text
                         type="pre"
@@ -49,11 +53,13 @@ function UserCard({ user }: UserCardProps) {
                     />
                 </div>
             </div>
-            <Headings
-                type="h3"
-                content={`${user.firstName + " " + user.lastName}`}
-                classname="text-3xl font-extrabold"
-            />
+            <Link to={`/user/${user.id}`}>
+                <Headings
+                    type="h3"
+                    content={`${user.firstName + " " + user.lastName}`}
+                    classname="text-3xl font-extrabold"
+                />
+            </Link>
 
             <Text type="para" content={user.bio} />
         </div>

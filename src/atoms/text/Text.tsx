@@ -1,14 +1,15 @@
 type TextProp = {
     type?: string;
     content: string;
+    className?: string;
 };
 
-function Text(props: TextProp) {
-    if (props.type === "para")
-        return <p className="text-2xl font-medium">{props.content}</p>;
-    else if (props.type === "pre")
-        return <pre className="text-xl font-bold">{props.content}</pre>;
-    // return <p>{props.content}</p>;
+function Text({ type, content, className }: TextProp) {
+    if (type === "para")
+        return <p className={`text-2xl font-medium ${className}`}>{content}</p>;
+    else if (type === "pre")
+        return <pre className={`font-bold ${className}`}>{content}</pre>;
+    // return <p>{content}</p>;
 }
 
 export default Text;

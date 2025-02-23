@@ -1,5 +1,6 @@
 [
     {
+        "id": 1,
         "title": "The Future of Artificial Intelligence",
         "author": "John Doe",
         "datePublished": "2025-02-20T10:30:00Z",
@@ -33,6 +34,7 @@
         "likes": 350
     },
     {
+        "id": 2,
         "title": "Exploring the Best Destinations in Europe",
         "author": "Jane Doe",
         "datePublished": "2025-02-21T15:45:00Z",
@@ -66,6 +68,7 @@
         "likes": 220
     },
     {
+        "id": 3,
         "title": "A Beginner's Guide to Yoga and Meditation",
         "author": "Emily Brown",
         "datePublished": "2025-02-22T08:00:00Z",
@@ -99,6 +102,7 @@
         "likes": 420
     },
     {
+        "id": 4,
         "title": "10 Tips for Achieving Financial Freedom",
         "author": "David Green",
         "datePublished": "2025-02-22T12:00:00Z",
@@ -131,6 +135,7 @@
         "likes": 150
     },
     {
+        "id": 5,
         "title": "The Ultimate Guide to Sustainable Living",
         "author": "Lisa White",
         "datePublished": "2025-02-22T17:30:00Z",

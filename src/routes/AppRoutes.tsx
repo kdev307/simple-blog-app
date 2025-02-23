@@ -5,6 +5,8 @@ import PrivateRoutes from "./PrivateRoutes";
 import Register from "../pages/register/Register";
 import UserList from "../pages/users/UserList";
 import BlogList from "../pages/blogs/BlogList";
+import UserDetails from "../pages/user-details/UserDetails";
+import BlogDetails from "../pages/blog-details/BlogDetails";
 
 interface AppRoutesProps {
     isLoggedIn: boolean;
@@ -40,9 +42,25 @@ function AppRoutes({ isLoggedIn, handleLogin }: AppRoutesProps) {
                 }
             />
             <Route
+                path="/user/:id"
+                element={
+                    <PrivateRoutes isLoggedIn={isLoggedIn}>
+                        <UserDetails />
+                    </PrivateRoutes>
+                }
+            />
+            <Route
                 path="/"
                 element={
                     isLoggedIn ? <Navigate to="/" /> : <Navigate to="/login" />
+                }
+            />
+            <Route
+                path="/blog/:id"
+                element={
+                    <PrivateRoutes isLoggedIn={isLoggedIn}>
+                        <BlogDetails />
+                    </PrivateRoutes>
                 }
             />
             <Route

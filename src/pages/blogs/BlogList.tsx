@@ -1,8 +1,10 @@
+import { Link } from "react-router-dom";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
 import dummyBlogData from "../../blogs.json";
 
 interface Blog {
+    id: number;
     title: string;
     author: string;
     datePublished: string;
@@ -35,11 +37,13 @@ function BlogCard({ blog }: BlogCardProps) {
     return (
         <div className="flex flex-col gap-8 border-2 p-12 rounded-lg border-[#8b6f4e]">
             <div className="flex flex-col items-start justify-start gap-4">
-                <Headings
-                    type="h3"
-                    content={blog.title}
-                    classname="text-3xl font-extrabold"
-                />
+                <Link to={`/blog/${blog.id}`}>
+                    <Headings
+                        type="h3"
+                        content={blog.title}
+                        classname="text-3xl font-extrabold"
+                    />
+                </Link>
                 <div className="flex flex-wrap gap-4">
                     {blog.tags.map((tag, idx) => (
                         <span

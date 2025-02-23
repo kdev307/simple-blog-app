@@ -1,5 +1,6 @@
 [
     {
+        "id": 1,
         "email": "john.doe@example.com",
         "password": "Abcd1234!@#$",
         "firstName": "John",
@@ -21,6 +22,7 @@
         "lastLogin": "2025-02-20T14:32:00Z"
     },
     {
+        "id": 2,
         "email": "jane.doe@example.com",
         "password": "Test1234!@#$",
         "firstName": "Jane",
@@ -42,6 +44,7 @@
         "lastLogin": "2025-02-21T09:15:00Z"
     },
     {
+        "id": 3,
         "email": "joe.doe@example.com",
         "password": "1234!@#$",
         "firstName": "Joe",
@@ -63,6 +66,7 @@
         "lastLogin": "2025-02-22T16:47:00Z"
     },
     {
+        "id": 4,
         "email": "alice.smith@example.com",
         "password": "Alice1234!@#",
         "firstName": "Alice",
@@ -84,6 +88,7 @@
         "lastLogin": "2025-02-19T12:10:00Z"
     },
     {
+        "id": 5,
         "email": "bob.jones@example.com",
         "password": "Bob1234!@#$",
         "firstName": "Bob",
@@ -105,6 +110,7 @@
         "lastLogin": "2025-02-18T08:05:00Z"
     },
     {
+        "id": 6,
         "email": "emily.brown@example.com",
         "password": "Em1234!@#$",
         "firstName": "Emily",
@@ -126,6 +132,7 @@
         "lastLogin": "2025-02-20T17:30:00Z"
     },
     {
+        "id": 7,
         "email": "david.green@example.com",
         "password": "David1234!@#$",
         "firstName": "David",
@@ -147,6 +154,7 @@
         "lastLogin": "2025-02-22T10:25:00Z"
     },
     {
+        "id": 8,
         "email": "lisa.white@example.com",
         "password": "Lisa1234!@#$",
         "firstName": "Lisa",
