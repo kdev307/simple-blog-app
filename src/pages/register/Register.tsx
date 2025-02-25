@@ -1,5 +1,5 @@
 import { useState } from "react";
-import SubmitButton from "../../atoms/buttons/SubmitButton";
+// import SubmitButton from "../../atoms/buttons/SubmitButton";
 import Headings from "../../atoms/headings/Headings";
 import Labels from "../../atoms/label/Labels";
 import Inputs from "../../atoms/input/Inputs";
@@ -36,10 +36,10 @@ function Register() {
             email,
             password,
             username,
-            age: parseInt(age as string), // Ensure age is a number
+            age: parseInt(age as string),
             gender,
             bio,
-            profilePicture: "https://i.pravatar.cc/1000/", // Placeholder profile picture
+            profilePicture: "https://i.pravatar.cc/1000/",
             socialLinks: {
                 twitter: "",
                 facebook: "",
@@ -60,6 +60,15 @@ function Register() {
             console.error("Error during registration:", error);
             alert("There was an error during registration. Please try again.");
         }
+        setFirstName("");
+        setLastName("");
+        setEmail("");
+        setPassword("");
+        setConfirmPassword("");
+        setUsername("");
+        setAge("");
+        setGender("");
+        setBio("");
     };
 
     return (

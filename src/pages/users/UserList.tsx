@@ -20,8 +20,8 @@ interface User {
 function UserList() {
     return (
         <div className="p-12 grid grid-cols-4 gap-12">
-            {data.users.map((user: User, index: number) => (
-                <UserCard key={index} user={user} />
+            {data.users.map((user: User) => (
+                <UserCard key={user.id} user={user} />
             ))}
         </div>
     );

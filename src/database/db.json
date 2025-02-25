@@ -224,7 +224,7 @@
     "blogs": [
         {
             "id": "1",
-            "userId": 1,
+            "userId": "1",
             "title": "The Future of Artificial Intelligence",
             "author": "John Doe",
             "datePublished": "2025-02-20T10:30:00Z",
@@ -259,7 +259,7 @@
         },
         {
             "id": "2",
-            "userId": 2,
+            "userId": "2",
             "title": "Exploring the Best Destinations in Europe",
             "author": "Jane Doe",
             "datePublished": "2025-02-21T15:45:00Z",
@@ -294,7 +294,7 @@
         },
         {
             "id": "3",
-            "userId": 6,
+            "userId": "6",
             "title": "A Beginner's Guide to Yoga and Meditation",
             "author": "Emily Brown",
             "datePublished": "2025-02-22T08:00:00Z",
@@ -329,7 +329,7 @@
         },
         {
             "id": "4",
-            "userId": 7,
+            "userId": "7",
             "title": "10 Tips for Achieving Financial Freedom",
             "author": "David Green",
             "datePublished": "2025-02-22T12:00:00Z",
@@ -363,7 +363,7 @@
         },
         {
             "id": "5",
-            "userId": 8,
+            "userId": "8",
             "title": "The Ultimate Guide to Sustainable Living",
             "author": "Lisa White",
             "datePublished": "2025-02-22T17:30:00Z",
@@ -395,6 +395,18 @@
                 }
             ],
             "likes": 310
+        },
+        {
+            "id": "e949",
+            "userId": "d22a",
+            "title": "Test Blog Title",
+            "author": "Test User",
+            "datePublished": "25/02/2025",
+            "category": "Dummy",
+            "content": "Test Blog Content",
+            "tags": ["Dummy 1", "Dummy 2", "Dummy 3", "Dummy 4"],
+            "comments": [],
+            "likes": 0
         }
     ]
 }

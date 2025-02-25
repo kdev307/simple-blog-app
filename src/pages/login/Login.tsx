@@ -5,7 +5,7 @@ import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
 import { Link, useNavigate } from "react-router-dom";
 // import dummyUserData from "../../users.json";
-import data from "../../database/db.json";
+// import data from "../../database/db.json";
 import useAuth from "../../hooks/useAuth";
 import axios from "axios";
 
@@ -40,6 +40,8 @@ function Login() {
             const response = await axios.get(
                 `http://localhost:5000/users?email=${email}`
             );
+
+            console.log("response: ", response);
 
             const user = response.data[0];
             if (!user) {
