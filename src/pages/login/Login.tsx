@@ -4,8 +4,10 @@ import Headings from "../../atoms/headings/Headings";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
 import { Link, useNavigate } from "react-router-dom";
-import dummyUserData from "../../users.json";
+// import dummyUserData from "../../users.json";
+import data from "../../database/db.json";
 import useAuth from "../../hooks/useAuth";
+import axios from "axios";
 
 function Login() {
     const [email, setEmail] = useState<string>("");
@@ -14,7 +16,7 @@ function Login() {
     const { login } = useAuth();
     const navigate = useNavigate();
 
-    const validateUser = (email: string, password: string) => {
+    const validateUser = async (email: string, password: string) => {
         if (!email || !password) {
             return "Please fill in both fields.";
         }
@@ -33,14 +35,24 @@ function Login() {
         if (!passwordRegex.test(password)) {
             return "Password must contain at least one uppercase letter, one number, and one special character.";
         }
-        const user = dummyUserData.find((user) => user.email === email);
-        if (!user) {
-            return "Invalid User";
-        } else if (user.password !== password) {
-            return "Invalid Password";
-        }
+        // const user = data.find((user) => user.email === email);
+        try {
+            const response = await axios.get(
+                `http://localhost:5000/users?email=${email}`
+            );
 
-        return user;
+            const user = response.data[0];
+            if (!user) {
+                return "Invalid User";
+            } else if (user.password !== password) {
+                return "Invalid Password";
+            }
+
+            return user;
+        } catch (error) {
+            console.error("Error while checking user:", error);
+            return "Something went wrong. Please try again.";
+        }
     };
 
     const handleSubmit = () => {

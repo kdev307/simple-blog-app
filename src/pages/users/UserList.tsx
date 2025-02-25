@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
-import dummyUserData from "../../users.json";
+// import dummyUserData from "../../users.json";
+import data from "../../database/db.json";
 
 interface User {
-    id: number;
+    id: string;
     firstName: string;
     lastName: string;
     username: string;
@@ -19,7 +20,7 @@ interface User {
 function UserList() {
     return (
         <div className="p-12 grid grid-cols-4 gap-12">
-            {dummyUserData.map((user: User, index: number) => (
+            {data.users.map((user: User, index: number) => (
                 <UserCard key={index} user={user} />
             ))}
         </div>
