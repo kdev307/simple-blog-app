@@ -32,7 +32,7 @@ function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
         editingBlog?.category || ""
     );
     const [tags, setTags] = useState<string[]>(editingBlog?.tags || []);
-    const currentDate = new Date().toLocaleDateString();
+    const currentDate = new Date().toISOString();
     const navigate = useNavigate();
 
     const handleSubmit = async (e: React.FormEvent) => {

@@ -57,13 +57,13 @@ function Login() {
         }
     };
 
-    const handleSubmit = () => {
-        const user = validateUser(email, password);
+    const handleSubmit = async () => {
+        const user = await validateUser(email, password);
         if (typeof user === "string") {
             alert(user);
         } else {
             alert(`Email: ${email} and ${password}`);
-            login();
+            login(user);
             navigate("/");
         }
         setEmail("");
