@@ -3,6 +3,8 @@ import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
 // import dummyUserData from "../../users.json";
 import data from "../../database/db.json";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
 
 interface User {
     id: string;
@@ -18,12 +20,24 @@ interface User {
 }
 
 function UserList() {
+    const { user } = useContext(AuthContext);
+
     return (
-        <div className="p-12 grid grid-cols-4 gap-12">
-            {data.users.map((user: User) => (
-                <UserCard key={user.id} user={user} />
-            ))}
-        </div>
+        <>
+            <Headings
+                type="h2"
+                content="Fellow Bloggers"
+                classname="font-bold text-5xl m-4 p-4 text-center text-[#333]"
+            />
+            <div className="p-12 grid grid-cols-4 gap-12">
+                {data.users.map(
+                    (usr: User) =>
+                        user.id !== usr.id && (
+                            <UserCard key={usr.id} user={usr} />
+                        )
+                )}
+            </div>
+        </>
     );
 }
 

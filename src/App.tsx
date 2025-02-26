@@ -5,6 +5,7 @@ import Header from "./molecules/header/Header";
 import { BrowserRouter } from "react-router-dom";
 import AppRoutes from "./routes/AppRoutes";
 import { AuthProvider } from "./context/AuthContext";
+import { BlogProvider } from "./context/BlogContext";
 
 function App() {
     // const [isLoggedIn, setIsLoggedIn] = useState<boolean>(false);
@@ -29,7 +30,9 @@ function App() {
             <BrowserRouter>
                 <Header />
                 <div className="body">
-                    <AppRoutes />
+                    <BlogProvider>
+                        <AppRoutes />
+                    </BlogProvider>
                 </div>
                 <Footer />
             </BrowserRouter>

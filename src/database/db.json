@@ -10,7 +10,7 @@
       "age": 30,
       "gender": "Male",
       "bio": "Tech enthusiast and avid blogger. I write about the latest in technology, gadgets, and software.",
-      "profilePicture": "https://i.pravatar.cc/1000/u=433844",
+      "profilePicture": "https://i.pravatar.cc/1000",
       "socialLinks": {
         "twitter": "https://twitter.com/johndoe",
         "facebook": "https://facebook.com/johndoe",
@@ -32,7 +32,7 @@
       "age": 28,
       "gender": "Female",
       "bio": "Passionate writer and traveler. My blog covers everything from travel tips to personal experiences.",
-      "profilePicture": "https://i.pravatar.cc/1000/u=433847",
+      "profilePicture": "https://i.pravatar.cc/1000",
       "socialLinks": {
         "twitter": "https://twitter.com/janedoe",
         "facebook": "https://facebook.com/janedoe",
@@ -54,7 +54,7 @@
       "age": 25,
       "gender": "Male",
       "bio": "A budding writer with a love for storytelling. I write articles about gaming and pop culture.",
-      "profilePicture": "https://i.pravatar.cc/1000/u=433849",
+      "profilePicture": "https://i.pravatar.cc/1000",
       "socialLinks": {
         "twitter": "https://twitter.com/jatindoe",
         "facebook": "https://facebook.com/jatindoe",
@@ -76,7 +76,7 @@
       "age": 32,
       "gender": "Female",
       "bio": "Food and lifestyle blogger. Sharing recipes, cooking tips, and my adventures in the kitchen.",
-      "profilePicture": "https://i.pravatar.cc/1000/u=433840",
+      "profilePicture": "https://i.pravatar.cc/1000",
       "socialLinks": {
         "twitter": "https://twitter.com/alicesmith",
         "facebook": "https://facebook.com/alicesmith",
@@ -98,7 +98,7 @@
       "age": 45,
       "gender": "Male",
       "bio": "Veteran blogger who writes about politics, current events, and social issues.",
-      "profilePicture": "https://i.pravatar.cc/1000/u=433867",
+      "profilePicture": "https://i.pravatar.cc/1000",
       "socialLinks": {
         "twitter": "https://twitter.com/bobjones",
         "facebook": "https://facebook.com/bobjones",
@@ -120,7 +120,7 @@
       "age": 40,
       "gender": "Female",
       "bio": "Lifestyle and health blogger. Focused on fitness, well-being, and mindful living.",
-      "profilePicture": "https://i.pravatar.cc/1000/u=433845",
+      "profilePicture": "https://i.pravatar.cc/1000",
       "socialLinks": {
         "twitter": "https://twitter.com/emilybrown",
         "facebook": "https://facebook.com/emilybrown",
@@ -142,7 +142,7 @@
       "age": 35,
       "gender": "Male",
       "bio": "Sports enthusiast and commentator. I write about various sports including basketball and soccer.",
-      "profilePicture": "https://i.pravatar.cc/1000/u=433842",
+      "profilePicture": "https://i.pravatar.cc/1000",
       "socialLinks": {
         "twitter": "https://twitter.com/davidgreen",
         "facebook": "https://facebook.com/davidgreen",
@@ -164,7 +164,7 @@
       "age": 29,
       "gender": "Female",
       "bio": "Fashion and beauty blogger. Follow me for daily fashion tips, makeup tutorials, and more!",
-      "profilePicture": "https://i.pravatar.cc/1000/u=433850",
+      "profilePicture": "https://i.pravatar.cc/1000",
       "socialLinks": {
         "twitter": "https://twitter.com/lisawhite",
         "facebook": "https://facebook.com/lisawhite",
@@ -186,7 +186,7 @@
       "age": 35,
       "gender": "Male",
       "bio": "Hello World",
-      "profilePicture": "https://i.pravatar.cc/1000/",
+      "profilePicture": "https://i.pravatar.cc/1000",
       "socialLinks": {
         "twitter": "",
         "facebook": "",
@@ -208,7 +208,7 @@
       "age": 258,
       "gender": "Male",
       "bio": "jabba",
-      "profilePicture": "https://i.pravatar.cc/1000/",
+      "profilePicture": "https://i.pravatar.cc/1000",
       "socialLinks": {
         "twitter": "",
         "facebook": "",
@@ -397,40 +397,11 @@
       "likes": 310
     },
     {
-      "id": "e949",
-      "userId": "d22a",
-      "title": "Test Blog Title",
-      "author": "Test User",
-      "datePublished": "25/02/2025",
-      "category": "Dummy",
-      "content": "Test Blog Content",
-      "tags": [
-        "Dummy 1",
-        "Dummy 2",
-        "Dummy 3",
-        "Dummy 4"
-      ],
-      "comments": [],
-      "likes": 0
-    },
-    {
-      "id": "e149",
-      "userId": "d22a",
-      "title": "Blog Test",
-      "author": "Test User",
-      "datePublished": "26/02/2025",
-      "category": "Test",
-      "content": "Blog Test 2",
-      "tags": [],
-      "comments": [],
-      "likes": 0
-    },
-    {
       "id": "e178",
       "userId": "d22a",
       "title": "Blog Title",
       "author": "Test User",
-      "datePublished": "26/02/2025",
+      "datePublished": "2025-02-26T07:44:49.683Z",
       "category": "Blog Category",
       "content": "Blog Content",
       "tags": [
@@ -447,7 +418,7 @@
       "userId": "d22a",
       "title": "Title",
       "author": "Test User",
-      "datePublished": "26/02/2025",
+      "datePublished": "2025-02-26T02:44:49.683Z",
       "category": "Category",
       "content": "Blog form final testing of the Tag thing and category thing when trying to add custom blogs and trying to view them.",
       "tags": [
@@ -456,6 +427,21 @@
       ],
       "comments": [],
       "likes": 0
+    },
+    {
+      "userId": "d22a",
+      "title": "Blog Test Add",
+      "author": "Test User",
+      "datePublished": "2025-02-26T14:28:08.462Z",
+      "category": "Test",
+      "content": "Testing blog add, edit and delete. The blog setup is using context. Trying to Edit the Blog.",
+      "tags": [
+        "Test",
+        "Demo"
+      ],
+      "comments": [],
+      "likes": 0,
+      "id": "a930"
     }
   ]
 }

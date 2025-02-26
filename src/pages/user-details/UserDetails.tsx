@@ -1,11 +1,13 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 // import dummyUserData from "../../users.json";
 import data from "../../database/db.json";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
+import Buttons from "../../atoms/buttons/Buttons";
+import { useState } from "react";
 
 interface User {
-    id: number;
+    id: string;
     email: string;
     password: string;
     firstName: string;
@@ -31,12 +33,39 @@ function UserDetails() {
     const { id } = useParams<{ id: string }>();
     const user: User | undefined = data.users.find((u) => u.id === id);
 
+    const [blogs, setBlogs] = useState<Blog[]>([]);
+    const [error, setError] = useState<string>("");
+
+    useEffect(() => {
+        if (isLoggedIn && user?.id) {
+            const fetchBlogs = async () => {
+                try {
+                    console.log("Making API request...");
+                    const response = await axios.get(
+                        `http://localhost:5000/blogs?userId=${user.id}`
+                    );
+                    setBlogs(response.data);
+                    // console.log("Response: ", response.data);
+                    console.log("API Response: ", response.data);
+                } catch (error) {
+                    setError("Error fetching blogs. Please try again later.");
+                    console.error("Error fetching blogs:", error);
+                }
+            };
+
+            fetchBlogs();
+        }
+    }, [isLoggedIn, user?.id]);
+
     if (!user) {
         return <div>User not found!</div>;
     }
 
     return (
         <div className="px-12 py-8 w-full">
+            <Link to="/users">
+                <Buttons content="Go Back" />
+            </Link>
             <div className="flex items-center justify-start gap-12 p-4">
                 <img
                     src={user.profilePicture}
