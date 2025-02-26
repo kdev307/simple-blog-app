@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
-import dummyBlogData from "../../blogs.json";
+// import dummyBlogData from "../../blogs.json";
+import data from "../../database/db.json";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
 
@@ -20,9 +21,7 @@ interface Blog {
 
 function BlogDetails() {
     const { id } = useParams<{ id: string }>();
-    const blog: Blog | undefined = dummyBlogData.find(
-        (b) => b.id === Number(id)
-    );
+    const blog: Blog | undefined = data.blogs.find((b) => b.id === id);
 
     if (!blog) {
         return <div>Blog not found!</div>;

@@ -5,17 +5,29 @@ type InputProps = {
     placeholder?: string;
     value?: string | number;
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    onKeyDown?: (e: React.KeyboardEvent) => void;
+    required?: boolean;
+    className: string;
 };
 
-function Inputs({ type, placeholder, value, onChange }: InputProps) {
+function Inputs({
+    type,
+    placeholder,
+    value,
+    onChange,
+    onKeyDown,
+    className,
+    required = true,
+}: InputProps) {
     return (
         <input
             type={type}
             placeholder={placeholder}
             value={value}
             onChange={onChange}
-            required
-            className="w-full p-4 text-xl box-border border rounded-md border-[#222] text-[#000] placeholder:-[#222] placeholder:text-xl placeholder-opacity-50 bg-[#fff]"
+            onKeyDown={onKeyDown}
+            required={required}
+            className={`${className} w-full p-4 text-xl box-border border rounded-md border-[#222] text-[#000] placeholder:-[#222] placeholder:text-xl placeholder-opacity-50 bg-[#fff]`}
         />
     );
 }

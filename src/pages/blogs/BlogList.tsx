@@ -37,7 +37,7 @@ function BlogList() {
                 <div className="col-span-3">
                     <Blogform
                         toggleBlogForm={toggleBlogForm}
-                        onSubmit={() => {}}
+                        // onSubmit={() => {}}
                     />
                 </div>
             )}

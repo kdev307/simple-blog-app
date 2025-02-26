@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
-import dummyUserData from "../../users.json";
+// import dummyUserData from "../../users.json";
+import data from "../../database/db.json";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
 
@@ -28,9 +29,7 @@ interface User {
 
 function UserDetails() {
     const { id } = useParams<{ id: string }>();
-    const user: User | undefined = dummyUserData.find(
-        (u) => u.id === Number(id)
-    );
+    const user: User | undefined = data.users.find((u) => u.id === id);
 
     if (!user) {
         return <div>User not found!</div>;

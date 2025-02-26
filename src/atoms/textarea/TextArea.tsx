@@ -11,7 +11,7 @@ function TextArea({ value, onChange, placeholder }: TextareaProps) {
                 value={value}
                 onChange={onChange}
                 placeholder={placeholder}
-                className="w-full p-4 text-xl box-border border rounded-md border-[#222] text-[#000] placeholder:text-[#222] placeholder:text-xl placeholder-opacity-50 bg-[#fff]"
+                className="w-full p-4 min-h-40 text-xl box-border border rounded-md border-[#222] text-[#000] placeholder:-[#222] placeholder:text-xl placeholder-opacity-50 bg-[#fff]"
             />
         </div>
     );

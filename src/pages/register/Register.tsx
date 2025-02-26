@@ -16,7 +16,7 @@ function Register() {
     const [password, setPassword] = useState<string>("");
     const [confirmPassword, setConfirmPassword] = useState<string>("");
     // const [passwordError, setPasswordError] = useState<string>("");
-    const [username, setUsername] = useState<string>("");
+    // const [username, setUsername] = useState<string>("");
     const [age, setAge] = useState<number | string>("");
     const [gender, setGender] = useState<string>("");
     const [bio, setBio] = useState<string>("");
@@ -35,15 +35,15 @@ function Register() {
             lastName,
             email,
             password,
-            username,
+            username: email,
             age: parseInt(age as string),
             gender,
             bio,
             profilePicture: "https://i.pravatar.cc/1000/",
             socialLinks: {
-                twitter: "",
-                facebook: "",
-                instagram: "",
+                twitter: `https://twitter.com/${firstName}_${lastName}_${age}`,
+                facebook: `https://facebook.com/${firstName}_${lastName}_${age}`,
+                instagram: `https://instagram.com/${firstName}_${lastName}_${age}`,
             },
             totalPosts: 0,
             followers: 0,
@@ -53,7 +53,6 @@ function Register() {
         };
 
         try {
-            // Post user registration data to JSON server
             await axios.post("http://localhost:5000/users", registerData);
             alert("Registration successful!");
         } catch (error) {
@@ -65,7 +64,6 @@ function Register() {
         setEmail("");
         setPassword("");
         setConfirmPassword("");
-        setUsername("");
         setAge("");
         setGender("");
         setBio("");
@@ -91,6 +89,7 @@ function Register() {
                         placeholder="John"
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
@@ -102,6 +101,7 @@ function Register() {
                         placeholder="Doe"
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
@@ -113,6 +113,7 @@ function Register() {
                         placeholder="john.doe@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
@@ -124,6 +125,7 @@ function Register() {
                         placeholder="Enter password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
@@ -135,6 +137,7 @@ function Register() {
                         placeholder="Re-enter password"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
@@ -145,6 +148,7 @@ function Register() {
                         placeholder="30"
                         value={age}
                         onChange={(e) => setAge(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
