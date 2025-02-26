@@ -190,9 +190,7 @@ function Home() {
                     {blogs.length > 0 ? (
                         <div className="max-h-[50rem] overflow-y-auto flex flex-col gap-10 items-center justify-start">
                             {blogs.map((blog) => (
-                                <div className="w-full">
-                                    <BlogCard blog={blog} />
-                                </div>
+                                    <BlogCard blog={blog} key={blog.id}/>
                             ))}
                         </div>
                     ) : (

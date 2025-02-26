@@ -1,4 +1,6 @@
+import { use, useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../../context/AuthContext";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
 import TextArea from "../../atoms/textarea/TextArea";
@@ -7,6 +9,7 @@ import axios from "axios";
 import Buttons from "../../atoms/buttons/Buttons";
 import TagInput from "../../molecules/tag-input/TagInput";
 import Headings from "../../atoms/headings/Headings";
+import { BlogContext } from "../../context/BlogContext";
 
 interface Blog {
     id: string;
@@ -26,6 +29,8 @@ interface BlogFormProps {
 }
 
 function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
+    const { user } = useContext(AuthContext);
+    const { editBlog } = useContext(BlogContext);
     const [title, setTitle] = useState<string>(editingBlog?.title || "");
     const [content, setContent] = useState<string>(editingBlog?.content || "");
     const [category, setCategory] = useState<string>(
@@ -39,26 +44,35 @@ function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
         e.preventDefault();
 
         const blogData = {
-            userId: "d22a",
+            userId: user.id,
             title,
-            author: "Test User",
+            author: user.firstName + " " + user.lastName,
             datePublished: currentDate,
-            // category: "Dummy",
             category,
             content,
-            // tags: ["Dummy 1", "Dummy 2", "Dummy 3", "Dummy 4"],
             tags,
             comments: [],
             likes: 0,
         };
 
-        try {
-            await axios.post("http://localhost:5000/blogs", blogData);
-            alert("Blog added successfully!");
-            navigate("/blogs");
-        } catch (error) {
-            console.error("Error while adding blog:", error);
-            alert("Failed to add blog. Please try again.");
+        if (editingBlog) {
+            try {
+                await editBlog(editingBlog.id, blogData);
+                alert("Blog updated successfully!");
+                navigate("/blogs");
+            } catch (error) {
+                console.error("Error while updating blog:", error);
+                alert("Failed to update blog. Please try again.");
+            }
+        } else {
+            try {
+                await axios.post("http://localhost:5000/blogs", blogData);
+                alert("Blog added successfully!");
+                navigate("/blogs");
+            } catch (error) {
+                console.error("Error while adding blog:", error);
+                alert("Failed to add blog. Please try again.");
+            }
         }
 
         setTitle("");
@@ -134,7 +148,7 @@ function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
                     </div> */}
                     <Buttons
                         // value="Register"
-                        content="Add Blog"
+                        content={editingBlog ? "Update Blog" : "Add Blog"}
                         // type="submit"
                         // onClick={handleSubmit}
                     />
