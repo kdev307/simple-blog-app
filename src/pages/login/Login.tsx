@@ -3,19 +3,20 @@ import SubmitButton from "../../atoms/buttons/SubmitButton";
 import Headings from "../../atoms/headings/Headings";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
-import { Link } from "react-router-dom";
-import dummyUserData from "../../users.json";
+import { Link, useNavigate } from "react-router-dom";
+// import dummyUserData from "../../users.json";
+// import data from "../../database/db.json";
+import useAuth from "../../hooks/useAuth";
+import axios from "axios";
 
-interface LoginProps {
-    handleLogin: () => void;
-}
-
-function Login({ handleLogin }: LoginProps) {
+function Login() {
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
     // const [error, setError] = useState<string>("");
+    const { login } = useAuth();
+    const navigate = useNavigate();
 
-    const validateUser = (email: string, password: string) => {
+    const validateUser = async (email: string, password: string) => {
         if (!email || !password) {
             return "Please fill in both fields.";
         }
@@ -34,24 +35,37 @@ function Login({ handleLogin }: LoginProps) {
         if (!passwordRegex.test(password)) {
             return "Password must contain at least one uppercase letter, one number, and one special character.";
         }
-        const user = dummyUserData.find((user) => user.email === email);
-        if (!user) {
-            return "Invalid User";
-        } else if (user.password !== password) {
-            return "Invalid Password";
-        }
+        // const user = data.find((user) => user.email === email);
+        try {
+            const response = await axios.get(
+                `http://localhost:5000/users?email=${email}`
+            );
 
-        return "";
+            console.log("response: ", response);
+
+            const user = response.data[0];
+            if (!user) {
+                return "Invalid User";
+            } else if (user.password !== password) {
+                return "Invalid Password";
+            }
+
+            return user;
+        } catch (error) {
+            console.error("Error while checking user:", error);
+            return "Something went wrong. Please try again.";
+        }
     };
 
     const handleSubmit = () => {
-        const error = validateUser(email, password);
-        if (error) {
-            alert(error);
+        const user = validateUser(email, password);
+        if (typeof user === "string") {
+            alert(user);
         } else {
             alert(`Email: ${email} and ${password}`);
+            login();
+            navigate("/");
         }
-        handleLogin();
         setEmail("");
         setPassword("");
     };
@@ -72,6 +86,7 @@ function Login({ handleLogin }: LoginProps) {
                         placeholder="john.doe@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
@@ -83,6 +98,7 @@ function Login({ handleLogin }: LoginProps) {
                         placeholder="Enter your password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />

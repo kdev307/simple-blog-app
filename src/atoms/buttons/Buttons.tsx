@@ -1,12 +1,13 @@
 type ButtonProps = {
     content: string;
     onClick?: () => void;
+    className?: string;
 };
 
-function Buttons({ content, onClick }: ButtonProps) {
+function Buttons({ content, onClick, className }: ButtonProps) {
     return (
         <button
-            className="px-6 py-3 rounded-md text-3xl bg-[#8B6F4E] text-white font-medium border-2 border-[#8b6f4e] hover:bg-[#5b4832] hover:text-white hover:border-black transition-all duration-300"
+            className={`${className} px-6 py-3 text-center rounded-md text-3xl w-full bg-[#8b6f4e] text-white font-medium border-2 border-[#8b6f4e] hover:bg-[#5b4832] hover:text-white hover:border-black transition-all duration-300 `}
             onClick={onClick}
         >
             {content}

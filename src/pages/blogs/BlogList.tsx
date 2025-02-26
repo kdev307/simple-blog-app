@@ -1,11 +1,16 @@
 import { Link } from "react-router-dom";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
-import dummyBlogData from "../../blogs.json";
+// import dummyBlogData from "../../blogs.json";
+import data from "../../database/db.json";
+import Buttons from "../../atoms/buttons/Buttons";
+import { useState } from "react";
+import Blogform from "../../organisms/blog-form/Blogform";
 
 interface Blog {
-    id: number;
+    id: string;
     title: string;
+    userId: string;
     author: string;
     datePublished: string;
     category: string;
@@ -20,11 +25,29 @@ interface Blog {
 }
 
 function BlogList() {
+    const [showBlogForm, setShowBlogForm] = useState<boolean>(false);
+
+    const toggleBlogForm = () => {
+        setShowBlogForm(!showBlogForm);
+    };
+    console.log("data: ", data.blogs);
     return (
         <div className="p-12 grid grid-cols-3 gap-12">
-            {dummyBlogData.map((blog: Blog, index: number) => (
-                <BlogCard key={index} blog={blog} />
+            {showBlogForm && (
+                <div className="col-span-3">
+                    <Blogform
+                        toggleBlogForm={toggleBlogForm}
+                        // onSubmit={() => {}}
+                    />
+                </div>
+            )}
+
+            {data.blogs.map((blog: Blog) => (
+                <BlogCard key={blog.id} blog={blog} />
             ))}
+            <div className="flex flex-col gap-8 border-2 p-12 rounded-lg border-[#8b6f4e]">
+                <Buttons content="Add Blog" onClick={toggleBlogForm} />
+            </div>
         </div>
     );
 }

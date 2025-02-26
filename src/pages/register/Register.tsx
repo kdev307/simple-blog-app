@@ -1,9 +1,13 @@
 import { useState } from "react";
-import SubmitButton from "../../atoms/buttons/SubmitButton";
+// import SubmitButton from "../../atoms/buttons/SubmitButton";
 import Headings from "../../atoms/headings/Headings";
 import Labels from "../../atoms/label/Labels";
 import Inputs from "../../atoms/input/Inputs";
 import { Link } from "react-router-dom";
+import axios from "axios";
+import Dropdown from "../../atoms/dropdown/Dropdown";
+import TextArea from "../../atoms/textarea/TextArea";
+import Buttons from "../../atoms/buttons/Buttons";
 
 function Register() {
     const [firstName, setFirstName] = useState<string>("");
@@ -12,8 +16,58 @@ function Register() {
     const [password, setPassword] = useState<string>("");
     const [confirmPassword, setConfirmPassword] = useState<string>("");
     // const [passwordError, setPasswordError] = useState<string>("");
+    // const [username, setUsername] = useState<string>("");
+    const [age, setAge] = useState<number | string>("");
+    const [gender, setGender] = useState<string>("");
+    const [bio, setBio] = useState<string>("");
 
-    const handleSubmit = () => {};
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+
+        if (password !== confirmPassword) {
+            // Password mismatch error
+            alert("Passwords do not match!");
+            return;
+        }
+
+        const registerData = {
+            firstName,
+            lastName,
+            email,
+            password,
+            username: email,
+            age: parseInt(age as string),
+            gender,
+            bio,
+            profilePicture: "https://i.pravatar.cc/1000/",
+            socialLinks: {
+                twitter: `https://twitter.com/${firstName}_${lastName}_${age}`,
+                facebook: `https://facebook.com/${firstName}_${lastName}_${age}`,
+                instagram: `https://instagram.com/${firstName}_${lastName}_${age}`,
+            },
+            totalPosts: 0,
+            followers: 0,
+            following: 0,
+            subscriptionPlan: "Basic",
+            lastLogin: new Date().toISOString(),
+        };
+
+        try {
+            await axios.post("http://localhost:5000/users", registerData);
+            alert("Registration successful!");
+        } catch (error) {
+            console.error("Error during registration:", error);
+            alert("There was an error during registration. Please try again.");
+        }
+        setFirstName("");
+        setLastName("");
+        setEmail("");
+        setPassword("");
+        setConfirmPassword("");
+        setAge("");
+        setGender("");
+        setBio("");
+    };
 
     return (
         <>
@@ -25,8 +79,8 @@ function Register() {
                 />
 
                 <form
-                // onSubmit={handleSubmit}
-                // className="w-full flex flex-col items-center justify-center gap-4 py-6 px-12"
+                    onSubmit={handleSubmit}
+                    // className="w-full flex flex-col items-center justify-center gap-4 py-6 px-12"
                 >
                     <Labels text="First Name" htmlFor="firstName" />
                     <br />
@@ -35,6 +89,7 @@ function Register() {
                         placeholder="John"
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
@@ -46,6 +101,7 @@ function Register() {
                         placeholder="Doe"
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
@@ -57,6 +113,7 @@ function Register() {
                         placeholder="john.doe@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
@@ -68,6 +125,7 @@ function Register() {
                         placeholder="Enter password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
@@ -79,13 +137,48 @@ function Register() {
                         placeholder="Re-enter password"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
+                        className=""
                     />
                     <br />
                     <br />
-                    <SubmitButton
-                        value="Register"
-                        type="submit"
-                        onClick={handleSubmit}
+                    <Labels text="Age" htmlFor="age" />
+                    <br />
+                    <Inputs
+                        type="number"
+                        placeholder="30"
+                        value={age}
+                        onChange={(e) => setAge(e.target.value)}
+                        className=""
+                    />
+                    <br />
+                    <br />
+
+                    <Labels text="Gender" htmlFor="gender" />
+                    <br />
+                    <Dropdown
+                        label="Gender"
+                        value={gender}
+                        onChange={(e) => setGender(e.target.value)}
+                        options={["Male", "Female", "Other"]}
+                    />
+                    <br />
+                    <br />
+
+                    <Labels text="Bio" htmlFor="bio" />
+                    <br />
+                    <TextArea
+                        value={bio}
+                        onChange={(e) => setBio(e.target.value)}
+                        placeholder="Tell us a little about yourself"
+                    />
+                    <br />
+                    <br />
+                    {/* <SubmitButton */}
+                    <Buttons
+                        // value="Register"
+                        content="Register"
+                        // type="submit"
+                        // onClick={handleSubmit}
                     />
                 </form>
             </div>

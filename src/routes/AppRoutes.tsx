@@ -7,27 +7,33 @@ import UserList from "../pages/users/UserList";
 import BlogList from "../pages/blogs/BlogList";
 import UserDetails from "../pages/user-details/UserDetails";
 import BlogDetails from "../pages/blog-details/BlogDetails";
+import useAuth from "../hooks/useAuth";
+import Home from "../pages/home/Home";
 
-interface AppRoutesProps {
-    isLoggedIn: boolean;
-    handleLogin: () => void;
-}
-
-function AppRoutes({ isLoggedIn, handleLogin }: AppRoutesProps) {
+function AppRoutes() {
+    const { isLoggedIn } = useAuth();
     return (
         <Routes>
             <Route
+                path="/"
+                element={
+                    <PrivateRoutes>
+                        <Home />
+                    </PrivateRoutes>
+                }
+            />
+            <Route
                 path="/login"
                 element={
-                    <PublicRoutes isLoggedIn={isLoggedIn}>
-                        <Login handleLogin={handleLogin} />
+                    <PublicRoutes>
+                        <Login />
                     </PublicRoutes>
                 }
             />
             <Route
                 path="/register"
                 element={
-                    <PublicRoutes isLoggedIn={isLoggedIn}>
+                    <PublicRoutes>
                         <Register />
                     </PublicRoutes>
                 }
@@ -36,7 +42,7 @@ function AppRoutes({ isLoggedIn, handleLogin }: AppRoutesProps) {
             <Route
                 path="/users"
                 element={
-                    <PrivateRoutes isLoggedIn={isLoggedIn}>
+                    <PrivateRoutes>
                         <UserList />
                     </PrivateRoutes>
                 }
@@ -44,7 +50,7 @@ function AppRoutes({ isLoggedIn, handleLogin }: AppRoutesProps) {
             <Route
                 path="/user/:id"
                 element={
-                    <PrivateRoutes isLoggedIn={isLoggedIn}>
+                    <PrivateRoutes>
                         <UserDetails />
                     </PrivateRoutes>
                 }
@@ -58,7 +64,7 @@ function AppRoutes({ isLoggedIn, handleLogin }: AppRoutesProps) {
             <Route
                 path="/blog/:id"
                 element={
-                    <PrivateRoutes isLoggedIn={isLoggedIn}>
+                    <PrivateRoutes>
                         <BlogDetails />
                     </PrivateRoutes>
                 }
@@ -66,7 +72,7 @@ function AppRoutes({ isLoggedIn, handleLogin }: AppRoutesProps) {
             <Route
                 path="/blogs"
                 element={
-                    <PrivateRoutes isLoggedIn={isLoggedIn}>
+                    <PrivateRoutes>
                         <BlogList />
                     </PrivateRoutes>
                 }

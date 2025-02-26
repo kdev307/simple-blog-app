@@ -1,12 +1,9 @@
 import { JSX } from "react";
 import { Navigate } from "react-router-dom";
+import useAuth from "../hooks/useAuth";
 
-interface PublicProps {
-    isLoggedIn: boolean;
-    children: JSX.Element;
-}
-
-function PrivateRoutes({ isLoggedIn, children }: PublicProps) {
+function PrivateRoutes({ children }: { children: JSX.Element }) {
+    const { isLoggedIn } = useAuth();
     if (isLoggedIn) {
         return <Navigate to="/" />;
     }
