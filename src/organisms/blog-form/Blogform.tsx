@@ -1,11 +1,10 @@
-import { use, useContext } from "react";
+import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
 import TextArea from "../../atoms/textarea/TextArea";
 import { useState } from "react";
-import axios from "axios";
 import Buttons from "../../atoms/buttons/Buttons";
 import TagInput from "../../molecules/tag-input/TagInput";
 import Headings from "../../atoms/headings/Headings";
@@ -17,9 +16,9 @@ interface Blog {
     content: string;
     tags: string[];
     category: string;
-    audthorId: string;
+    userId: string;
     author: string;
-    datePosted: string;
+    datePublished: string;
 }
 
 interface BlogFormProps {
@@ -30,7 +29,7 @@ interface BlogFormProps {
 
 function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
     const { user } = useContext(AuthContext);
-    const { editBlog } = useContext(BlogContext);
+    const { addBlog, editBlog } = useContext(BlogContext);
     const [title, setTitle] = useState<string>(editingBlog?.title || "");
     const [content, setContent] = useState<string>(editingBlog?.content || "");
     const [category, setCategory] = useState<string>(
@@ -66,7 +65,8 @@ function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
             }
         } else {
             try {
-                await axios.post("http://localhost:5000/blogs", blogData);
+                // await axios.post("http://localhost:5000/blogs", blogData);
+                await addBlog(blogData);
                 alert("Blog added successfully!");
                 navigate("/blogs");
             } catch (error) {

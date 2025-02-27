@@ -31,12 +31,12 @@ interface BlogCardProps {
 
 function BlogCard({ blog }: BlogCardProps) {
     const { user } = useContext(AuthContext);
-    const { editBlog, deleteBlog } = useContext(BlogContext);
+    const { deleteBlog } = useContext(BlogContext);
     const [isEditing, setIsEditing] = useState<boolean>(false);
 
     const handleEdit = () => {
-        console.log("Editing Blog");
-        alert("Editing Blog");
+        // console.log("Editing Blog");
+        // alert("Editing Blog");
         setIsEditing(true);
     };
 
