@@ -88,7 +88,7 @@ function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
             onClick={toggleBlogForm}
         >
             <div
-                className="relative w-11/12 max-w-2xl bg-white rounded-lg py-20 px-12 border-2 border-[#333]"
+                className="relative w-[100rem] bg-white rounded-lg py-20 px-12 border-2 border-[#333]"
                 onClick={(e) => e.stopPropagation()}
             >
                 <Buttons
@@ -134,6 +134,7 @@ function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
                             value={content}
                             onChange={(e) => setContent(e.target.value)}
                             placeholder="Enter blog content"
+                            className="h-[24rem]"
                         />
                     </div>
 

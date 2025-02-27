@@ -14,6 +14,7 @@ interface Blog {
     author: string;
     datePublished: string;
     content: string;
+    category: string;
     tags: string[];
     comments: {
         username: string;
