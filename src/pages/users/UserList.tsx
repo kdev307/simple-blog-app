@@ -1,23 +1,10 @@
 import { Link } from "react-router-dom";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
-// import dummyUserData from "../../users.json";
 import data from "../../database/db.json";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
-
-interface User {
-    id: string;
-    firstName: string;
-    lastName: string;
-    username: string;
-    gender: string;
-    bio: string;
-    profilePicture: string;
-    totalPosts: number;
-    followers: number;
-    following: number;
-}
+import { User } from "../../types";
 
 function UserList() {
     const { user } = useContext(AuthContext);
@@ -56,10 +43,10 @@ function UserCard({ user }: UserCardProps) {
                         className="w-60 rounded-[50%]"
                     />
                 </Link>
-                <div className="flex flex-col items-start justify-start gap-12">
-                    <Text
+                <div className="flex flex-col items-start justify-start gap-12 text-lg">
+                    {/* <Text
                         type="pre"
-                        content={`Total Posts: ${user.totalPosts}`}
+                        content={`Total Posts: ${blogs.length}`}
                         className="text-2xl"
                     />
                     <Text
@@ -71,7 +58,31 @@ function UserCard({ user }: UserCardProps) {
                         type="pre"
                         content={`Followings: ${user.following}`}
                         className="text-2xl"
-                    />
+                    /> */}
+                    <a
+                        href={user.socialLinks.twitter}
+                        target="_blank"
+                        className="text-blue-500"
+                    >
+                        <Text type="pre" content="Twitter" />
+                        {/* Twitter */}
+                    </a>
+                    <a
+                        href={user.socialLinks.facebook}
+                        target="_blank"
+                        className="text-blue-700"
+                    >
+                        <Text type="pre" content="Facebook" />
+                        {/* Facebook */}
+                    </a>
+                    <a
+                        href={user.socialLinks.instagram}
+                        target="_blank"
+                        className="text-pink-500"
+                    >
+                        <Text type="pre" content="Instagram" />
+                        {/* Instagram */}
+                    </a>
                 </div>
             </div>
             <Link to={`/user/${user.id}`}>

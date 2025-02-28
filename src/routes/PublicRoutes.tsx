@@ -2,7 +2,7 @@ import { JSX } from "react";
 import { Navigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 
-function PrivateRoutes({ children }: { children: JSX.Element }) {
+function PublicRoutes({ children }: { children: JSX.Element }) {
     const { isLoggedIn } = useAuth();
     if (isLoggedIn) {
         return <Navigate to="/" />;
@@ -10,4 +10,4 @@ function PrivateRoutes({ children }: { children: JSX.Element }) {
     return children;
 }
 
-export default PrivateRoutes;
+export default PublicRoutes;

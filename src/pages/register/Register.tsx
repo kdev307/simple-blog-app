@@ -4,10 +4,10 @@ import Headings from "../../atoms/headings/Headings";
 import Labels from "../../atoms/label/Labels";
 import Inputs from "../../atoms/input/Inputs";
 import { Link } from "react-router-dom";
-import axios from "axios";
 import Dropdown from "../../atoms/dropdown/Dropdown";
 import TextArea from "../../atoms/textarea/TextArea";
 import Buttons from "../../atoms/buttons/Buttons";
+import API from "../../utils/api";
 
 function Register() {
     const [firstName, setFirstName] = useState<string>("");
@@ -53,7 +53,7 @@ function Register() {
         };
 
         try {
-            await axios.post("http://localhost:5000/users", registerData);
+            await API.post("/users", registerData);
             alert("Registration successful!");
         } catch (error) {
             console.error("Error during registration:", error);
@@ -185,7 +185,10 @@ function Register() {
             <div className="w-xl mx-auto p-6 my-12 bg-[#fffff0]  shadow-lg rounded-lg">
                 <p className="text-2xl text-center">
                     Already have an account ?{" "}
-                    <Link to="/login" className="font-semibold">
+                    <Link
+                        to="/login"
+                        className="font-semibold text-[#8b6f4e] underline"
+                    >
                         Log In
                     </Link>
                 </p>

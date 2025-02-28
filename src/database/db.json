@@ -442,6 +442,22 @@
       "comments": [],
       "likes": 0,
       "id": "a930"
+    },
+    {
+      "id": "83c6",
+      "userId": "d22a",
+      "title": "API test",
+      "author": "Test User",
+      "datePublished": "2025-02-27T12:22:57.952Z",
+      "category": "Test",
+      "content": "Testing blog form by updating the methods and using function present in utils file and relative paths",
+      "tags": [
+        "API",
+        "Test",
+        "Blog"
+      ],
+      "comments": [],
+      "likes": 0
     }
   ]
 }

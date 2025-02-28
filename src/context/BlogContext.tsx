@@ -1,22 +1,6 @@
-// context/BlogContext.tsx
 import React, { createContext, useState, useEffect } from "react";
-import axios from "axios";
-
-interface Blog {
-    id: string;
-    title: string;
-    userId: string;
-    author: string;
-    datePublished: string;
-    content: string;
-    tags: string[];
-    comments: {
-        username: string;
-        comment: string;
-        date: string;
-    }[];
-    likes: number;
-}
+import API from "../utils/api";
+import { Blog } from "../types";
 
 interface BlogContextType {
     blogs: Blog[];
@@ -37,7 +21,7 @@ function BlogProvider({ children }: { children: React.ReactNode }) {
 
     const fetchBlogs = async () => {
         try {
-            const response = await axios.get("http://localhost:5000/blogs"); // Replace with your actual API endpoint
+            const response = await API.get("/blogs");
             setBlogs(response.data);
         } catch (error) {
             console.error("Error fetching blogs:", error);
@@ -46,10 +30,7 @@ function BlogProvider({ children }: { children: React.ReactNode }) {
 
     const addBlog = async (blog: Blog) => {
         try {
-            const response = await axios.post(
-                "http://localhost:5000/blogs",
-                blog
-            );
+            const response = await API.post("/blogs", blog);
             setBlogs((prevBlogs) => [...prevBlogs, response.data]);
         } catch (error) {
             console.error("Error adding blog:", error);
@@ -58,10 +39,7 @@ function BlogProvider({ children }: { children: React.ReactNode }) {
 
     const editBlog = async (id: string, updatedBlog: Blog) => {
         try {
-            const response = await axios.put(
-                `http://localhost:5000/blogs/${id}`,
-                updatedBlog
-            );
+            const response = await API.put(`/blogs/${id}`, updatedBlog);
             setBlogs((prevBlogs) =>
                 prevBlogs.map((blog) => (blog.id === id ? response.data : blog))
             );
@@ -72,7 +50,7 @@ function BlogProvider({ children }: { children: React.ReactNode }) {
 
     const deleteBlog = async (id: string) => {
         try {
-            await axios.delete(`http://localhost:5000/blogs/${id}`);
+            await API.delete(`/blogs/${id}`);
             setBlogs((prevBlogs) => prevBlogs.filter((blog) => blog.id !== id));
         } catch (error) {
             console.error("Error deleting blog:", error);

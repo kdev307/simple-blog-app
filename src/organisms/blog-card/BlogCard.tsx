@@ -7,23 +7,7 @@ import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import { BlogContext } from "../../context/BlogContext";
 import Blogform from "../blog-form/Blogform";
-
-interface Blog {
-    id: string;
-    title: string;
-    userId: string;
-    author: string;
-    datePublished: string;
-    category: string;
-    content: string;
-    tags: string[];
-    comments: {
-        username: string;
-        comment: string;
-        date: string;
-    }[];
-    likes: number;
-}
+import { Blog } from "../../types";
 
 interface BlogCardProps {
     blog: Blog;
@@ -35,8 +19,6 @@ function BlogCard({ blog }: BlogCardProps) {
     const [isEditing, setIsEditing] = useState<boolean>(false);
 
     const handleEdit = () => {
-        // console.log("Editing Blog");
-        // alert("Editing Blog");
         setIsEditing(true);
     };
 

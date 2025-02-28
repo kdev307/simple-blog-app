@@ -1,34 +1,10 @@
 import { createContext, useEffect, useState } from "react";
-
-interface User {
-    id: number;
-    email: string;
-    password: string;
-    firstName: string;
-    lastName: string;
-    username: string;
-    age: number;
-    gender: string;
-    bio: string;
-    profilePicture: string;
-    socialLinks: {
-        twitter: string;
-        facebook: string;
-        instagram: string;
-    };
-    totalPosts: number;
-    followers: number;
-    following: number;
-    subscriptionPlan: string;
-    lastLogin: string;
-}
+import { User } from "../types";
 
 interface AuthContextType {
     isLoggedIn: boolean;
     user: User | null;
     login: (user: User) => void;
-
-    // login: () => void;
     logout: () => void;
 }
 

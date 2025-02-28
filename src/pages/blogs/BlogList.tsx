@@ -1,28 +1,10 @@
-// import dummyBlogData from "../../blogs.json";
-// import data from "../../database/db.json";
 import Buttons from "../../atoms/buttons/Buttons";
 import { useContext, useEffect, useState } from "react";
 import Blogform from "../../organisms/blog-form/Blogform";
 import BlogCard from "../../organisms/blog-card/BlogCard";
 import Headings from "../../atoms/headings/Headings";
 import { BlogContext } from "../../context/BlogContext";
-
-interface Blog {
-    id: string;
-    title: string;
-    userId: string;
-    author: string;
-    datePublished: string;
-    category: string;
-    content: string;
-    tags: string[];
-    comments: {
-        username: string;
-        comment: string;
-        date: string;
-    }[];
-    likes: number;
-}
+import { Blog } from "../../types";
 
 function BlogList() {
     const [showBlogForm, setShowBlogForm] = useState<boolean>(false);

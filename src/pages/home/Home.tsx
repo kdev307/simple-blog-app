@@ -1,26 +1,10 @@
 import { useContext, useEffect, useState } from "react";
 import Headings from "../../atoms/headings/Headings";
 import { AuthContext } from "../../context/AuthContext";
-import axios from "axios";
 import Text from "../../atoms/text/Text";
 import BlogCard from "../../organisms/blog-card/BlogCard";
-
-interface Blog {
-    id: string;
-    title: string;
-    userId: string;
-    author: string;
-    datePublished: string;
-    category: string;
-    content: string;
-    tags: string[];
-    comments: {
-        username: string;
-        comment: string;
-        date: string;
-    }[];
-    likes: number;
-}
+import API from "../../utils/api";
+import { Blog } from "../../types";
 
 function Home() {
     const { isLoggedIn, user } = useContext(AuthContext);
@@ -32,11 +16,8 @@ function Home() {
             const fetchBlogs = async () => {
                 try {
                     console.log("Making API request...");
-                    const response = await axios.get(
-                        `http://localhost:5000/blogs?userId=${user.id}`
-                    );
+                    const response = await API.get(`/blogs?userId=${user.id}`);
                     setBlogs(response.data);
-                    // console.log("Response: ", response.data);
                     console.log("API Response: ", response.data);
                 } catch (error) {
                     setError("Error fetching blogs. Please try again later.");
@@ -48,18 +29,11 @@ function Home() {
         }
     }, [isLoggedIn, user?.id]);
 
-    // console.log("Blog Data: ", blogs);
-
-    // useEffect(() => {
-    //     console.log("Updated Blog Data: ", blogs);
-    // }, [blogs]);
-
     if (!isLoggedIn) {
         return <div>Please log in to see your profile and blogs.</div>;
     }
 
     return (
-        // <Headings type="h1" content="Hello World" classname="" />
         <div className="p-10 flex items-center justify-center">
             <div className="px-12 py-8 w-full">
                 <Headings
@@ -146,7 +120,7 @@ function Home() {
                     <div className="flex gap-12">
                         <Text
                             type="pre"
-                            content={`Total Posts: ${user.totalPosts}`}
+                            content={`Total Posts: ${blogs.length}`}
                             className="text-2xl"
                         />
                         <Text
@@ -190,11 +164,13 @@ function Home() {
                     {blogs.length > 0 ? (
                         <div className="max-h-[50rem] overflow-y-auto flex flex-col gap-10 items-center justify-start">
                             {blogs.map((blog) => (
-                                    <BlogCard blog={blog} key={blog.id}/>
+                                <BlogCard blog={blog} key={blog.id} />
                             ))}
                         </div>
                     ) : (
-                        <div>No blogs found</div>
+                        <div className="max-h-[50rem] overflow-y-auto flex flex-col gap-10 items-center justify-start text-2xl">
+                            No blogs found
+                        </div>
                     )}
                 </div>
             </div>

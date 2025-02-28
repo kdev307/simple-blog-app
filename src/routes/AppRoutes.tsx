@@ -9,29 +9,35 @@ import UserDetails from "../pages/user-details/UserDetails";
 import BlogDetails from "../pages/blog-details/BlogDetails";
 import useAuth from "../hooks/useAuth";
 import Home from "../pages/home/Home";
+import Layout from "../layouts/Layout";
+import { routes } from "../constants/routes";
 
 function AppRoutes() {
     const { isLoggedIn } = useAuth();
     return (
         <Routes>
             <Route
-                path="/"
+                path={routes.home}
                 element={
                     <PrivateRoutes>
-                        <Home />
+                        <Layout className="min-h-[70rem]">
+                            <Home />
+                        </Layout>
                     </PrivateRoutes>
                 }
             />
             <Route
-                path="/login"
+                path={routes.login}
                 element={
                     <PublicRoutes>
-                        <Login />
+                        <Layout className="min-h-[62.4rem]">
+                            <Login />
+                        </Layout>
                     </PublicRoutes>
                 }
             />
             <Route
-                path="/register"
+                path={routes.register}
                 element={
                     <PublicRoutes>
                         <Register />
@@ -40,7 +46,7 @@ function AppRoutes() {
             />
 
             <Route
-                path="/users"
+                path={routes.users}
                 element={
                     <PrivateRoutes>
                         <UserList />
@@ -48,29 +54,37 @@ function AppRoutes() {
                 }
             />
             <Route
-                path="/user/:id"
+                path={`${routes.userDetail}/:id`}
                 element={
                     <PrivateRoutes>
-                        <UserDetails />
+                        <Layout className="min-h-[69.8rem]">
+                            <UserDetails />
+                        </Layout>
                     </PrivateRoutes>
                 }
             />
             <Route
-                path="/"
+                path={routes.home}
                 element={
-                    isLoggedIn ? <Navigate to="/" /> : <Navigate to="/login" />
+                    isLoggedIn ? (
+                        <Navigate to={routes.home} />
+                    ) : (
+                        <Navigate to={routes.login} />
+                    )
                 }
             />
             <Route
-                path="/blog/:id"
+                path={`${routes.blogDetail}/:id`}
                 element={
                     <PrivateRoutes>
-                        <BlogDetails />
+                        <Layout className="min-h-[69.8rem]">
+                            <BlogDetails />
+                        </Layout>
                     </PrivateRoutes>
                 }
             />
             <Route
-                path="/blogs"
+                path={routes.blogs}
                 element={
                     <PrivateRoutes>
                         <BlogList />

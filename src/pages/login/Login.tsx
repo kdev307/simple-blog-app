@@ -1,18 +1,15 @@
 import { useState } from "react";
-import SubmitButton from "../../atoms/buttons/SubmitButton";
 import Headings from "../../atoms/headings/Headings";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
 import { Link, useNavigate } from "react-router-dom";
-// import dummyUserData from "../../users.json";
-// import data from "../../database/db.json";
 import useAuth from "../../hooks/useAuth";
-import axios from "axios";
+import API from "../../utils/api";
+import Buttons from "../../atoms/buttons/Buttons";
 
 function Login() {
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
-    // const [error, setError] = useState<string>("");
     const { login } = useAuth();
     const navigate = useNavigate();
 
@@ -35,10 +32,9 @@ function Login() {
         if (!passwordRegex.test(password)) {
             return "Password must contain at least one uppercase letter, one number, and one special character.";
         }
-        // const user = data.find((user) => user.email === email);
         try {
-            const response = await axios.get(
-                `http://localhost:5000/users?email=${email}`
+            const response = await API.get(
+                `/users?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
             );
 
             console.log("response: ", response);
@@ -78,7 +74,7 @@ function Login() {
                     content="Login"
                     classname="font-bold text-5xl m-4 p-4 text-center text-[#333]"
                 />
-                <form>
+                <form onSubmit={handleSubmit}>
                     <Labels text="Email" htmlFor="email" />
                     <br />
                     <Inputs
@@ -103,17 +99,16 @@ function Login() {
                     <br />
                     <br />
 
-                    <SubmitButton
-                        value="Login"
-                        type="submit"
-                        onClick={handleSubmit}
-                    />
+                    <Buttons content="Login" />
                 </form>
             </div>
             <div className="w-xl mx-auto p-6 my-12 bg-[#fffff0]  shadow-lg rounded-lg">
                 <p className="text-2xl text-center">
                     Don't have an account ?{" "}
-                    <Link to="/register" className="font-semibold">
+                    <Link
+                        to="/register"
+                        className="font-semibold text-[#8b6f4e] underline"
+                    >
                         Register
                     </Link>
                 </p>

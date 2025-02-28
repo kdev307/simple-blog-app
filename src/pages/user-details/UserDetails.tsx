@@ -1,51 +1,12 @@
 import { Link, useParams } from "react-router-dom";
 import { useContext, useEffect, useState } from "react";
-import axios from "axios";
 import { AuthContext } from "../../context/AuthContext";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
 import Buttons from "../../atoms/buttons/Buttons";
 import BlogCard from "../../organisms/blog-card/BlogCard";
-
-interface Blog {
-    id: string;
-    title: string;
-    userId: string;
-    author: string;
-    datePublished: string;
-    category: string;
-    content: string;
-    tags: string[];
-    comments: {
-        username: string;
-        comment: string;
-        date: string;
-    }[];
-    likes: number;
-}
-
-interface User {
-    id: string;
-    email: string;
-    password: string;
-    firstName: string;
-    lastName: string;
-    username: string;
-    age: number;
-    gender: string;
-    bio: string;
-    profilePicture: string;
-    socialLinks: {
-        twitter: string;
-        facebook: string;
-        instagram: string;
-    };
-    totalPosts: number;
-    followers: number;
-    following: number;
-    subscriptionPlan: string;
-    lastLogin: string;
-}
+import { Blog, User } from "../../types";
+import API from "../../utils/api";
 
 function UserDetails() {
     const { id } = useParams<{ id: string }>();
@@ -58,9 +19,7 @@ function UserDetails() {
         if (isLoggedIn && id) {
             const fetchUser = async () => {
                 try {
-                    const userResponse = await axios.get(
-                        `http://localhost:5000/users/${id}`
-                    );
+                    const userResponse = await API.get(`/users/${id}`);
                     setUser(userResponse.data);
                 } catch (error) {
                     setError("Error fetching user. Please try again later.");
@@ -76,9 +35,7 @@ function UserDetails() {
         if (isLoggedIn && user?.id) {
             const fetchBlogs = async () => {
                 try {
-                    const response = await axios.get(
-                        `http://localhost:5000/blogs?userId=${user.id}`
-                    );
+                    const response = await API.get(`/blogs?userId=${user.id}`);
                     setBlogs(response.data);
                 } catch (error) {
                     setError("Error fetching blogs. Please try again later.");
@@ -180,7 +137,7 @@ function UserDetails() {
                         <div className="flex gap-12">
                             <Text
                                 type="pre"
-                                content={`Total Posts: ${user.totalPosts}`}
+                                content={`Total Posts: ${blogs.length}`}
                                 className="text-2xl"
                             />
                             <Text
@@ -220,7 +177,7 @@ function UserDetails() {
                         <Headings
                             type="h2"
                             content={`${user.firstName}'s Blog`}
-                            classname="text-4xl font-semibold text-[#333] p-8"
+                            classname="text-4xl font-semibold text-[#333] p-8 text-center"
                         />
                         {blogs.length > 0 ? (
                             <div className="max-h-[50rem] overflow-y-auto flex flex-col gap-10 items-center justify-start">
@@ -229,7 +186,9 @@ function UserDetails() {
                                 ))}
                             </div>
                         ) : (
-                            <div>No blogs found</div>
+                            <div className="max-h-[50rem] overflow-y-auto flex flex-col gap-10 items-center justify-start text-2xl">
+                                No blogs found
+                            </div>
                         )}
                     </div>
                 </div>

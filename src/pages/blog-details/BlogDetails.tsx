@@ -1,32 +1,16 @@
 import { Link, useParams } from "react-router-dom";
-// import dummyBlogData from "../../blogs.json";
-import data from "../../database/db.json";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
 import Buttons from "../../atoms/buttons/Buttons";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
-
-interface Blog {
-    id: string;
-    title: string;
-    userId: string;
-    author: string;
-    datePublished: string;
-    content: string;
-    category: string;
-    tags: string[];
-    comments: {
-        username: string;
-        comment: string;
-        date: string;
-    }[];
-    likes: number;
-}
+import { Blog } from "../../types";
+import { BlogContext } from "../../context/BlogContext";
 
 function BlogDetails() {
     const { id } = useParams<{ id: string }>();
-    const blog: Blog | undefined = data.blogs.find((b) => b.id === id);
+    const { blogs } = useContext(BlogContext);
+    const blog: Blog | undefined = blogs.find((b: Blog) => b.id === id);
 
     const { user } = useContext(AuthContext);
 

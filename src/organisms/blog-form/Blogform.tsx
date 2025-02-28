@@ -9,17 +9,7 @@ import Buttons from "../../atoms/buttons/Buttons";
 import TagInput from "../../molecules/tag-input/TagInput";
 import Headings from "../../atoms/headings/Headings";
 import { BlogContext } from "../../context/BlogContext";
-
-interface Blog {
-    id: string;
-    title: string;
-    content: string;
-    tags: string[];
-    category: string;
-    userId: string;
-    author: string;
-    datePublished: string;
-}
+import { Blog } from "../../types";
 
 interface BlogFormProps {
     toggleBlogForm: () => void;
