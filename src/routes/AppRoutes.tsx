@@ -1,16 +1,15 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import Login from "../pages/login/Login";
-import PublicRoutes from "./PublicRoutes";
-import PrivateRoutes from "./PrivateRoutes";
 import Register from "../pages/register/Register";
 import UserList from "../pages/users/UserList";
 import BlogList from "../pages/blogs/BlogList";
 import UserDetails from "../pages/user-details/UserDetails";
 import BlogDetails from "../pages/blog-details/BlogDetails";
-import useAuth from "../hooks/useAuth";
 import Home from "../pages/home/Home";
 import Layout from "../layouts/Layout";
 import { routes } from "../constants/routes";
+import AuthRoutes from "./AuthRoutes";
+import useAuth from "../hooks/useAuth";
 
 function AppRoutes() {
     const { isLoggedIn } = useAuth();
@@ -19,48 +18,47 @@ function AppRoutes() {
             <Route
                 path={routes.home}
                 element={
-                    <PrivateRoutes>
+                    <AuthRoutes isPrivate={true}>
                         <Layout className="min-h-[70rem]">
                             <Home />
                         </Layout>
-                    </PrivateRoutes>
+                    </AuthRoutes>
                 }
             />
             <Route
                 path={routes.login}
                 element={
-                    <PublicRoutes>
+                    <AuthRoutes isPrivate={false}>
                         <Layout className="min-h-[62.4rem]">
                             <Login />
                         </Layout>
-                    </PublicRoutes>
+                    </AuthRoutes>
                 }
             />
             <Route
                 path={routes.register}
                 element={
-                    <PublicRoutes>
+                    <AuthRoutes isPrivate={false}>
                         <Register />
-                    </PublicRoutes>
+                    </AuthRoutes>
                 }
             />
-
             <Route
                 path={routes.users}
                 element={
-                    <PrivateRoutes>
+                    <AuthRoutes isPrivate={true}>
                         <UserList />
-                    </PrivateRoutes>
+                    </AuthRoutes>
                 }
             />
             <Route
                 path={`${routes.userDetail}/:id`}
                 element={
-                    <PrivateRoutes>
+                    <AuthRoutes isPrivate={true}>
                         <Layout className="min-h-[69.8rem]">
                             <UserDetails />
                         </Layout>
-                    </PrivateRoutes>
+                    </AuthRoutes>
                 }
             />
             <Route
@@ -76,19 +74,19 @@ function AppRoutes() {
             <Route
                 path={`${routes.blogDetail}/:id`}
                 element={
-                    <PrivateRoutes>
+                    <AuthRoutes isPrivate={true}>
                         <Layout className="min-h-[69.8rem]">
                             <BlogDetails />
                         </Layout>
-                    </PrivateRoutes>
+                    </AuthRoutes>
                 }
             />
             <Route
                 path={routes.blogs}
                 element={
-                    <PrivateRoutes>
+                    <AuthRoutes isPrivate={true}>
                         <BlogList />
-                    </PrivateRoutes>
+                    </AuthRoutes>
                 }
             />
         </Routes>
