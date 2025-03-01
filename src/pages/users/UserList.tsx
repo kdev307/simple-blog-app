@@ -5,9 +5,11 @@ import data from "../../database/db.json";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import { User } from "../../types";
+import useAuth from "../../hooks/useAuth";
 
 function UserList() {
-    const { user } = useContext(AuthContext);
+    // const { user } = useContext(AuthContext);
+    const { user } = useAuth();
 
     return (
         <>

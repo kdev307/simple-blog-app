@@ -12,7 +12,7 @@ import AuthRoutes from "./AuthRoutes";
 import useAuth from "../hooks/useAuth";
 
 function AppRoutes() {
-    const { isLoggedIn } = useAuth();
+    const { user } = useAuth();
     return (
         <Routes>
             <Route
@@ -64,7 +64,7 @@ function AppRoutes() {
             <Route
                 path={routes.home}
                 element={
-                    isLoggedIn ? (
+                    user ? (
                         <Navigate to={routes.home} />
                     ) : (
                         <Navigate to={routes.login} />

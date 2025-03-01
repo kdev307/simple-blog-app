@@ -219,6 +219,28 @@
       "following": 0,
       "subscriptionPlan": "Basic",
       "lastLogin": "2025-02-25T09:06:06.805Z"
+    },
+    {
+      "id": "5fe8",
+      "firstName": "Test",
+      "lastName": "4",
+      "email": "test4.user@example.com",
+      "password": "Test@1234",
+      "username": "test4.user@example.com",
+      "age": 55,
+      "gender": "Male",
+      "bio": "Testing user during code refactoring\n",
+      "profilePicture": "https://i.pravatar.cc/1000/",
+      "socialLinks": {
+        "twitter": "https://twitter.com/Test_4_55",
+        "facebook": "https://facebook.com/Test_4_55",
+        "instagram": "https://instagram.com/Test_4_55"
+      },
+      "totalPosts": 0,
+      "followers": 0,
+      "following": 0,
+      "subscriptionPlan": "Basic",
+      "lastLogin": "2025-03-01T06:30:53.429Z"
     }
   ],
   "blogs": [

@@ -7,12 +7,12 @@ import API from "../../utils/api";
 import { Blog } from "../../types";
 
 function Home() {
-    const { isLoggedIn, user } = useContext(AuthContext);
+    const { user } = useContext(AuthContext);
     const [blogs, setBlogs] = useState<Blog[]>([]);
     const [error, setError] = useState<string>("");
 
     useEffect(() => {
-        if (isLoggedIn && user?.id) {
+        if (user?.id) {
             const fetchBlogs = async () => {
                 try {
                     console.log("Making API request...");
@@ -27,9 +27,11 @@ function Home() {
 
             fetchBlogs();
         }
-    }, [isLoggedIn, user?.id]);
+        // }, [isLoggedIn, user?.id]);
+    }, [user?.id]);
 
-    if (!isLoggedIn) {
+    // if (!isLoggedIn) {
+    if (!user) {
         return <div>Please log in to see your profile and blogs.</div>;
     }
 

@@ -2,6 +2,7 @@ import React from "react";
 
 type InputProps = {
     type: string;
+    name?: string;
     placeholder?: string;
     value?: string | number;
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
@@ -12,6 +13,7 @@ type InputProps = {
 
 function Inputs({
     type,
+    name,
     placeholder,
     value,
     onChange,
@@ -22,6 +24,7 @@ function Inputs({
     return (
         <input
             type={type}
+            name={name}
             placeholder={placeholder}
             value={value}
             onChange={onChange}

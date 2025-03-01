@@ -10,13 +10,13 @@ function AuthRoutes({
     children: JSX.Element;
     isPrivate: boolean;
 }) {
-    const { isLoggedIn } = useAuth();
+    const { user } = useAuth();
 
-    if (isPrivate && !isLoggedIn) {
+    if (isPrivate && !user) {
         return <Navigate to={routes.login} />;
     }
 
-    if (!isPrivate && isLoggedIn) {
+    if (!isPrivate && user) {
         return <Navigate to={routes.home} />;
     }
 
