@@ -3,12 +3,20 @@ interface TextareaProps {
     onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
     placeholder: string;
     className?: string;
+    name?: string;
 }
 
-function TextArea({ value, onChange, placeholder, className }: TextareaProps) {
+function TextArea({
+    value,
+    onChange,
+    placeholder,
+    className,
+    name,
+}: TextareaProps) {
     return (
         <div>
             <textarea
+                name={name}
                 value={value}
                 onChange={onChange}
                 placeholder={placeholder}

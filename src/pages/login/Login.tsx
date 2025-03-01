@@ -1,71 +1,15 @@
-import { useState } from "react";
 import Headings from "../../atoms/headings/Headings";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
-import { Link, useNavigate } from "react-router-dom";
-import useAuth from "../../hooks/useAuth";
-import API from "../../utils/api";
+import { Link } from "react-router-dom";
 import Buttons from "../../atoms/buttons/Buttons";
+import useLogin from "../../hooks/useLogin";
+import Loader from "../../atoms/loader/Loader";
+import Error from "../../atoms/errors/Error";
+import { routes } from "../../constants/routes";
 
 function Login() {
-    const [email, setEmail] = useState<string>("");
-    const [password, setPassword] = useState<string>("");
-    const { login } = useAuth();
-    const navigate = useNavigate();
-
-    const validateUser = async (email: string, password: string) => {
-        if (!email || !password) {
-            return "Please fill in both fields.";
-        }
-
-        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-        if (!emailRegex.test(email)) {
-            return "Please enter a valid email address.";
-        }
-
-        if (password.length < 8) {
-            return "Password must be at least 8 characters long.";
-        }
-
-        const passwordRegex =
-            /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
-        if (!passwordRegex.test(password)) {
-            return "Password must contain at least one uppercase letter, one number, and one special character.";
-        }
-        try {
-            const response = await API.get(
-                `/users?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
-            );
-
-            console.log("response: ", response);
-
-            const user = response.data[0];
-            if (!user) {
-                return "Invalid User";
-            } else if (user.password !== password) {
-                return "Invalid Password";
-            }
-
-            return user;
-        } catch (error) {
-            console.error("Error while checking user:", error);
-            return "Something went wrong. Please try again.";
-        }
-    };
-
-    const handleSubmit = async () => {
-        const user = await validateUser(email, password);
-        if (typeof user === "string") {
-            alert(user);
-        } else {
-            alert(`Email: ${email} and ${password}`);
-            login(user);
-            navigate("/");
-        }
-        setEmail("");
-        setPassword("");
-    };
-
+    const { formData, loading, error, handleChange, handleSubmit } = useLogin();
     return (
         <>
             <div className="w-xl mx-auto mt-30 p-6 bg-[#fffff0] shadow-lg rounded-lg">
@@ -79,9 +23,10 @@ function Login() {
                     <br />
                     <Inputs
                         type="email"
+                        name="email"
                         placeholder="john.doe@example.com"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        value={formData.email}
+                        onChange={handleChange}
                         className=""
                     />
                     <br />
@@ -91,14 +36,16 @@ function Login() {
                     <br />
                     <Inputs
                         type="password"
+                        name="password"
                         placeholder="Enter your password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
+                        value={formData.password}
+                        onChange={handleChange}
                         className=""
                     />
                     <br />
                     <br />
-
+                    {loading && <Loader />}
+                    {error && <Error error={error} />}
                     <Buttons content="Login" />
                 </form>
             </div>
@@ -106,7 +53,7 @@ function Login() {
                 <p className="text-2xl text-center">
                     Don't have an account ?{" "}
                     <Link
-                        to="/register"
+                        to={routes.register}
                         className="font-semibold text-[#8b6f4e] underline"
                     >
                         Register

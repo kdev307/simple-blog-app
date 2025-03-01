@@ -6,9 +6,12 @@ import Dropdown from "../../atoms/dropdown/Dropdown";
 import TextArea from "../../atoms/textarea/TextArea";
 import Buttons from "../../atoms/buttons/Buttons";
 import useRegister from "../../hooks/useRegister";
+import Loader from "../../atoms/loader/Loader";
+import Error from "../../atoms/errors/Error";
 
 function Register() {
-    const { formData, handleChange, handleSubmit } = useRegister();
+    const { formData, formErrors, handleChange, handleSubmit, loading, error } =
+        useRegister();
 
     return (
         <>
@@ -19,10 +22,7 @@ function Register() {
                     classname="font-bold text-5xl m-4 p-4 text-center text-[#333]"
                 />
 
-                <form
-                    onSubmit={handleSubmit}
-                    // className="w-full flex flex-col items-center justify-center gap-4 py-6 px-12"
-                >
+                <form onSubmit={handleSubmit}>
                     <Labels text="First Name" htmlFor="firstName" />
                     <br />
                     <Inputs
@@ -33,6 +33,9 @@ function Register() {
                         onChange={handleChange}
                         className=""
                     />
+                    {formErrors.firstName && (
+                        <Error error={formErrors.firstName} />
+                    )}
                     <br />
                     <br />
 
@@ -46,6 +49,9 @@ function Register() {
                         onChange={handleChange}
                         className=""
                     />
+                    {formErrors.lastName && (
+                        <Error error={formErrors.lastName} />
+                    )}
                     <br />
                     <br />
 
@@ -59,6 +65,7 @@ function Register() {
                         onChange={handleChange}
                         className=""
                     />
+                    {formErrors.email && <Error error={formErrors.email} />}
                     <br />
                     <br />
 
@@ -72,6 +79,9 @@ function Register() {
                         onChange={handleChange}
                         className=""
                     />
+                    {formErrors.password && (
+                        <Error error={formErrors.password} />
+                    )}
                     <br />
                     <br />
 
@@ -85,6 +95,9 @@ function Register() {
                         onChange={handleChange}
                         className=""
                     />
+                    {formErrors.confirmPassword && (
+                        <Error error={formErrors.confirmPassword} />
+                    )}
                     <br />
                     <br />
                     <Labels text="Age" htmlFor="age" />
@@ -97,6 +110,7 @@ function Register() {
                         onChange={handleChange}
                         className=""
                     />
+                    {formErrors.age && <Error error={formErrors.age} />}
                     <br />
                     <br />
 
@@ -109,24 +123,29 @@ function Register() {
                         onChange={handleChange}
                         options={["Male", "Female", "Other"]}
                     />
+                    {formErrors.gender && <Error error={formErrors.gender} />}
                     <br />
                     <br />
 
                     <Labels text="Bio" htmlFor="bio" />
                     <br />
                     <TextArea
+                        name="bio"
                         value={formData.bio}
                         onChange={handleChange}
                         placeholder="Tell us a little about yourself"
                     />
+                    {formErrors.bio && <Error error={formErrors.bio} />}
                     <br />
                     <br />
-                    <Buttons content="Register" />
+                    {loading && <Loader />}
+                    <Buttons content="Register" disabled={loading} />
+                    {error && <Error error={error} />}
                 </form>
             </div>
-            <div className="w-xl mx-auto p-6 my-12 bg-[#fffff0]  shadow-lg rounded-lg">
+            <div className="w-xl mx-auto p-6 my-12 bg-[#fffff0] shadow-lg rounded-lg">
                 <p className="text-2xl text-center">
-                    Already have an account ?{" "}
+                    Already have an account?{" "}
                     <Link
                         to="/login"
                         className="font-semibold text-[#8b6f4e] underline"
