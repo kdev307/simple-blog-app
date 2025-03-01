@@ -1,7 +1,7 @@
 // import { useEffect, useState } from "react";
 import "./App.css";
-import Footer from "./molecules/footer/Footer";
-import Header from "./molecules/header/Header";
+import Footer from "./components/molecules/footer/Footer";
+import Header from "./components/molecules/header/Header";
 import { BrowserRouter } from "react-router-dom";
 import AppRoutes from "./routes/AppRoutes";
 import { AuthProvider } from "./context/AuthContext";

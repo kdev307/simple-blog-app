@@ -3,10 +3,10 @@ import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
 import { Link } from "react-router-dom";
 import Buttons from "../../atoms/buttons/Buttons";
-import useLogin from "../../hooks/useLogin";
+import useLogin from "../../../hooks/useLogin";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
-import { routes } from "../../constants/routes";
+import { routes } from "../../../constants/routes";
 
 function Login() {
     const { formData, loading, error, handleChange, handleSubmit } = useLogin();

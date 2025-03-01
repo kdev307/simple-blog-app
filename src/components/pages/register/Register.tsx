@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import Dropdown from "../../atoms/dropdown/Dropdown";
 import TextArea from "../../atoms/textarea/TextArea";
 import Buttons from "../../atoms/buttons/Buttons";
-import useRegister from "../../hooks/useRegister";
+import useRegister from "../../../hooks/useRegister";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 

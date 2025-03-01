@@ -241,21 +241,6 @@
       "following": 0,
       "subscriptionPlan": "Basic",
       "lastLogin": "2025-03-01T06:30:53.429Z"
-    },
-    {
-      "id": "65a5",
-      "email": "test.user@example.com",
-      "password": "Abcd1234!@#$"
-    },
-    {
-      "id": "d048",
-      "email": "test.user@example.com",
-      "password": "Abcd1234!@#$"
-    },
-    {
-      "id": "0280",
-      "email": "test4.user@example.com",
-      "password": "Test@1234"
     }
   ],
   "blogs": [
@@ -492,6 +477,21 @@
         "API",
         "Test",
         "Blog"
+      ],
+      "comments": [],
+      "likes": 0
+    },
+    {
+      "id": "f97e",
+      "userId": "d22a",
+      "title": "Testing something",
+      "author": "Test User",
+      "datePublished": "2025-03-01T12:07:34.057Z",
+      "category": "Test",
+      "content": "very much confused how to proceed in the project whether to use contexts or custom hooks\n",
+      "tags": [
+        "test",
+        "category"
       ],
       "comments": [],
       "likes": 0

@@ -1,13 +1,14 @@
 import { useContext, useEffect, useState } from "react";
 import Headings from "../../atoms/headings/Headings";
-import { AuthContext } from "../../context/AuthContext";
+import { AuthContext } from "../../../context/AuthContext";
 import Text from "../../atoms/text/Text";
 import BlogCard from "../../organisms/blog-card/BlogCard";
-import API from "../../utils/api";
-import { Blog } from "../../types";
+import API from "../../../utils/api";
+import { Blog } from "../../../types";
+import useAuth from "../../../hooks/useAuth";
 
 function Home() {
-    const { user } = useContext(AuthContext);
+    const { user } = useAuth();
     const [blogs, setBlogs] = useState<Blog[]>([]);
     const [error, setError] = useState<string>("");
 

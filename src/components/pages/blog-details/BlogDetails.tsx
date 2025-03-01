@@ -2,17 +2,16 @@ import { Link, useParams } from "react-router-dom";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
 import Buttons from "../../atoms/buttons/Buttons";
-import { useContext } from "react";
-import { AuthContext } from "../../context/AuthContext";
-import { Blog } from "../../types";
-import { BlogContext } from "../../context/BlogContext";
+import useAuth from "../../../hooks/useAuth";
+import useFetchBlogDetails from "../../../hooks/useFetchBlogDetails";
+import Loader from "../../atoms/loader/Loader";
+import Error from "../../atoms/errors/Error";
 
 function BlogDetails() {
     const { id } = useParams<{ id: string }>();
-    const { blogs } = useContext(BlogContext);
-    const blog: Blog | undefined = blogs.find((b: Blog) => b.id === id);
+    const { blog, loading, error } = useFetchBlogDetails(id);
 
-    const { user } = useContext(AuthContext);
+    const { user } = useAuth();
 
     if (!blog) {
         return <div>Blog not found!</div>;
@@ -24,6 +23,8 @@ function BlogDetails() {
                 <Link to="/blogs">
                     <Buttons content="Go Back" />
                 </Link>
+                {loading && <Loader />}
+                {error && <Error error={error} />}
                 {user.id === blog.userId && (
                     <div className="self-end flex items-center justify-center gap-8">
                         <Buttons content="Edit" />

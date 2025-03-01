@@ -1,6 +1,4 @@
-import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
-import { AuthContext } from "../../context/AuthContext";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
 import TextArea from "../../atoms/textarea/TextArea";
@@ -8,8 +6,9 @@ import { useState } from "react";
 import Buttons from "../../atoms/buttons/Buttons";
 import TagInput from "../../molecules/tag-input/TagInput";
 import Headings from "../../atoms/headings/Headings";
-import { BlogContext } from "../../context/BlogContext";
-import { Blog } from "../../types";
+import { Blog } from "../../../types";
+import useAuth from "../../../hooks/useAuth";
+import useBlog from "../../../hooks/useBlog";
 
 interface BlogFormProps {
     toggleBlogForm: () => void;
@@ -18,8 +17,8 @@ interface BlogFormProps {
 }
 
 function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
-    const { user } = useContext(AuthContext);
-    const { addBlog, editBlog } = useContext(BlogContext);
+    const { user } = useAuth();
+    const { addBlog, editBlog } = useBlog();
     const [title, setTitle] = useState<string>(editingBlog?.title || "");
     const [content, setContent] = useState<string>(editingBlog?.content || "");
     const [category, setCategory] = useState<string>(

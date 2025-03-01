@@ -3,19 +3,19 @@ import { Link } from "react-router-dom";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
 import Buttons from "../../atoms/buttons/Buttons";
-import { useContext } from "react";
-import { AuthContext } from "../../context/AuthContext";
-import { BlogContext } from "../../context/BlogContext";
 import Blogform from "../blog-form/Blogform";
-import { Blog } from "../../types";
+import { Blog } from "../../../types";
+import useAuth from "../../../hooks/useAuth";
+import useBlog from "../../../hooks/useBlog";
+import { routes } from "../../../constants/routes";
 
 interface BlogCardProps {
     blog: Blog;
 }
 
 function BlogCard({ blog }: BlogCardProps) {
-    const { user } = useContext(AuthContext);
-    const { deleteBlog } = useContext(BlogContext);
+    const { user } = useAuth();
+    const { deleteBlog } = useBlog();
     const [isEditing, setIsEditing] = useState<boolean>(false);
 
     const handleEdit = () => {
@@ -29,7 +29,7 @@ function BlogCard({ blog }: BlogCardProps) {
     return (
         <div className="flex flex-col gap-8 border-2 p-12 rounded-lg border-[#8b6f4e] w-full">
             <div className="flex flex-col items-start justify-start gap-4">
-                <Link to={`/blog/${blog.id}`}>
+                <Link to={`${routes.blogs}/${blog.id}`}>
                     <Headings
                         type="h3"
                         content={blog.title}

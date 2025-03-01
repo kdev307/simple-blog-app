@@ -1,12 +1,12 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import Login from "../pages/login/Login";
-import Register from "../pages/register/Register";
-import UserList from "../pages/users/UserList";
-import BlogList from "../pages/blogs/BlogList";
-import UserDetails from "../pages/user-details/UserDetails";
-import BlogDetails from "../pages/blog-details/BlogDetails";
-import Home from "../pages/home/Home";
-import Layout from "../layouts/Layout";
+import Login from "../components/pages/login/Login";
+import Register from "../components/pages/register/Register";
+import UserList from "../components/pages/users/UserList";
+import BlogList from "../components/pages/blogs/BlogList";
+import UserDetails from "../components/pages/user-details/UserDetails";
+import BlogDetails from "../components/pages/blog-details/BlogDetails";
+import Home from "../components/pages/home/Home";
+import Layout from "../components/layouts/Layout";
 import { routes } from "../constants/routes";
 import AuthRoutes from "./AuthRoutes";
 import useAuth from "../hooks/useAuth";
@@ -52,7 +52,7 @@ function AppRoutes() {
                 }
             />
             <Route
-                path={`${routes.userDetail}/:id`}
+                path={`${routes.users}/:id`}
                 element={
                     <AuthRoutes isPrivate={true}>
                         <Layout className="min-h-[69.8rem]">
@@ -72,7 +72,7 @@ function AppRoutes() {
                 }
             />
             <Route
-                path={`${routes.blogDetail}/:id`}
+                path={`${routes.blogs}/:id`}
                 element={
                     <AuthRoutes isPrivate={true}>
                         <Layout className="min-h-[69.8rem]">

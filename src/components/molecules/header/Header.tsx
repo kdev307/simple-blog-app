@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import Buttons from "../../atoms/buttons/Buttons";
 import Logo from "../../atoms/logo/Logo";
-import useAuth from "../../hooks/useAuth";
-import { routes } from "../../constants/routes";
+import useAuth from "../../../hooks/useAuth";
+import { routes } from "../../../constants/routes";
 
 function Header() {
     const { user, logout } = useAuth();

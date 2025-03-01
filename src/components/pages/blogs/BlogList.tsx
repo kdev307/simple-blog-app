@@ -1,19 +1,22 @@
 import Buttons from "../../atoms/buttons/Buttons";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Blogform from "../../organisms/blog-form/Blogform";
 import BlogCard from "../../organisms/blog-card/BlogCard";
 import Headings from "../../atoms/headings/Headings";
-import { BlogContext } from "../../context/BlogContext";
-import { Blog } from "../../types";
+import { Blog } from "../../../types";
+import useFetchBlogs from "../../../hooks/useFetchBlogs";
+import Loader from "../../atoms/loader/Loader";
+import Error from "../../atoms/errors/Error";
 
 function BlogList() {
     const [showBlogForm, setShowBlogForm] = useState<boolean>(false);
 
-    const { blogs, fetchBlogs } = useContext(BlogContext);
+    // const { blogs, fetchBlogs } = useBlog();
+    const { blogs, loading, error } = useFetchBlogs();
 
-    useEffect(() => {
-        fetchBlogs();
-    }, [fetchBlogs]);
+    // useEffect(() => {
+    //     fetchBlogs();
+    // }, [fetchBlogs]);
 
     const toggleBlogForm = () => {
         setShowBlogForm(!showBlogForm);
@@ -34,6 +37,8 @@ function BlogList() {
                         />
                     </div>
                 )}
+                {loading && <Loader />}
+                {error && <Error error={error} />}
 
                 {blogs.map((blog: Blog) => (
                     <BlogCard key={blog.id} blog={blog} />
