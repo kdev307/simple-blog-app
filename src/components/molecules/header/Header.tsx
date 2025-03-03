@@ -23,18 +23,8 @@ function Header() {
                 </ul>
             )}
             <div className="flex items-center justify-center gap-8">
-                {!user ? (
-                    <>
-                        <Link to={routes.login}>
-                            <Buttons content="Log In" />
-                        </Link>
-                        <Link to={routes.register}>
-                            <Buttons content="Sign Up" />
-                        </Link>
-                    </>
-                ) : (
-                    <Buttons content="Log Out" onClick={logout} />
-                )}
+                
+                {user && <Buttons content="Log Out" onClick={logout} />}
             </div>
         </div>
     );

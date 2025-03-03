@@ -9,7 +9,8 @@ import Error from "../../atoms/errors/Error";
 import { routes } from "../../../constants/routes";
 
 function Login() {
-    const { formData, loading, error, handleChange, handleSubmit } = useLogin();
+    const { formData, loading, error, handleChange, handleSubmit, emailRef } =
+        useLogin();
     return (
         <>
             <div className="w-xl mx-auto mt-30 p-6 bg-[#fffff0] shadow-lg rounded-lg">
@@ -28,6 +29,7 @@ function Login() {
                         value={formData.email}
                         onChange={handleChange}
                         className=""
+                        ref={emailRef}
                     />
                     <br />
                     <br />

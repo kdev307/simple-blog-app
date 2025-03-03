@@ -15,7 +15,7 @@ function UserDetails() {
     const { id } = useParams<{ id: string }>();
     const { user } = useAuth();
     const {
-        user: currentUser,
+        user: fetchedUser,
         loading: userLoading,
         error: userError,
     } = useFetchUserDetails(id);
@@ -33,7 +33,7 @@ function UserDetails() {
         return <Error error={blogsError} />;
     }
 
-    if (!currentUser) {
+    if (!fetchedUser) {
         return <Error error="User not found" />;
     }
 
@@ -48,29 +48,29 @@ function UserDetails() {
                 <div className="w-full">
                     <div className="flex items-center justify-start gap-12 p-4">
                         <img
-                            src={currentUser.profilePicture}
-                            alt={`${currentUser.firstName} ${currentUser.lastName}`}
+                            src={fetchedUser.profilePicture}
+                            alt={`${fetchedUser.firstName} ${fetchedUser.lastName}`}
                             className="w-80 rounded-full"
                         />
                         <div className="flex flex-col items-start justify-start gap-4">
                             <Headings
                                 type="h2"
-                                content={`${currentUser.firstName} ${currentUser.lastName}`}
+                                content={`${fetchedUser.firstName} ${fetchedUser.lastName}`}
                                 classname="text-5xl font-bold text-[#333]"
                             />
                             <Text
                                 type="pre"
-                                content={`Username: ${currentUser.username}`}
+                                content={`Username: ${fetchedUser.username}`}
                                 className="text-2xl"
                             />
                             <Text
                                 type="pre"
-                                content={`Age: ${currentUser.age}`}
+                                content={`Age: ${fetchedUser.age}`}
                                 className="text-2xl"
                             />
                             <Text
                                 type="pre"
-                                content={`Gender: ${currentUser.gender}`}
+                                content={`Gender: ${fetchedUser.gender}`}
                                 className="text-2xl"
                             />
                         </div>
@@ -82,7 +82,7 @@ function UserDetails() {
                             content="Bio"
                             classname="text-3xl font-semibold text-[#333]"
                         />
-                        <Text type="para" content={currentUser.bio} />
+                        <Text type="para" content={fetchedUser.bio} />
                     </div>
 
                     <div className="py-4">
@@ -93,21 +93,21 @@ function UserDetails() {
                         />
                         <div className="flex gap-6 mt-4 text-xl font-semibold">
                             <a
-                                href={currentUser.socialLinks.twitter}
+                                href={fetchedUser.socialLinks.twitter}
                                 target="_blank"
                                 className="text-blue-500"
                             >
                                 Twitter
                             </a>
                             <a
-                                href={currentUser.socialLinks.facebook}
+                                href={fetchedUser.socialLinks.facebook}
                                 target="_blank"
                                 className="text-blue-700"
                             >
                                 Facebook
                             </a>
                             <a
-                                href={currentUser.socialLinks.instagram}
+                                href={fetchedUser.socialLinks.instagram}
                                 target="_blank"
                                 className="text-pink-500"
                             >
@@ -130,17 +130,17 @@ function UserDetails() {
                             />
                             <Text
                                 type="pre"
-                                content={`Followers: ${currentUser.followers}`}
+                                content={`Followers: ${fetchedUser.followers}`}
                                 className="text-2xl"
                             />
                             <Text
                                 type="pre"
-                                content={`Following: ${currentUser.following}`}
+                                content={`Following: ${fetchedUser.following}`}
                                 className="text-2xl"
                             />
                             <Text
                                 type="pre"
-                                content={`Subscription Plan: ${currentUser.subscriptionPlan}`}
+                                content={`Subscription Plan: ${fetchedUser.subscriptionPlan}`}
                                 className="text-2xl"
                             />
                         </div>
@@ -154,7 +154,7 @@ function UserDetails() {
                         />
                         <Text
                             type="pre"
-                            content={`Last login: ${new Date(currentUser.lastLogin).toLocaleDateString()} at ${new Date(currentUser.lastLogin).toLocaleTimeString()}`}
+                            content={`Last login: ${new Date(fetchedUser.lastLogin).toLocaleDateString()} at ${new Date(fetchedUser.lastLogin).toLocaleTimeString()}`}
                             className="text-2xl"
                         />
                     </div>
@@ -164,7 +164,7 @@ function UserDetails() {
                     <div className="w-full">
                         <Headings
                             type="h2"
-                            content={`${currentUser.firstName}'s Blog`}
+                            content={`${fetchedUser.firstName}'s Blog`}
                             classname="text-4xl font-semibold text-[#333] p-8 text-center"
                         />
                         {userBlogs.length > 0 ? (

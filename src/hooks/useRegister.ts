@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { routes } from "../constants/routes";
 import API from "../utils/api";
@@ -33,6 +33,12 @@ function useRegister() {
     const [formErrors, setFormErrors] = useState<FormErrors>({});
     const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
+
+    const firstNameRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        firstNameRef.current?.focus();
+    }, []);
 
     const navigate = useNavigate();
 
@@ -154,7 +160,15 @@ function useRegister() {
         });
         setFormErrors({});
     };
-    return { formData, formErrors, handleChange, handleSubmit, loading, error };
+    return {
+        formData,
+        formErrors,
+        handleChange,
+        handleSubmit,
+        loading,
+        error,
+        firstNameRef,
+    };
 }
 
 export default useRegister;

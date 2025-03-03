@@ -1,6 +1,6 @@
 import React from "react";
 
-type InputProps = {
+interface InputProps {
     type: string;
     name?: string;
     placeholder?: string;
@@ -9,7 +9,8 @@ type InputProps = {
     onKeyDown?: (e: React.KeyboardEvent) => void;
     required?: boolean;
     className: string;
-};
+    ref?: React.RefObject<HTMLInputElement>;
+}
 
 function Inputs({
     type,
@@ -20,6 +21,7 @@ function Inputs({
     onKeyDown,
     className,
     required = true,
+    ref,
 }: InputProps) {
     return (
         <input
@@ -31,6 +33,7 @@ function Inputs({
             onKeyDown={onKeyDown}
             required={required}
             className={`${className} w-full p-4 text-xl box-border border rounded-md border-[#222] text-[#000] placeholder:-[#222] placeholder:text-xl placeholder-opacity-50 bg-[#fff]`}
+            ref={ref}
         />
     );
 }
