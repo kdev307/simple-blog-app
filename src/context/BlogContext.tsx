@@ -1,9 +1,12 @@
 import React, { createContext, useState, useEffect } from "react";
 import API from "../utils/api";
 import { Blog } from "../types";
+import { fetchBlogsRequest } from "../api/getRequests";
 
 interface BlogContextType {
     blogs: Blog[];
+    loading: boolean;
+    error: string | null;
     fetchBlogs: () => void;
     addBlog: (blog: Blog) => void;
     editBlog: (id: string, updatedBlog: Blog) => void;
@@ -14,17 +17,25 @@ const BlogContext = createContext<BlogContextType | undefined>(undefined);
 
 function BlogProvider({ children }: { children: React.ReactNode }) {
     const [blogs, setBlogs] = useState<Blog[]>([]);
+    const [loading, setLoading] = useState<boolean>(false);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         fetchBlogs();
-    }, []);
+    }, [blogs]);
 
     const fetchBlogs = async () => {
         try {
-            const response = await API.get("/blogs");
-            setBlogs(response.data);
+            // const response = await API.get("/blogs");
+            // setBlogs(response.data);
+            setLoading(true);
+            const blogs = await fetchBlogsRequest();
+            setBlogs(blogs);
         } catch (error) {
             console.error("Error fetching blogs:", error);
+            setError("Failed to fetch blogs. Please try again.");
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -59,7 +70,15 @@ function BlogProvider({ children }: { children: React.ReactNode }) {
 
     return (
         <BlogContext.Provider
-            value={{ blogs, fetchBlogs, addBlog, editBlog, deleteBlog }}
+            value={{
+                blogs,
+                fetchBlogs,
+                addBlog,
+                editBlog,
+                deleteBlog,
+                loading,
+                error,
+            }}
         >
             {children}
         </BlogContext.Provider>

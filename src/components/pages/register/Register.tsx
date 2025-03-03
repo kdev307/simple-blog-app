@@ -10,8 +10,15 @@ import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 
 function Register() {
-    const { formData, formErrors, handleChange, handleSubmit, loading, error } =
-        useRegister();
+    const {
+        formData,
+        formErrors,
+        handleChange,
+        handleSubmit,
+        loading,
+        error,
+        firstNameRef,
+    } = useRegister();
 
     return (
         <>
@@ -32,6 +39,7 @@ function Register() {
                         value={formData.firstName}
                         onChange={handleChange}
                         className=""
+                        ref={firstNameRef}
                     />
                     {formErrors.firstName && (
                         <Error error={formErrors.firstName} />

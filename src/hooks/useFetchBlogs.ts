@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Blog } from "../types";
-import { fetchBlogs } from "../api/getRequests";
+import { fetchBlogsRequest } from "../api/getRequests";
 
 function useFetchBlogs() {
     const [blogs, setBlogs] = useState<Blog[]>([]);
@@ -11,7 +11,7 @@ function useFetchBlogs() {
         const getBlogs = async () => {
             try {
                 setLoading(true);
-                const blogs = await fetchBlogs();
+                const blogs = await fetchBlogsRequest();
                 setBlogs(blogs);
             } catch (error) {
                 console.error("Error fetching blogs:", error);

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useAuth from "./useAuth";
 import API from "../utils/api";
@@ -17,6 +17,12 @@ const useLogin = () => {
     });
     const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
+
+    const emailRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        emailRef.current?.focus();
+    }, []);
 
     const { login } = useAuth();
     const navigate = useNavigate();
@@ -80,6 +86,7 @@ const useLogin = () => {
         error,
         handleChange,
         handleSubmit,
+        emailRef,
     };
 };
 
