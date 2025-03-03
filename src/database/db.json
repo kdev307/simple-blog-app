@@ -219,6 +219,28 @@
       "following": 0,
       "subscriptionPlan": "Basic",
       "lastLogin": "2025-02-25T09:06:06.805Z"
+    },
+    {
+      "id": "5fe8",
+      "firstName": "Test",
+      "lastName": "4",
+      "email": "test4.user@example.com",
+      "password": "Test@1234",
+      "username": "test4.user@example.com",
+      "age": 55,
+      "gender": "Male",
+      "bio": "Testing user during code refactoring\n",
+      "profilePicture": "https://i.pravatar.cc/1000/",
+      "socialLinks": {
+        "twitter": "",
+        "facebook": "",
+        "instagram": ""
+      },
+      "totalPosts": 0,
+      "followers": 0,
+      "following": 0,
+      "subscriptionPlan": "Basic",
+      "lastLogin": "2025-03-01T06:30:53.429Z"
     }
   ],
   "blogs": [
@@ -442,6 +464,37 @@
       "comments": [],
       "likes": 0,
       "id": "a930"
+    },
+    {
+      "id": "83c6",
+      "userId": "d22a",
+      "title": "API test",
+      "author": "Test User",
+      "datePublished": "2025-02-27T12:22:57.952Z",
+      "category": "Test",
+      "content": "Testing blog form by updating the methods and using function present in utils file and relative paths",
+      "tags": [
+        "API",
+        "Test",
+        "Blog"
+      ],
+      "comments": [],
+      "likes": 0
+    },
+    {
+      "id": "f97e",
+      "userId": "d22a",
+      "title": "Testing something",
+      "author": "Test User",
+      "datePublished": "2025-03-01T12:07:34.057Z",
+      "category": "Test",
+      "content": "very much confused how to proceed in the project whether to use contexts or custom hooks\n",
+      "tags": [
+        "test",
+        "category"
+      ],
+      "comments": [],
+      "likes": 0
     }
   ]
 }

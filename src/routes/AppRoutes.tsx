@@ -1,80 +1,92 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import Login from "../pages/login/Login";
-import PublicRoutes from "./PublicRoutes";
-import PrivateRoutes from "./PrivateRoutes";
-import Register from "../pages/register/Register";
-import UserList from "../pages/users/UserList";
-import BlogList from "../pages/blogs/BlogList";
-import UserDetails from "../pages/user-details/UserDetails";
-import BlogDetails from "../pages/blog-details/BlogDetails";
+import Login from "../components/pages/login/Login";
+import Register from "../components/pages/register/Register";
+import UserList from "../components/pages/users/UserList";
+import BlogList from "../components/pages/blogs/BlogList";
+import UserDetails from "../components/pages/user-details/UserDetails";
+import BlogDetails from "../components/pages/blog-details/BlogDetails";
+import Home from "../components/pages/home/Home";
+import Layout from "../components/layouts/Layout";
+import { routes } from "../constants/routes";
+import AuthRoutes from "./AuthRoutes";
 import useAuth from "../hooks/useAuth";
-import Home from "../pages/home/Home";
 
 function AppRoutes() {
-    const { isLoggedIn } = useAuth();
+    const { user } = useAuth();
     return (
         <Routes>
             <Route
-                path="/"
+                path={routes.home}
                 element={
-                    <PrivateRoutes>
-                        <Home />
-                    </PrivateRoutes>
+                    <AuthRoutes isPrivate={true}>
+                        <Layout className="min-h-[70rem]">
+                            <Home />
+                        </Layout>
+                    </AuthRoutes>
                 }
             />
             <Route
-                path="/login"
+                path={routes.login}
                 element={
-                    <PublicRoutes>
-                        <Login />
-                    </PublicRoutes>
+                    <AuthRoutes isPrivate={false}>
+                        <Layout className="min-h-[62.4rem]">
+                            <Login />
+                        </Layout>
+                    </AuthRoutes>
                 }
             />
             <Route
-                path="/register"
+                path={routes.register}
                 element={
-                    <PublicRoutes>
+                    <AuthRoutes isPrivate={false}>
                         <Register />
-                    </PublicRoutes>
+                    </AuthRoutes>
                 }
             />
-
             <Route
-                path="/users"
+                path={routes.users}
                 element={
-                    <PrivateRoutes>
+                    <AuthRoutes isPrivate={true}>
                         <UserList />
-                    </PrivateRoutes>
+                    </AuthRoutes>
                 }
             />
             <Route
-                path="/user/:id"
+                path={`${routes.users}/:id`}
                 element={
-                    <PrivateRoutes>
-                        <UserDetails />
-                    </PrivateRoutes>
+                    <AuthRoutes isPrivate={true}>
+                        <Layout className="min-h-[69.8rem]">
+                            <UserDetails />
+                        </Layout>
+                    </AuthRoutes>
                 }
             />
             <Route
-                path="/"
+                path={routes.home}
                 element={
-                    isLoggedIn ? <Navigate to="/" /> : <Navigate to="/login" />
+                    user ? (
+                        <Navigate to={routes.home} />
+                    ) : (
+                        <Navigate to={routes.login} />
+                    )
                 }
             />
             <Route
-                path="/blog/:id"
+                path={`${routes.blogs}/:id`}
                 element={
-                    <PrivateRoutes>
-                        <BlogDetails />
-                    </PrivateRoutes>
+                    <AuthRoutes isPrivate={true}>
+                        <Layout className="min-h-[69.8rem]">
+                            <BlogDetails />
+                        </Layout>
+                    </AuthRoutes>
                 }
             />
             <Route
-                path="/blogs"
+                path={routes.blogs}
                 element={
-                    <PrivateRoutes>
+                    <AuthRoutes isPrivate={true}>
                         <BlogList />
-                    </PrivateRoutes>
+                    </AuthRoutes>
                 }
             />
         </Routes>
