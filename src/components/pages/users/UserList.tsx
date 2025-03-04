@@ -10,7 +10,7 @@ import { routes } from "../../../constants/routes";
 
 function UserList() {
     const { user } = useAuth();
-    const { users, loading, error } = useFetchUsers();
+    const { userList: users, loading, error } = useFetchUsers();
 
     return (
         <>

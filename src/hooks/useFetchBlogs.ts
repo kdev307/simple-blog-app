@@ -1,30 +1,45 @@
 import { useEffect, useState } from "react";
-import { Blog } from "../types";
-import { fetchBlogsRequest } from "../api/getRequests";
+// import { Blog } from "../types";
+// import { fetchBlogsRequest } from "../api/getRequests";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "../redux/app/store";
+import { fetchBlogs } from "../redux/features/blogs/blogSlice";
 
 function useFetchBlogs() {
-    const [blogs, setBlogs] = useState<Blog[]>([]);
-    const [loading, setLoading] = useState<boolean>(false);
-    const [error, setError] = useState<string | null>(null);
+    // Context API implementation
+
+    // const [blogs, setBlogs] = useState<Blog[]>([]);
+    // const [loading, setLoading] = useState<boolean>(false);
+    // const [error, setError] = useState<string | null>(null);
+
+    // useEffect(() => {
+    //     const getBlogs = async () => {
+    //         try {
+    //             setLoading(true);
+    //             const blogs = await fetchBlogsRequest();
+    //             setBlogs(blogs);
+    //         } catch (error) {
+    //             console.error("Error fetching blogs:", error);
+    //             setError("Failed to fetch blogs. Please try again.");
+    //         } finally {
+    //             setLoading(false);
+    //         }
+    //     };
+
+    //     getBlogs();
+    // }, []);
+
+    const dispatch = useDispatch();
+    // const { user } = useAuth();
+    const { loading, blogList, error } = useSelector(
+        (state: RootState) => state.blogsList
+    );
 
     useEffect(() => {
-        const getBlogs = async () => {
-            try {
-                setLoading(true);
-                const blogs = await fetchBlogsRequest();
-                setBlogs(blogs);
-            } catch (error) {
-                console.error("Error fetching blogs:", error);
-                setError("Failed to fetch blogs. Please try again.");
-            } finally {
-                setLoading(false);
-            }
-        };
+        dispatch(fetchBlogs());
+    }, [dispatch]);
 
-        getBlogs();
-    }, []);
-
-    return { blogs, loading, error };
+    return { blogList, loading, error };
 }
 
 export default useFetchBlogs;

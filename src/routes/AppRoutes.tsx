@@ -10,6 +10,8 @@ import Layout from "../components/layouts/Layout";
 import { routes } from "../constants/routes";
 import AuthRoutes from "./AuthRoutes";
 import useAuth from "../hooks/useAuth";
+import { Provider } from "react-redux";
+import { store } from "../redux/app/store";
 
 function AppRoutes() {
     const { user } = useAuth();
@@ -46,9 +48,11 @@ function AppRoutes() {
             <Route
                 path={routes.users}
                 element={
-                    <AuthRoutes isPrivate={true}>
-                        <UserList />
-                    </AuthRoutes>
+                    <Provider store={store}>
+                        <AuthRoutes isPrivate={true}>
+                            <UserList />
+                        </AuthRoutes>
+                    </Provider>
                 }
             />
             <Route
@@ -84,9 +88,11 @@ function AppRoutes() {
             <Route
                 path={routes.blogs}
                 element={
-                    <AuthRoutes isPrivate={true}>
-                        <BlogList />
-                    </AuthRoutes>
+                    <Provider store={store}>
+                        <AuthRoutes isPrivate={true}>
+                            <BlogList />
+                        </AuthRoutes>
+                    </Provider>
                 }
             />
         </Routes>

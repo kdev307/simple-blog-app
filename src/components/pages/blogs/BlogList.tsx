@@ -11,12 +11,7 @@ import Error from "../../atoms/errors/Error";
 function BlogList() {
     const [showBlogForm, setShowBlogForm] = useState<boolean>(false);
 
-    // const { blogs, fetchBlogs } = useBlog();
-    const { blogs, loading, error } = useFetchBlogs();
-
-    // useEffect(() => {
-    //     fetchBlogs();
-    // }, [fetchBlogs]);
+    const { blogList: blogs, loading, error } = useFetchBlogs();
 
     const toggleBlogForm = () => {
         setShowBlogForm(!showBlogForm);
@@ -43,9 +38,11 @@ function BlogList() {
                 {blogs.map((blog: Blog) => (
                     <BlogCard key={blog.id} blog={blog} />
                 ))}
-                <div className="flex flex-col items-center justify-center gap-8 border-2 p-12 rounded-lg border-[#8b6f4e]">
-                    <Buttons content="Add Blog" onClick={toggleBlogForm} />
-                </div>
+                {!loading && (
+                    <div className="flex flex-col items-center justify-center gap-8 border-2 p-12 rounded-lg border-[#8b6f4e]">
+                        <Buttons content="Add Blog" onClick={toggleBlogForm} />
+                    </div>
+                )}
             </div>
         </>
     );
