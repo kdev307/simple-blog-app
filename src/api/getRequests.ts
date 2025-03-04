@@ -2,7 +2,7 @@ import { routes } from "../constants/routes";
 import { Blog, User } from "../types";
 import API from "../utils/api";
 
-export const fetchUsers = async (): Promise<User[]> => {
+export const fetchUserList = async (): Promise<User[]> => {
     const response = await API.get(routes.users);
     return response.data;
 };
