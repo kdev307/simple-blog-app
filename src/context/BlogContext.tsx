@@ -1,7 +1,7 @@
 import React, { createContext, useState, useEffect } from "react";
 import API from "../utils/api";
 import { Blog } from "../types";
-import { fetchBlogsRequest } from "../api/getRequests";
+import { fetchBlogsList } from "../api/getRequests";
 
 interface BlogContextType {
     blogs: Blog[];
@@ -29,7 +29,7 @@ function BlogProvider({ children }: { children: React.ReactNode }) {
             // const response = await API.get("/blogs");
             // setBlogs(response.data);
             setLoading(true);
-            const blogs = await fetchBlogsRequest();
+            const blogs = await fetchBlogsList();
             setBlogs(blogs);
         } catch (error) {
             console.error("Error fetching blogs:", error);

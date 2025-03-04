@@ -88,9 +88,11 @@ function AppRoutes() {
             <Route
                 path={routes.blogs}
                 element={
-                    <AuthRoutes isPrivate={true}>
-                        <BlogList />
-                    </AuthRoutes>
+                    <Provider store={store}>
+                        <AuthRoutes isPrivate={true}>
+                            <BlogList />
+                        </AuthRoutes>
+                    </Provider>
                 }
             />
         </Routes>

@@ -6,6 +6,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../redux/app/store";
 
 function useFetchUsers() {
+    // Context API implementation
+
     // const [users, setUsers] = useState<User[]>([]);
     // const [loading, setLoading] = useState<boolean>(false);
     // const [error, setError] = useState<string | null>(null);

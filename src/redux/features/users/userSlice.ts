@@ -2,13 +2,13 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { User } from "../../../types";
 import { fetchUserList } from "../../../api/getRequests";
 
-type userState = {
+type UserState = {
     loading: boolean;
     userList: User[];
     error: string;
 };
 
-const initialState: userState = {
+const initialState: UserState = {
     loading: false,
     userList: [],
     error: "",

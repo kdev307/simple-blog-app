@@ -12,7 +12,7 @@ export const fetchUserDetails = async (id: string): Promise<User> => {
     return response.data;
 };
 
-export const fetchBlogsRequest = async (): Promise<Blog[]> => {
+export const fetchBlogsList = async (): Promise<Blog[]> => {
     const response = await API.get(routes.blogs);
     return response.data;
 };
