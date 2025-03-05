@@ -7,9 +7,10 @@ import useFetchUserDetails from "../../../hooks/useFetchUserDetails";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 import { Blog } from "../../../types";
-import useFetchBlogs from "../../../hooks/useFetchBlogs";
+// import useFetchBlogs from "../../../hooks/useFetchBlogs";
 import useAuth from "../../../hooks/useAuth";
 import { routes } from "../../../constants/routes";
+import useFetchUserBlogs from "../../../hooks/useFetchUserBlogs";
 
 function UserDetails() {
     const { id } = useParams<{ id: string }>();
@@ -20,21 +21,18 @@ function UserDetails() {
         error: userError,
     } = useFetchUserDetails(id);
     const {
-        blogList,
+        blogs: blogList,
         loading: blogsLoading,
         error: blogsError,
-    } = useFetchBlogs();
+        // } = useFetchBlogs();
+    } = useFetchUserBlogs(id);
 
-    if (userLoading || blogsLoading) {
+    if (userLoading) {
         return <Loader />;
     }
 
     if (userError) {
         return <Error error={userError} />;
-    }
-
-    if (blogsError) {
-        return <Error error={blogsError} />;
     }
 
     if (!fetchedUser) {
@@ -171,6 +169,8 @@ function UserDetails() {
                             content={`${fetchedUser.firstName}'s Blog`}
                             classname="text-4xl font-semibold text-[#333] p-8 text-center"
                         />
+                        {blogsLoading && <Loader />}
+                        {blogsError && <Error error={blogsError} />}
                         {userBlogs.length > 0 ? (
                             <div className="max-h-[50rem] overflow-y-auto flex flex-col gap-10 items-center justify-start">
                                 {userBlogs.map((blog) => (
