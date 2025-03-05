@@ -22,7 +22,7 @@ export const fetchBlogs = createAsyncThunk<Blog[], void>(
             return response;
         } catch (error) {
             console.log(error);
-            return rejectWithValue("Failed to fetch users");
+            return rejectWithValue("Failed to fetch blogs");
         }
     }
 );

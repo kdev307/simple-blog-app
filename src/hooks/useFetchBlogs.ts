@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 // import { Blog } from "../types";
 // import { fetchBlogsRequest } from "../api/getRequests";
 import { useDispatch, useSelector } from "react-redux";
@@ -31,7 +31,7 @@ function useFetchBlogs() {
 
     const dispatch = useDispatch();
     // const { user } = useAuth();
-    const { loading, blogList, error } = useSelector(
+    const { blogList, loading, error } = useSelector(
         (state: RootState) => state.blogsList
     );
 

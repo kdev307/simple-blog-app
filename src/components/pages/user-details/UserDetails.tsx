@@ -19,7 +19,11 @@ function UserDetails() {
         loading: userLoading,
         error: userError,
     } = useFetchUserDetails(id);
-    const { blogs, loading: blogsLoading, error: blogsError } = useFetchBlogs();
+    const {
+        blogList,
+        loading: blogsLoading,
+        error: blogsError,
+    } = useFetchBlogs();
 
     if (userLoading || blogsLoading) {
         return <Loader />;
@@ -37,7 +41,7 @@ function UserDetails() {
         return <Error error="User not found" />;
     }
 
-    const userBlogs = blogs.filter((blog: Blog) => blog.userId === id);
+    const userBlogs = blogList.filter((blog: Blog) => blog.userId === id);
 
     return (
         <div className="px-12 py-8 w-full">
@@ -125,7 +129,7 @@ function UserDetails() {
                         <div className="flex gap-12">
                             <Text
                                 type="pre"
-                                content={`Total Posts: ${blogs.length}`}
+                                content={`Total Posts: ${userBlogs.length}`}
                                 className="text-2xl"
                             />
                             <Text
