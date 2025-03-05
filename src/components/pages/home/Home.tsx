@@ -1,39 +1,26 @@
-import { useContext, useEffect, useState } from "react";
 import Headings from "../../atoms/headings/Headings";
-import { AuthContext } from "../../../context/AuthContext";
 import Text from "../../atoms/text/Text";
 import BlogCard from "../../organisms/blog-card/BlogCard";
-import API from "../../../utils/api";
-import { Blog } from "../../../types";
 import useAuth from "../../../hooks/useAuth";
+import Error from "../../atoms/errors/Error";
+import Loader from "../../atoms/loader/Loader";
+import useFetchUserBlogs from "../../../hooks/useFetchUserBlogs";
 
 function Home() {
     const { user } = useAuth();
-    const [blogs, setBlogs] = useState<Blog[]>([]);
-    const [error, setError] = useState<string>("");
 
-    useEffect(() => {
-        if (user?.id) {
-            const fetchBlogs = async () => {
-                try {
-                    console.log("Making API request...");
-                    const response = await API.get(`/blogs?userId=${user.id}`);
-                    setBlogs(response.data);
-                    console.log("API Response: ", response.data);
-                } catch (error) {
-                    setError("Error fetching blogs. Please try again later.");
-                    console.error("Error fetching blogs:", error);
-                }
-            };
+    const { blogs, loading, error } = useFetchUserBlogs(user?.id);
 
-            fetchBlogs();
-        }
-        // }, [isLoggedIn, user?.id]);
-    }, [user?.id]);
-
-    // if (!isLoggedIn) {
     if (!user) {
         return <div>Please log in to see your profile and blogs.</div>;
+    }
+
+    if (loading) {
+        return <Loader />;
+    }
+
+    if (error) {
+        return <Error error={error} />;
     }
 
     return (

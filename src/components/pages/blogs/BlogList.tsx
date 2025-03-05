@@ -23,6 +23,8 @@ function BlogList() {
                 content="Blogs"
                 classname="font-bold text-5xl m-4 p-4 text-center text-[#333]"
             />
+            {loading && <Loader />}
+            {error && <Error error={error} />}
             <div className="p-12 grid grid-cols-3 gap-12">
                 {showBlogForm && (
                     <div className="col-span-3">
@@ -32,12 +34,11 @@ function BlogList() {
                         />
                     </div>
                 )}
-                {loading && <Loader />}
-                {error && <Error error={error} />}
 
-                {blogs.map((blog: Blog) => (
-                    <BlogCard key={blog.id} blog={blog} />
-                ))}
+                {!loading &&
+                    blogs.map((blog: Blog) => (
+                        <BlogCard key={blog.id} blog={blog} />
+                    ))}
                 {!loading && (
                     <div className="flex flex-col items-center justify-center gap-8 border-2 p-12 rounded-lg border-[#8b6f4e]">
                         <Buttons content="Add Blog" onClick={toggleBlogForm} />

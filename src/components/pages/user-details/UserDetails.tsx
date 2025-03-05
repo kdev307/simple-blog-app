@@ -7,9 +7,10 @@ import useFetchUserDetails from "../../../hooks/useFetchUserDetails";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 import { Blog } from "../../../types";
-import useFetchBlogs from "../../../hooks/useFetchBlogs";
+// import useFetchBlogs from "../../../hooks/useFetchBlogs";
 import useAuth from "../../../hooks/useAuth";
 import { routes } from "../../../constants/routes";
+import useFetchUserBlogs from "../../../hooks/useFetchUserBlogs";
 
 function UserDetails() {
     const { id } = useParams<{ id: string }>();
@@ -19,9 +20,14 @@ function UserDetails() {
         loading: userLoading,
         error: userError,
     } = useFetchUserDetails(id);
-    const { blogs, loading: blogsLoading, error: blogsError } = useFetchBlogs();
+    const {
+        blogs: blogList,
+        loading: blogsLoading,
+        error: blogsError,
+        // } = useFetchBlogs();
+    } = useFetchUserBlogs(id);
 
-    if (userLoading || blogsLoading) {
+    if (userLoading) {
         return <Loader />;
     }
 
@@ -29,15 +35,11 @@ function UserDetails() {
         return <Error error={userError} />;
     }
 
-    if (blogsError) {
-        return <Error error={blogsError} />;
-    }
-
     if (!fetchedUser) {
         return <Error error="User not found" />;
     }
 
-    const userBlogs = blogs.filter((blog: Blog) => blog.userId === id);
+    const userBlogs = blogList.filter((blog: Blog) => blog.userId === id);
 
     return (
         <div className="px-12 py-8 w-full">
@@ -125,7 +127,7 @@ function UserDetails() {
                         <div className="flex gap-12">
                             <Text
                                 type="pre"
-                                content={`Total Posts: ${blogs.length}`}
+                                content={`Total Posts: ${userBlogs.length}`}
                                 className="text-2xl"
                             />
                             <Text
@@ -167,6 +169,8 @@ function UserDetails() {
                             content={`${fetchedUser.firstName}'s Blog`}
                             classname="text-4xl font-semibold text-[#333] p-8 text-center"
                         />
+                        {blogsLoading && <Loader />}
+                        {blogsError && <Error error={blogsError} />}
                         {userBlogs.length > 0 ? (
                             <div className="max-h-[50rem] overflow-y-auto flex flex-col gap-10 items-center justify-start">
                                 {userBlogs.map((blog) => (

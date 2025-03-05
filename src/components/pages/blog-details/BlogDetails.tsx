@@ -13,18 +13,26 @@ function BlogDetails() {
 
     const { user } = useAuth();
 
+    if (loading) {
+        return <Loader />;
+    }
+
+    if (error) {
+        return <Error error={error} />;
+    }
+
     if (!blog) {
         return <div>Blog not found!</div>;
     }
 
     return (
         <div className="px-12 py-8">
+            {loading && <Loader />}
+            {error && <Error error={error} />}
             <div className="flex items-center justify-between gap-8 mb-10">
                 <Link to="/blogs">
                     <Buttons content="Go Back" />
                 </Link>
-                {loading && <Loader />}
-                {error && <Error error={error} />}
                 {user.id === blog.userId && (
                     <div className="self-end flex items-center justify-center gap-8">
                         <Buttons content="Edit" />

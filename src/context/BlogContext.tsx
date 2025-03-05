@@ -1,13 +1,14 @@
-import React, { createContext, useState, useEffect } from "react";
+import React, { createContext, useState } from "react";
 import API from "../utils/api";
 import { Blog } from "../types";
-import { fetchBlogsList } from "../api/getRequests";
+// import { fetchBlogsList } from "../api/getRequests";
+import { routes } from "../constants/routes";
 
 interface BlogContextType {
     blogs: Blog[];
     loading: boolean;
     error: string | null;
-    fetchBlogs: () => void;
+    // fetchBlogs: () => void;
     addBlog: (blog: Blog) => void;
     editBlog: (id: string, updatedBlog: Blog) => void;
     deleteBlog: (id: string) => void;
@@ -20,50 +21,63 @@ function BlogProvider({ children }: { children: React.ReactNode }) {
     const [loading, setLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
 
-    useEffect(() => {
-        fetchBlogs();
-    }, [blogs]);
+    // useEffect(() => {
+    //     fetchBlogs();
+    // }, [blogs]);
 
-    const fetchBlogs = async () => {
+    // const fetchBlogs = async () => {
+    //     try {
+    //         // const response = await API.get("/blogs");
+    //         // setBlogs(response.data);
+    //         setLoading(true);
+    //         const blogs = await fetchBlogsList();
+    //         setBlogs(blogs);
+    //     } catch (error) {
+    //         console.error("Error fetching blogs:", error);
+    //         setError("Failed to fetch blogs. Please try again.");
+    //     } finally {
+    //         setLoading(false);
+    //     }
+    // };
+
+    const addBlog = async (blog: Blog) => {
         try {
-            // const response = await API.get("/blogs");
-            // setBlogs(response.data);
             setLoading(true);
-            const blogs = await fetchBlogsList();
-            setBlogs(blogs);
+            const response = await API.post(routes.blogs, blog);
+            setBlogs((prevBlogs) => [...prevBlogs, response.data]);
         } catch (error) {
-            console.error("Error fetching blogs:", error);
-            setError("Failed to fetch blogs. Please try again.");
+            setError("Error adding blog");
+            console.error("Error adding blog:", error);
         } finally {
             setLoading(false);
         }
     };
 
-    const addBlog = async (blog: Blog) => {
-        try {
-            const response = await API.post("/blogs", blog);
-            setBlogs((prevBlogs) => [...prevBlogs, response.data]);
-        } catch (error) {
-            console.error("Error adding blog:", error);
-        }
-    };
-
     const editBlog = async (id: string, updatedBlog: Blog) => {
         try {
-            const response = await API.put(`/blogs/${id}`, updatedBlog);
+            setLoading(true);
+            const response = await API.put(
+                `${routes.blogs}/${id}`,
+                updatedBlog
+            );
             setBlogs((prevBlogs) =>
                 prevBlogs.map((blog) => (blog.id === id ? response.data : blog))
             );
         } catch (error) {
+            setError("Error editing blog");
             console.error("Error editing blog:", error);
+        } finally {
+            setLoading(false);
         }
     };
 
     const deleteBlog = async (id: string) => {
         try {
-            await API.delete(`/blogs/${id}`);
+            setLoading(true);
+            await API.delete(`${routes.blogs}/${id}`);
             setBlogs((prevBlogs) => prevBlogs.filter((blog) => blog.id !== id));
         } catch (error) {
+            setError("Error deleting blog");
             console.error("Error deleting blog:", error);
         }
     };
@@ -72,7 +86,6 @@ function BlogProvider({ children }: { children: React.ReactNode }) {
         <BlogContext.Provider
             value={{
                 blogs,
-                fetchBlogs,
                 addBlog,
                 editBlog,
                 deleteBlog,
