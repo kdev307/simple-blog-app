@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Blog } from "../types";
-import { fetchBlogDetails } from "../api/getRequests";
+import { fetchBlogDetails } from "../api/blogAPI";
 
 function useFetchBlogDetails(id: string) {
     const [blog, setBlog] = useState<Blog | null>(null);

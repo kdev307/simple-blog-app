@@ -1,76 +1,23 @@
-import { useNavigate } from "react-router-dom";
 import Inputs from "../../atoms/input/Inputs";
 import Labels from "../../atoms/label/Labels";
 import TextArea from "../../atoms/textarea/TextArea";
-import { useState } from "react";
 import Buttons from "../../atoms/buttons/Buttons";
 import TagInput from "../../molecules/tag-input/TagInput";
 import Headings from "../../atoms/headings/Headings";
 import { Blog } from "../../../types";
-import useAuth from "../../../hooks/useAuth";
-import useBlog from "../../../hooks/useBlog";
+import useBlogSubmit from "../../../hooks/useBlogCRUD";
 
 interface BlogFormProps {
     toggleBlogForm: () => void;
-    // onSubmit: (blog: Blog) => void;
     editingBlog?: Blog | null;
 }
 
 function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
-    const { user } = useAuth();
-    const { addBlog, editBlog } = useBlog();
-    const [title, setTitle] = useState<string>(editingBlog?.title || "");
-    const [content, setContent] = useState<string>(editingBlog?.content || "");
-    const [category, setCategory] = useState<string>(
-        editingBlog?.category || ""
-    );
-    const [tags, setTags] = useState<string[]>(editingBlog?.tags || []);
-    const currentDate = new Date().toISOString();
-    const navigate = useNavigate();
-
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-
-        const blogData = {
-            userId: user.id,
-            title,
-            author: user.firstName + " " + user.lastName,
-            datePublished: currentDate,
-            category,
-            content,
-            tags,
-            comments: [],
-            likes: 0,
-        };
-
-        if (editingBlog) {
-            try {
-                await editBlog(editingBlog.id, blogData);
-                alert("Blog updated successfully!");
-                navigate("/blogs");
-            } catch (error) {
-                console.error("Error while updating blog:", error);
-                alert("Failed to update blog. Please try again.");
-            }
-        } else {
-            try {
-                // await axios.post("http://localhost:5000/blogs", blogData);
-                await addBlog(blogData);
-                alert("Blog added successfully!");
-                navigate("/blogs");
-            } catch (error) {
-                console.error("Error while adding blog:", error);
-                alert("Failed to add blog. Please try again.");
-            }
-        }
-
-        setTitle("");
-        setContent("");
-        setCategory("");
-        setTags([]);
-        toggleBlogForm();
-    };
-
+    const { formData, handleChange, handleSubmit, blogTitleRef, setTags } =
+        useBlogSubmit({
+            toggleBlogForm,
+            editingBlog,
+        });
     return (
         <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-opacity-50 backdrop-blur-sm"
@@ -95,8 +42,10 @@ function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
                         <Labels text="Blog Title" htmlFor="title" />
                         <Inputs
                             type="text"
-                            value={title}
-                            onChange={(e) => setTitle(e.target.value)}
+                            name="title"
+                            value={formData.title}
+                            onChange={handleChange}
+                            ref={blogTitleRef}
                             placeholder="Enter blog title"
                             className=""
                         />
@@ -105,8 +54,9 @@ function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
                         <Labels text="Blog Category" htmlFor="category" />
                         <Inputs
                             type="text"
-                            value={category}
-                            onChange={(e) => setCategory(e.target.value)}
+                            name="category"
+                            value={formData.category}
+                            onChange={handleChange}
                             placeholder="Enter blog category"
                             className=""
                         />
@@ -114,33 +64,22 @@ function Blogform({ toggleBlogForm, editingBlog }: BlogFormProps) {
 
                     <div>
                         <Labels text="Tags" htmlFor="tags" />
-                        <TagInput tags={tags} setTags={setTags} />
+                        <TagInput tags={formData.tags} setTags={setTags} />
                     </div>
 
                     <div>
                         <Labels text="Blog Content" htmlFor="content" />
                         <TextArea
-                            value={content}
-                            onChange={(e) => setContent(e.target.value)}
+                            name="content"
+                            value={formData.content}
+                            onChange={handleChange}
                             placeholder="Enter blog content"
                             className="h-[24rem]"
                         />
                     </div>
 
-                    {/* <div>
-                <Labels text="Date Posted" htmlFor="datePosted" />
-                <Inputs
-                    type="text"
-                    value={currentDate}
-                    onChange={() => {}}
-                    // disabled
-                    />
-                    </div> */}
                     <Buttons
-                        // value="Register"
                         content={editingBlog ? "Update Blog" : "Add Blog"}
-                        // type="submit"
-                        // onClick={handleSubmit}
                     />
                 </form>
             </div>

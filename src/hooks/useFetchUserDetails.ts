@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { User } from "../types";
-import { fetchUserDetails } from "../api/getRequests";
+import { fetchUserDetails } from "../api/userAPI";
 
 function useFetchUserDetails(id: string) {
     const [user, setUser] = useState<User | null>(null);

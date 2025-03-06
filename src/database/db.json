@@ -510,6 +510,43 @@
       ],
       "comments": [],
       "likes": 0
+    },
+    {
+      "userId": "1",
+      "title": "Blog CRUD via Redux-Toolkit",
+      "author": "John Doe",
+      "datePublished": "2025-03-06T07:28:40.189Z",
+      "category": "Testing",
+      "content": "Testing performing crud on Blogs using redux, would like to check real-time updates and removing the feature of managing blogs using context.",
+      "tags": [
+        "test",
+        "demo",
+        "redux",
+        "optimization"
+      ],
+      "comments": [],
+      "likes": 0,
+      "id": "5ef0"
+    },
+    {
+      "id": "1b6e",
+      "userId": "1",
+      "title": "Blog Redux",
+      "author": "John Doe",
+      "datePublished": "2025-03-06T07:29:49.663Z",
+      "category": "Testing",
+      "content": "Testing the real time updates on the crud performed on the blog using redux toolkit by creating slices",
+      "tags": [
+        "redux",
+        "blogs",
+        "demo",
+        "test",
+        "optimization",
+        "feature",
+        "toolkit"
+      ],
+      "comments": [],
+      "likes": 0
     }
   ]
 }

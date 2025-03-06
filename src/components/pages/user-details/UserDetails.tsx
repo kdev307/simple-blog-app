@@ -7,7 +7,6 @@ import useFetchUserDetails from "../../../hooks/useFetchUserDetails";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 import { Blog } from "../../../types";
-// import useFetchBlogs from "../../../hooks/useFetchBlogs";
 import useAuth from "../../../hooks/useAuth";
 import { routes } from "../../../constants/routes";
 import useFetchUserBlogs from "../../../hooks/useFetchUserBlogs";
@@ -24,7 +23,6 @@ function UserDetails() {
         blogs: blogList,
         loading: blogsLoading,
         error: blogsError,
-        // } = useFetchBlogs();
     } = useFetchUserBlogs(id);
 
     if (userLoading) {
@@ -140,25 +138,7 @@ function UserDetails() {
                                 content={`Following: ${fetchedUser.following}`}
                                 className="text-2xl"
                             />
-                            <Text
-                                type="pre"
-                                content={`Subscription Plan: ${fetchedUser.subscriptionPlan}`}
-                                className="text-2xl"
-                            />
                         </div>
-                    </div>
-
-                    <div className="py-4">
-                        <Headings
-                            type="h3"
-                            content="Last Login"
-                            classname="text-3xl font-semibold text-[#333]"
-                        />
-                        <Text
-                            type="pre"
-                            content={`Last login: ${new Date(fetchedUser.lastLogin).toLocaleDateString()} at ${new Date(fetchedUser.lastLogin).toLocaleTimeString()}`}
-                            className="text-2xl"
-                        />
                     </div>
                 </div>
 

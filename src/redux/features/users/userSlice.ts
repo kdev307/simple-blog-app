@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { User } from "../../../types";
-import { fetchUserList } from "../../../api/getRequests";
+import { fetchUserList } from "../../../api/userAPI";
 
 type UserState = {
     loading: boolean;

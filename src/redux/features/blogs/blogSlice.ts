@@ -1,6 +1,11 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { Blog } from "../../../types";
-import { fetchBlogsList } from "../../../api/getRequests";
+import {
+    fetchBlogsList,
+    createBlog,
+    updateBlog,
+    removeBlog,
+} from "../../../api/blogAPI";
 
 type BlogState = {
     loading: boolean;
@@ -27,6 +32,45 @@ export const fetchBlogs = createAsyncThunk<Blog[], void>(
     }
 );
 
+export const addBlog = createAsyncThunk<Blog, Blog>(
+    "blogs/addBlog",
+    async (blog, { rejectWithValue }) => {
+        try {
+            const response = await createBlog(blog);
+            return response;
+        } catch (error) {
+            console.log(error);
+            return rejectWithValue("Failed to add blog");
+        }
+    }
+);
+
+export const editBlog = createAsyncThunk<Blog, { id: string; blog: Blog }>(
+    "blogs/editBlog",
+    async ({ id, blog }, { rejectWithValue }) => {
+        try {
+            const response = await updateBlog(id, blog);
+            return response;
+        } catch (error) {
+            console.log(error);
+            return rejectWithValue("Failed to edit blog");
+        }
+    }
+);
+
+export const deleteBlog = createAsyncThunk<string, string>(
+    "blogs/deleteBlog",
+    async (id, { rejectWithValue }) => {
+        try {
+            await removeBlog(id);
+            return id;
+        } catch (error) {
+            console.log(error);
+            return rejectWithValue("Failed to delete blog");
+        }
+    }
+);
+
 export const blogSlice = createSlice({
     name: "blogsList",
     initialState,
@@ -44,6 +88,25 @@ export const blogSlice = createSlice({
             state.loading = false;
             state.blogList = [];
             state.error = action.payload as string;
+        });
+
+        builder.addCase(addBlog.fulfilled, (state, action) => {
+            state.blogList.push(action.payload);
+        });
+
+        builder.addCase(editBlog.fulfilled, (state, action) => {
+            const index = state.blogList.findIndex(
+                (blog) => blog.id === action.payload.id
+            );
+            if (index !== -1) {
+                state.blogList[index] = action.payload;
+            }
+        });
+
+        builder.addCase(deleteBlog.fulfilled, (state, action) => {
+            state.blogList = state.blogList.filter(
+                (blog) => blog.id !== action.payload
+            );
         });
     },
 });

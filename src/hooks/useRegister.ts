@@ -135,7 +135,7 @@ function useRegister() {
         };
 
         try {
-            await API.post("/users", registerData);
+            await API.post(routes.users, registerData);
             alert("Registration successful!");
             resetForm();
             navigate(routes.login);
