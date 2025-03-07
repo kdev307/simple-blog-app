@@ -6,7 +6,7 @@ interface Errors {
 
 function Error({ error }: Errors) {
     return (
-        <Text type="para" content={error} className="text-red-500 text-2xl" />
+        <Text type="para" content={error} className={`text-red-500 text-2xl`} />
     );
 }
 

@@ -3,9 +3,8 @@ import Text from "../../atoms/text/Text";
 import BlogCard from "../../organisms/blog-card/BlogCard";
 import useAuth from "../../../hooks/useAuth";
 import Error from "../../atoms/errors/Error";
-// import Loader from "../../atoms/loader/Loader";
 import useFetchUserBlogs from "../../../hooks/useFetchUserBlogs";
-import Shimmer from "./Shimmer";
+import ShimmerUserDetails from "../../templates/ShimmerUserDetails";
 
 function Home() {
     const { user } = useAuth();
@@ -17,7 +16,7 @@ function Home() {
     }
 
     if (loading) {
-        return <Shimmer />;
+        return <ShimmerUserDetails />;
     }
 
     if (error) {

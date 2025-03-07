@@ -6,6 +6,7 @@ import useAuth from "../../../hooks/useAuth";
 import useFetchBlogDetails from "../../../hooks/useFetchBlogDetails";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
+import ShimmerBlogDetails from "../../templates/ShimmerBlogDetails";
 
 function BlogDetails() {
     const { id } = useParams<{ id: string }>();
@@ -14,7 +15,7 @@ function BlogDetails() {
     const { user } = useAuth();
 
     if (loading) {
-        return <Loader />;
+        return <ShimmerBlogDetails />;
     }
 
     if (error) {
@@ -22,13 +23,11 @@ function BlogDetails() {
     }
 
     if (!blog) {
-        return <div>Blog not found!</div>;
+        return <Error error="Blog not found" />;
     }
 
     return (
         <div className="px-12 py-8">
-            {loading && <Loader />}
-            {error && <Error error={error} />}
             <div className="flex items-center justify-between gap-8 mb-10">
                 <Link to="/blogs">
                     <Buttons content="Go Back" />
