@@ -10,6 +10,7 @@ import { Blog } from "../../../types";
 import useAuth from "../../../hooks/useAuth";
 import { routes } from "../../../constants/routes";
 import useFetchUserBlogs from "../../../hooks/useFetchUserBlogs";
+import ShimmerUserDetails from "../../templates/ShimmerUserDetails";
 
 function UserDetails() {
     const { id } = useParams<{ id: string }>();
@@ -26,7 +27,7 @@ function UserDetails() {
     } = useFetchUserBlogs(id);
 
     if (userLoading) {
-        return <Loader />;
+        return <ShimmerUserDetails />;
     }
 
     if (userError) {
@@ -149,9 +150,11 @@ function UserDetails() {
                             content={`${fetchedUser.firstName}'s Blog`}
                             classname="text-4xl font-semibold text-[#333] p-8 text-center"
                         />
-                        {blogsLoading && <Loader />}
-                        {blogsError && <Error error={blogsError} />}
-                        {userBlogs.length > 0 ? (
+                        {blogsLoading ? (
+                            <Loader />
+                        ) : blogsError ? (
+                            <Error error={blogsError} />
+                        ) : userBlogs.length > 0 ? (
                             <div className="max-h-[50rem] overflow-y-auto flex flex-col gap-10 items-center justify-start">
                                 {userBlogs.map((blog) => (
                                     <BlogCard blog={blog} key={blog.id} />
@@ -159,7 +162,7 @@ function UserDetails() {
                             </div>
                         ) : (
                             <div className="max-h-[50rem] overflow-y-auto flex flex-col gap-10 items-center justify-start text-2xl">
-                                No blogs found
+                                <Error error="No blog found" />
                             </div>
                         )}
                     </div>

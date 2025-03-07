@@ -7,6 +7,7 @@ import useFetchUsers from "../../../hooks/useFetchUsers";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 import { routes } from "../../../constants/routes";
+import ShimmerUsers from "../../templates/ShimmerUsers";
 
 function UserList() {
     const { user } = useAuth();
@@ -19,17 +20,21 @@ function UserList() {
                 content="Fellow Bloggers"
                 classname="font-bold text-5xl m-4 p-4 text-center text-[#333]"
             />
-            {loading && <Loader />}
-            {error && <Error error={error} />}
-            <div className="p-12 grid grid-cols-4 gap-12">
-                {!loading &&
-                    users.map(
-                        (usr: User) =>
-                            user.id !== usr.id && (
-                                <UserCard key={usr.id} user={usr} />
-                            )
-                    )}
-            </div>
+            {loading ? (
+                <ShimmerUsers />
+            ) : error ? (
+                <Error error={error} />
+            ) : (
+                <div className="p-12 grid grid-cols-4 gap-12">
+                    {!loading &&
+                        users.map(
+                            (usr: User) =>
+                                user.id !== usr.id && (
+                                    <UserCard key={usr.id} user={usr} />
+                                )
+                        )}
+                </div>
+            )}
         </>
     );
 }

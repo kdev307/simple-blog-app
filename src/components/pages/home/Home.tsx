@@ -3,8 +3,8 @@ import Text from "../../atoms/text/Text";
 import BlogCard from "../../organisms/blog-card/BlogCard";
 import useAuth from "../../../hooks/useAuth";
 import Error from "../../atoms/errors/Error";
-import Loader from "../../atoms/loader/Loader";
 import useFetchUserBlogs from "../../../hooks/useFetchUserBlogs";
+import ShimmerUserDetails from "../../templates/ShimmerUserDetails";
 
 function Home() {
     const { user } = useAuth();
@@ -12,11 +12,11 @@ function Home() {
     const { blogs, loading, error } = useFetchUserBlogs(user?.id);
 
     if (!user) {
-        return <div>Please log in to see your profile and blogs.</div>;
+        return <Error error="Please log in to see your profile and blogs." />;
     }
 
     if (loading) {
-        return <Loader />;
+        return <ShimmerUserDetails />;
     }
 
     if (error) {

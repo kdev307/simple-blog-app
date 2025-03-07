@@ -1,19 +1,12 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-// import Login from "../components/pages/login/Login";
-// import Register from "../components/pages/register/Register";
-// import UserList from "../components/pages/users/UserList";
-// import BlogList from "../components/pages/blogs/BlogList";
-// import UserDetails from "../components/pages/user-details/UserDetails";
-// import BlogDetails from "../components/pages/blog-details/BlogDetails";
-// import Home from "../components/pages/home/Home";
 import Layout from "../components/layouts/Layout";
 import { routes } from "../constants/routes";
 import AuthRoutes from "./AuthRoutes";
-import useAuth from "../hooks/useAuth";
 import { lazy, Suspense } from "react";
 import Header from "../components/molecules/header/Header";
 import Footer from "../components/molecules/footer/Footer";
 import Loader from "../components/atoms/loader/Loader";
+import useAuth from "../hooks/useAuth";
 
 const Login = lazy(() => import("../components/pages/login/Login"));
 const Register = lazy(() => import("../components/pages/register/Register"));
