@@ -4,7 +4,6 @@ import Text from "../../atoms/text/Text";
 import Buttons from "../../atoms/buttons/Buttons";
 import useAuth from "../../../hooks/useAuth";
 import useFetchBlogDetails from "../../../hooks/useFetchBlogDetails";
-import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 import ShimmerBlogDetails from "../../templates/ShimmerBlogDetails";
 

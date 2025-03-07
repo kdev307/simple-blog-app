@@ -8,7 +8,7 @@ function ShimmerBlogs() {
                 .map((_, index) => (
                     <div
                         key={index}
-                        className="flex flex-col h-100 gap-8 p-12 rounded-lg bg-[#e8e2dc]"
+                        className="flex flex-col h-[29rem] gap-8 p-12 rounded-lg bg-[#e8e2dc]"
                     >
                         <div className="h-10 bg-[#dcd4ca] rounded w-3/4"></div>
                         <div className="h-8 bg-[#dcd4ca] rounded w-full"></div>

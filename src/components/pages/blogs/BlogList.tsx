@@ -5,7 +5,6 @@ import BlogCard from "../../organisms/blog-card/BlogCard";
 import Headings from "../../atoms/headings/Headings";
 import { Blog } from "../../../types";
 import useFetchBlogs from "../../../hooks/useFetchBlogs";
-import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 import ShimmerBlogs from "../../templates/ShimmerBlogs";
 

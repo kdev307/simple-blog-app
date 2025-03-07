@@ -4,7 +4,6 @@ import Text from "../../atoms/text/Text";
 import { User } from "../../../types";
 import useAuth from "../../../hooks/useAuth";
 import useFetchUsers from "../../../hooks/useFetchUsers";
-import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 import { routes } from "../../../constants/routes";
 import ShimmerUsers from "../../templates/ShimmerUsers";
