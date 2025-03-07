@@ -9,11 +9,12 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "../components/layouts/Layout";
 import { routes } from "../constants/routes";
 import AuthRoutes from "./AuthRoutes";
-import useAuth from "../hooks/useAuth";
+// import useAuth from "../hooks/useAuth";
 import { lazy, Suspense } from "react";
 import Header from "../components/molecules/header/Header";
 import Footer from "../components/molecules/footer/Footer";
 import Loader from "../components/atoms/loader/Loader";
+import useAuth from "../hooks/useAuth";
 
 const Login = lazy(() => import("../components/pages/login/Login"));
 const Register = lazy(() => import("../components/pages/register/Register"));

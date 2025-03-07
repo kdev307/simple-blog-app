@@ -241,6 +241,28 @@
       "following": 0,
       "subscriptionPlan": "Basic",
       "lastLogin": "2025-03-01T06:30:53.429Z"
+    },
+    {
+      "id": "ca2b",
+      "firstName": "Jatin",
+      "lastName": "Doe",
+      "email": "jatin.doe@example.com",
+      "password": "Test@1234",
+      "username": "jatin.doe@example.com",
+      "age": 25,
+      "gender": "Male",
+      "bio": "Hello World !",
+      "profilePicture": "https://i.pravatar.cc/1000/",
+      "socialLinks": {
+        "twitter": "",
+        "facebook": "",
+        "instagram": ""
+      },
+      "totalPosts": 0,
+      "followers": 0,
+      "following": 0,
+      "subscriptionPlan": "Basic",
+      "lastLogin": "2025-03-06T12:26:27.879Z"
     }
   ],
   "blogs": [
@@ -436,21 +458,6 @@
       "likes": 0
     },
     {
-      "id": "dd61",
-      "userId": "d22a",
-      "title": "Title",
-      "author": "Test User",
-      "datePublished": "2025-02-26T02:44:49.683Z",
-      "category": "Category",
-      "content": "Blog form final testing of the Tag thing and category thing when trying to add custom blogs and trying to view them.",
-      "tags": [
-        "Tag",
-        "Tag2"
-      ],
-      "comments": [],
-      "likes": 0
-    },
-    {
       "userId": "d22a",
       "title": "Blog Test Add",
       "author": "Test User",
@@ -507,43 +514,6 @@
       "tags": [
         "test",
         "demo"
-      ],
-      "comments": [],
-      "likes": 0
-    },
-    {
-      "userId": "1",
-      "title": "Blog CRUD via Redux-Toolkit",
-      "author": "John Doe",
-      "datePublished": "2025-03-06T07:28:40.189Z",
-      "category": "Testing",
-      "content": "Testing performing crud on Blogs using redux, would like to check real-time updates and removing the feature of managing blogs using context.",
-      "tags": [
-        "test",
-        "demo",
-        "redux",
-        "optimization"
-      ],
-      "comments": [],
-      "likes": 0,
-      "id": "5ef0"
-    },
-    {
-      "id": "1b6e",
-      "userId": "1",
-      "title": "Blog Redux",
-      "author": "John Doe",
-      "datePublished": "2025-03-06T07:29:49.663Z",
-      "category": "Testing",
-      "content": "Testing the real time updates on the crud performed on the blog using redux toolkit by creating slices",
-      "tags": [
-        "redux",
-        "blogs",
-        "demo",
-        "test",
-        "optimization",
-        "feature",
-        "toolkit"
       ],
       "comments": [],
       "likes": 0
