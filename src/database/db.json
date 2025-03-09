@@ -517,6 +517,24 @@
       ],
       "comments": [],
       "likes": 0
+    },
+    {
+      "userId": "d22a",
+      "title": "Test after Jest",
+      "author": "Test User",
+      "datePublished": "2025-03-09T16:06:36.972Z",
+      "category": "Testing",
+      "content": "Testing the CRUD on blog after somehow setting up Jest, and running a dummy test case",
+      "tags": [
+        "test",
+        "check",
+        "demo",
+        "jest",
+        "category"
+      ],
+      "comments": [],
+      "likes": 0,
+      "id": "205e"
     }
   ]
 }
