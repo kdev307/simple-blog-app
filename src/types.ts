@@ -5,7 +5,7 @@ export interface Comments {
 }
 
 export interface Blog {
-    id: string;
+    id?: string;
     title: string;
     userId: string;
     author: string;
@@ -16,6 +16,8 @@ export interface Blog {
     comments: Comments[];
     likes: number;
 }
+
+export type NewBlog = Omit<Blog, "id">;
 
 export interface SocialLinks {
     twitter: string;

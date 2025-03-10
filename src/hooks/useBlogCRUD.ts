@@ -9,6 +9,7 @@ import {
     deleteBlog,
     editBlog,
 } from "../redux/features/blogs/blogSlice";
+import { AppDispatch } from "../redux/app/store";
 
 interface UseBlogFormProps {
     editingBlog?: Blog | null;
@@ -29,11 +30,14 @@ function useBlogSubmit({ editingBlog, toggleBlogForm }: UseBlogFormProps) {
         category: editingBlog?.category || "",
         tags: editingBlog?.tags || [],
     });
-    const { user } = useAuth();
+    const { user } = useAuth() ?? {};
+    if (!user) {
+        throw new Error("User not found");
+    }
     const currentDate = new Date().toISOString();
     const navigate = useNavigate();
 
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>();
 
     const blogTitleRef = useRef<HTMLInputElement>(null);
 
@@ -60,10 +64,17 @@ function useBlogSubmit({ editingBlog, toggleBlogForm }: UseBlogFormProps) {
         }));
     };
 
-    const setTags = (tags: string[]) => {
+    // const setTags = (tags: string[]) => {
+    //     setformData((prevState) => ({
+    //         ...prevState,
+    //         tags,
+    //     }));
+    // };
+
+    const setTags = (value: React.SetStateAction<string[]>) => {
         setformData((prevState) => ({
             ...prevState,
-            tags,
+            tags: typeof value === "function" ? value(prevState.tags) : value,
         }));
     };
 
@@ -93,10 +104,15 @@ function useBlogSubmit({ editingBlog, toggleBlogForm }: UseBlogFormProps) {
 
         try {
             if (editingBlog) {
-                dispatch(editBlog({ id: editingBlog.id, blog: blogData }));
+                dispatch(
+                    editBlog({
+                        id: editingBlog.id || "",
+                        blog: { ...blogData, id: editingBlog.id },
+                    })
+                );
                 alert("Blog updated successfully!");
             } else {
-                dispatch(addBlog(blogData));
+                dispatch(addBlog(blogData)).unwrap();
                 alert("Blog added successfully!");
             }
             navigate(routes.blogs);

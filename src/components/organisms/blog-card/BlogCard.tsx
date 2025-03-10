@@ -15,7 +15,10 @@ interface BlogCardProps {
 
 function BlogCard({ blog }: BlogCardProps) {
     const { user } = useAuth();
-    const { handleDelete } = useBlogCRUD({});
+    const { handleDelete } = useBlogCRUD({
+        toggleBlogForm: () => {},
+        editingBlog: null,
+    });
     const [isEditing, setIsEditing] = useState<boolean>(false);
 
     const handleEdit = () => {
@@ -37,7 +40,7 @@ function BlogCard({ blog }: BlogCardProps) {
                         <Buttons content="Edit" onClick={handleEdit} />
                         <Buttons
                             content="Delete"
-                            onClick={() => handleDelete(blog.id)}
+                            onClick={() => handleDelete(blog.id || "")}
                         />
                     </div>
                 )}

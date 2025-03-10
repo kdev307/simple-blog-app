@@ -2,7 +2,7 @@ import { useEffect } from "react";
 // import { Blog } from "../types";
 // import { fetchBlogsRequest } from "../api/getRequests";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "../redux/app/store";
+import { AppDispatch, RootState } from "../redux/app/store";
 import { fetchBlogs } from "../redux/features/blogs/blogSlice";
 
 function useFetchBlogs() {
@@ -29,7 +29,7 @@ function useFetchBlogs() {
     //     getBlogs();
     // }, []);
 
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>();
     // const { user } = useAuth();
     const { blogList, loading, error } = useSelector(
         (state: RootState) => state.blogsList

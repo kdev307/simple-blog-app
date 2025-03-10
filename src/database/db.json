@@ -535,6 +535,22 @@
       "comments": [],
       "likes": 0,
       "id": "205e"
+    },
+    {
+      "userId": "1",
+      "title": "Test after Jest 2",
+      "author": "John Doe",
+      "datePublished": "2025-03-10T05:00:58.326Z",
+      "category": "Testing",
+      "content": "Testing CRUD implementation after Jest setup and executing test cases on button",
+      "tags": [
+        "test",
+        "demo",
+        "check"
+      ],
+      "comments": [],
+      "likes": 0,
+      "id": "4d04"
     }
   ]
 }
