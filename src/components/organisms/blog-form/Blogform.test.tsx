@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import Blogform from "./Blogform";
 import { Blog } from "../../../types";
 import useBlogSubmit from "../../../hooks/useBlogCRUD";
+import { expect, jest, describe, test, beforeEach } from "@jest/globals";
 
 // Mock the hook
 jest.mock("../../../hooks/useBlogCRUD");
@@ -36,8 +37,8 @@ describe("Blogform Component", () => {
         const contentInput = screen.getByDisplayValue(
             /This is a test blog content/i
         );
-        expect(titleInput).toBeInTheDocument();
-        expect(contentInput).toBeInTheDocument();
+        expect(titleInput).toBeTruthy();
+        expect(contentInput).toBeTruthy();
     });
 
     test("handles form submission", () => {

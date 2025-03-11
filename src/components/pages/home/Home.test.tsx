@@ -4,6 +4,7 @@ import useAuth from "../../../hooks/useAuth";
 import useFetchUserBlogs from "../../../hooks/useFetchUserBlogs";
 import { User } from "../../../types";
 import { MemoryRouter } from "react-router-dom";
+import { jest, describe, test, beforeEach, expect } from "@jest/globals";
 
 // Mock the hooks
 jest.mock("../../../hooks/useAuth");
@@ -51,13 +52,13 @@ describe("Home Component", () => {
 
         // Check if user data is rendered
         const headingElement = screen.getByText("Hey John");
-        expect(headingElement).toBeInTheDocument();
+        expect(headingElement).toBeTruthy();
 
         // Check if user profile picture is rendered
         const profileImg = screen.getByAltText(
             `${mockUser.firstName} ${mockUser.lastName}`
         );
-        expect(profileImg).toBeInTheDocument();
+        expect(profileImg).toBeTruthy();
     });
 
     test("shows loading state", () => {
@@ -74,7 +75,7 @@ describe("Home Component", () => {
         );
 
         // Check if the shimmer component (or loading state) is rendered
-        expect(screen.getByTestId("shimmer-loading")).toBeInTheDocument(); // Assuming your shimmer has a test id
+        expect(screen.getByTestId("shimmer-loading")).toBeTruthy(); // Assuming your shimmer has a test id
     });
 
     test("shows error state", () => {
@@ -91,6 +92,6 @@ describe("Home Component", () => {
         );
 
         // Check if the error message is rendered
-        expect(screen.getByText("Failed to fetch blogs")).toBeInTheDocument();
+        expect(screen.getByText("Failed to fetch blogs")).toBeTruthy();
     });
 });
