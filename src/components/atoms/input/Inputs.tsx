@@ -34,7 +34,7 @@ const Inputs = React.forwardRef<HTMLInputElement, InputProps>(
                 onChange={onChange}
                 onKeyDown={onKeyDown}
                 required={required}
-                className={`${className} w-full p-4 text-xl box-border border rounded-md border-[#222] text-[#000] placeholder:text-[#222] placeholder:text-xl placeholder-opacity-50 bg-[#fff]`}
+                className={`${className} w-full p-4 text-xl box-border border rounded-md border-[#222] text-[#000] placeholder:text-[#666] placeholder:text-xl placeholder-opacity-50 bg-[#fff]`}
                 ref={ref}
             />
         );
