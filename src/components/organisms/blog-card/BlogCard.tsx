@@ -15,7 +15,10 @@ interface BlogCardProps {
 
 function BlogCard({ blog }: BlogCardProps) {
     const { user } = useAuth();
-    const { handleDelete } = useBlogCRUD({});
+    const { handleDelete } = useBlogCRUD({
+        toggleBlogForm: () => {},
+        editingBlog: null,
+    });
     const [isEditing, setIsEditing] = useState<boolean>(false);
 
     const handleEdit = () => {
@@ -32,12 +35,12 @@ function BlogCard({ blog }: BlogCardProps) {
                         classname="text-3xl font-extrabold"
                     />
                 </Link>
-                {user.id === blog.userId && (
+                {user && user.id === blog.userId && (
                     <div className="self-end flex items-center justify-center gap-8">
                         <Buttons content="Edit" onClick={handleEdit} />
                         <Buttons
                             content="Delete"
-                            onClick={() => handleDelete(blog.id)}
+                            onClick={() => handleDelete(blog.id || "")}
                         />
                     </div>
                 )}

@@ -9,7 +9,7 @@ import ShimmerBlogDetails from "../../templates/ShimmerBlogDetails";
 
 function BlogDetails() {
     const { id } = useParams<{ id: string }>();
-    const { blog, loading, error } = useFetchBlogDetails(id);
+    const { blog, loading, error } = useFetchBlogDetails(id || "");
 
     const { user } = useAuth();
 
@@ -31,7 +31,7 @@ function BlogDetails() {
                 <Link to="/blogs">
                     <Buttons content="Go Back" />
                 </Link>
-                {user.id === blog.userId && (
+                {user && user.id === blog.userId && (
                     <div className="self-end flex items-center justify-center gap-8">
                         <Buttons content="Edit" />
                         <Buttons content="Delete" />

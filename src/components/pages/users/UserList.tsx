@@ -25,13 +25,13 @@ function UserList() {
                 <Error error={error} />
             ) : (
                 <div className="p-12 grid grid-cols-4 gap-12">
-                    {!loading &&
-                        users.map(
-                            (usr: User) =>
-                                user.id !== usr.id && (
-                                    <UserCard key={usr.id} user={usr} />
-                                )
-                        )}
+                    {users.map(
+                        (usr: User) =>
+                            user &&
+                            user.id !== usr.id && (
+                                <UserCard key={usr.id} user={usr} />
+                            )
+                    )}
                 </div>
             )}
         </>

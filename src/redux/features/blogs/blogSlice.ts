@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { Blog } from "../../../types";
+import { Blog, NewBlog } from "../../../types";
 import {
     fetchBlogsList,
     createBlog,
@@ -32,7 +32,7 @@ export const fetchBlogs = createAsyncThunk<Blog[], void>(
     }
 );
 
-export const addBlog = createAsyncThunk<Blog, Blog>(
+export const addBlog = createAsyncThunk<Blog, NewBlog>(
     "blogs/addBlog",
     async (blog, { rejectWithValue }) => {
         try {

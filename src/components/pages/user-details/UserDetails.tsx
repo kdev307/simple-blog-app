@@ -7,24 +7,24 @@ import useFetchUserDetails from "../../../hooks/useFetchUserDetails";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 import { Blog } from "../../../types";
-import useAuth from "../../../hooks/useAuth";
+// import useAuth from "../../../hooks/useAuth";
 import { routes } from "../../../constants/routes";
 import useFetchUserBlogs from "../../../hooks/useFetchUserBlogs";
 import ShimmerUserDetails from "../../templates/ShimmerUserDetails";
 
 function UserDetails() {
     const { id } = useParams<{ id: string }>();
-    const { user } = useAuth();
+    // const { user } = useAuth();
     const {
         user: fetchedUser,
         loading: userLoading,
         error: userError,
-    } = useFetchUserDetails(id);
+    } = useFetchUserDetails(id || "");
     const {
         blogs: blogList,
         loading: blogsLoading,
         error: blogsError,
-    } = useFetchUserBlogs(id);
+    } = useFetchUserBlogs(id || "");
 
     if (userLoading) {
         return <ShimmerUserDetails />;

@@ -31,6 +31,7 @@ function TagInput({ tags, setTags }: TagInputProps) {
         <div className="flex flex-col space-y-3">
             <Inputs
                 type="text"
+                name="tags"
                 placeholder="Press Enter to add a tag"
                 value={tag}
                 onChange={handleTagChange}

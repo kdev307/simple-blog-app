@@ -3,7 +3,7 @@ import { useEffect } from "react";
 // import { fetchUserList } from "../api/getRequests";
 import { fetchUsers } from "../redux/features/users/userSlice";
 import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "../redux/app/store";
+import { AppDispatch, RootState } from "../redux/app/store";
 
 function useFetchUsers() {
     // Context API implementation
@@ -27,7 +27,7 @@ function useFetchUsers() {
     //     };
     //     getUsers();
     // }, []);
-    const dispatch = useDispatch();
+    const dispatch = useDispatch<AppDispatch>();
     // const { user } = useAuth();
     const { loading, userList, error } = useSelector(
         (state: RootState) => state.usersList
