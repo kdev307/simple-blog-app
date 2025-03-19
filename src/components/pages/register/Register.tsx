@@ -135,6 +135,68 @@ function Register() {
                     <br />
                     <br />
 
+                    <Labels text="Username" htmlFor="username" />
+                    <br />
+                    <Inputs
+                        type="text"
+                        name="username"
+                        placeholder="johndoe"
+                        value={formData.username}
+                        onChange={handleChange}
+                        className=""
+                    />
+                    {formErrors.username && (
+                        <Error error={formErrors.username} />
+                    )}
+                    <br />
+                    <br />
+
+                    <Labels text="Twitter ID" htmlFor="twitter" />
+                    <br />
+                    <Inputs
+                        type="text"
+                        name="twitter"
+                        placeholder="@johndoe"
+                        value={formData.twitter}
+                        onChange={handleChange}
+                        className=""
+                    />
+                    {formErrors.twitter && <Error error={formErrors.twitter} />}
+                    <br />
+                    <br />
+
+                    <Labels text="Instagram ID" htmlFor="instagram" />
+                    <br />
+                    <Inputs
+                        type="text"
+                        name="instagram"
+                        placeholder="@johndoe"
+                        value={formData.instagram}
+                        onChange={handleChange}
+                        className=""
+                    />
+                    {formErrors.instagram && (
+                        <Error error={formErrors.instagram} />
+                    )}
+                    <br />
+                    <br />
+
+                    <Labels text="Facebook ID" htmlFor="facebook" />
+                    <br />
+                    <Inputs
+                        type="text"
+                        name="facebook"
+                        placeholder="johndoe"
+                        value={formData.facebook}
+                        onChange={handleChange}
+                        className=""
+                    />
+                    {formErrors.facebook && (
+                        <Error error={formErrors.facebook} />
+                    )}
+                    <br />
+                    <br />
+
                     <Labels text="Bio" htmlFor="bio" />
                     <br />
                     <TextArea

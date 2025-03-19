@@ -13,6 +13,10 @@ interface FormData {
     age: string;
     gender: string;
     bio: string;
+    username: string;
+    twitter: string;
+    facebook: string;
+    instagram: string;
 }
 
 interface FormErrors {
@@ -29,6 +33,10 @@ function useRegister() {
         age: "",
         gender: "",
         bio: "",
+        username: "",
+        twitter: "",
+        instagram: "",
+        facebook: "",
     });
     const [formErrors, setFormErrors] = useState<FormErrors>({});
     const [loading, setLoading] = useState<boolean>(false);
@@ -117,15 +125,15 @@ function useRegister() {
             lastName: formData.lastName,
             email: formData.email,
             password: formData.password,
-            username: formData.email,
+            username: formData.username,
             age: parseInt(formData.age),
             gender: formData.gender,
             bio: formData.bio,
             profilePicture: "https://i.pravatar.cc/1000/",
             socialLinks: {
-                twitter: "",
-                facebook: "",
-                instagram: "",
+                twitter: "https://twitter.com/" + formData.twitter,
+                facebook: "https://www.facebook.com/" + formData.facebook,
+                instagram: "https://www.instagram.com/" + formData.instagram,
             },
             totalPosts: 0,
             followers: 0,
@@ -157,6 +165,10 @@ function useRegister() {
             age: "",
             gender: "",
             bio: "",
+            username: "",
+            twitter: "",
+            instagram: "",
+            facebook: "",
         });
         setFormErrors({});
     };
