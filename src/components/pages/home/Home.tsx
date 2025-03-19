@@ -7,15 +7,21 @@ import useFetchUserBlogs from "../../../hooks/useFetchUserBlogs";
 import ShimmerUserDetails from "../../templates/ShimmerUserDetails";
 
 function Home() {
-    const { user } = useAuth();
+    const { user, loading: authLoading } = useAuth();
 
-    const { blogs, loading, error } = useFetchUserBlogs(user?.id || "");
+    console.log("logged in user: ", user);
+
+    const {
+        blogs,
+        loading: blogsLoading,
+        error,
+    } = useFetchUserBlogs(user?.id || "");
 
     if (!user) {
         return <Error error="Please log in to see your profile and blogs." />;
     }
 
-    if (loading) {
+    if (authLoading || blogsLoading) {
         return <ShimmerUserDetails />;
     }
 

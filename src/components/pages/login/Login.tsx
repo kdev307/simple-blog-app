@@ -28,6 +28,7 @@ function Login() {
                         placeholder="john.doe@example.com"
                         value={formData.email}
                         onChange={handleChange}
+                        autofill="email"
                         className=""
                         ref={emailRef}
                     />
@@ -42,6 +43,7 @@ function Login() {
                         placeholder="Enter your password"
                         value={formData.password}
                         onChange={handleChange}
+                        autofill="password"
                         className=""
                     />
                     <br />

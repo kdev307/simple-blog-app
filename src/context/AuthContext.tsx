@@ -1,39 +1,127 @@
+// without firebase authentication
+// import { createContext, useEffect, useState } from "react";
+// import { User } from "../types";
+
+// interface AuthContextType {
+//     user: User | null;
+//     login: (user: User) => void;
+//     logout: () => void;
+// }
+
+// const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+// function AuthProvider({ children }: { children: React.ReactNode }) {
+//     const [user, setUser] = useState<User | null>(null);
+
+//     useEffect(() => {
+//         const storedUser = sessionStorage.getItem("user");
+//         if (storedUser) {
+//             setUser(JSON.parse(storedUser));
+//         }
+//     }, []);
+
+//     function login(user: User) {
+//         setUser(user);
+//         sessionStorage.setItem("user", JSON.stringify(user));
+//     }
+
+//     function logout() {
+//         setUser(null);
+//         sessionStorage.removeItem("user");
+//     }
+
+//     return (
+//         <AuthContext.Provider value={{ user, login, logout }}>
+//             {children}
+//         </AuthContext.Provider>
+//     );
+// }
+
+// export { AuthProvider, AuthContext };
+
+// with firebase authentication
 import { createContext, useEffect, useState } from "react";
 import { User } from "../types";
+import {
+    onAuthStateChanged,
+    signInWithEmailAndPassword,
+    signOut,
+} from "firebase/auth";
+import { auth } from "../firebase/firebase";
+import API from "../utils/api";
 
-interface AuthContextType {
+interface AuthContextProps {
     user: User | null;
-    login: (user: User) => void;
-    logout: () => void;
+    loading: boolean;
+    login: (email: string, password: string) => Promise<void>;
+    logout: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+const AuthContext = createContext<AuthContextProps | undefined>(undefined);
 
 function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
+    const [loading, setLoading] = useState<boolean>(true);
 
     useEffect(() => {
-        const storedUser = sessionStorage.getItem("user");
-        if (storedUser) {
-            setUser(JSON.parse(storedUser));
-        }
+        const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+            if (firebaseUser) {
+                try {
+                    const response = await API.get(
+                        `/users?email=${firebaseUser.email}`
+                    );
+                    const dbUser = response.data[0];
+
+                    if (dbUser) {
+                        setUser({
+                            ...dbUser,
+                            lastLogin:
+                                firebaseUser.metadata.lastSignInTime ||
+                                dbUser.lastLogin,
+                        });
+                    } else {
+                        console.error("User not found in the database.");
+                        setUser(null);
+                    }
+                } catch (error) {
+                    console.error("Error fetching user data:", error);
+                    setUser(null);
+                }
+            } else setUser(null);
+            setLoading(false);
+        });
+        return () => unsubscribe();
     }, []);
 
-    function login(user: User) {
-        setUser(user);
-        sessionStorage.setItem("user", JSON.stringify(user));
+    async function login(email: string, password: string) {
+        try {
+            setLoading(true);
+            await signInWithEmailAndPassword(auth, email, password);
+        } catch (error) {
+            console.error("Error during login:", error);
+            throw error;
+        } finally {
+            setLoading(false);
+        }
     }
 
-    function logout() {
-        setUser(null);
-        sessionStorage.removeItem("user");
+    async function logout() {
+        try {
+            setLoading(true);
+            await signOut(auth);
+            setUser(null);
+        } catch (error) {
+            console.error("Error during logout:", error);
+        } finally {
+            setLoading(false);
+        }
     }
 
     return (
-        <AuthContext.Provider value={{ user, login, logout }}>
+        <AuthContext.Provider value={{ user, loading, login, logout }}>
             {children}
         </AuthContext.Provider>
     );
 }
 
-export { AuthProvider, AuthContext };
+export { AuthContext, AuthProvider };

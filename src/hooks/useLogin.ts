@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import useAuth from "./useAuth";
-import API from "../utils/api";
+// import API from "../utils/api";
 import { routes } from "../constants/routes";
 import { emailRegex } from "../constants/regex";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../firebase/firebase";
 
 interface LoginState {
     email: string;
@@ -35,6 +37,35 @@ const useLogin = () => {
         }));
     };
 
+    // const validateUser = async (email: string, password: string) => {
+    //     if (!email || !password) {
+    //         return "Please fill in both fields.";
+    //     }
+
+    //     if (!emailRegex.test(email)) {
+    //         return "Please enter a valid email address.";
+    //     }
+
+    //     try {
+    //         setLoading(true);
+    //         const response = await API.get(
+    //             `/users?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+    //         );
+
+    //         const user = response.data[0];
+    //         if (!user) {
+    //             return "Invalid credentials.";
+    //         }
+
+    //         return user;
+    //     } catch (error) {
+    //         console.error("Error while checking user:", error);
+    //         return "Something went wrong. Please try again.";
+    //     } finally {
+    //         setLoading(false);
+    //     }
+    // };
+
     const validateUser = async (email: string, password: string) => {
         if (!email || !password) {
             return "Please fill in both fields.";
@@ -46,19 +77,23 @@ const useLogin = () => {
 
         try {
             setLoading(true);
-            const response = await API.get(
-                `/users?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+            const userCredential = await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
             );
 
-            const user = response.data[0];
-            if (!user) {
+            return userCredential.user;
+        } catch (error: any) {
+            console.error("Error during login:", error);
+            if (
+                error.code === "auth/user-not-found" ||
+                error.code === "auth/wrong-password"
+            ) {
                 return "Invalid credentials.";
+            } else {
+                return "Something went wrong. Please try again.";
             }
-
-            return user;
-        } catch (error) {
-            console.error("Error while checking user:", error);
-            return "Something went wrong. Please try again.";
         } finally {
             setLoading(false);
         }
@@ -66,17 +101,29 @@ const useLogin = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setFormData((prevState) => ({
-            ...prevState,
-            error: null,
-        }));
+        setError(null);
 
-        const data = await validateUser(formData.email, formData.password);
-        if (typeof data === "string") {
-            setError(data);
-        } else {
-            login(data);
-            navigate(routes.home);
+        // without firebase authentication
+        // const data = await validateUser(formData.email, formData.password);
+        // if (typeof data === "string") {
+        //     setError(data);
+        // } else {
+        //     login(data);
+        //     navigate(routes.home);
+        // }
+
+        // with firebase authentication
+        const { email, password } = formData;
+        const userValidation = await validateUser(email, password);
+        if (typeof userValidation === "string") setError(userValidation);
+        else {
+            try {
+                await login(email, password);
+                navigate(routes.home);
+            } catch (error) {
+                console.error("Error during login:", error);
+                setError("Failed to log in. Please try again.");
+            }
         }
     };
 
