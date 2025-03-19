@@ -49,6 +49,7 @@ import {
 } from "firebase/auth";
 import { auth } from "../firebase/firebase";
 import API from "../utils/api";
+import Loader from "../components/atoms/loader/Loader";
 
 interface AuthContextProps {
     user: User | null;
@@ -116,6 +117,7 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
             setLoading(false);
         }
     }
+    if (loading) return <Loader />;
 
     return (
         <AuthContext.Provider value={{ user, loading, login, logout }}>
