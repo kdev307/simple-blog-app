@@ -132,96 +132,78 @@ function Register() {
                             )}
                         </div>
                     </div> */}
-
-                    <div className="mb-6">
-                        <Labels text="Bio" htmlFor="bio" />
-                        <TextArea
-                            name="bio"
-                            value={formData.bio}
-                            onChange={handleChange}
-                            placeholder="Tell us a little about yourself"
-                        />
-                        {formErrors.bio && <Error error={formErrors.bio} />}
+                    <div className="flex space-x-6 mb-6">
+                        <div className="flex-1">
+                            <Labels text="Username" htmlFor="username" />
+                            <br />
+                            <Inputs
+                                type="text"
+                                name="username"
+                                placeholder="johndoe"
+                                value={formData.username}
+                                onChange={handleChange}
+                                className=""
+                            />
+                            {formErrors.username && (
+                                <Error error={formErrors.username} />
+                            )}
+                            <br />
+                            <br />
+                        </div>
+                        <div className="flex-1">
+                            <Labels text="Twitter ID" htmlFor="twitter" />
+                            <br />
+                            <Inputs
+                                type="text"
+                                name="twitter"
+                                placeholder="@johndoe"
+                                value={formData.twitter}
+                                onChange={handleChange}
+                                className=""
+                            />
+                            {formErrors.twitter && (
+                                <Error error={formErrors.twitter} />
+                            )}
+                            <br />
+                            <br />
+                        </div>
                     </div>
-
-                    <Labels text="Confirm Password" htmlFor="confirmPassword" />
-                    <br />
-                    <Inputs
-                        type="password"
-                        name="confirmPassword"
-                        placeholder="Re-enter password"
-                        value={formData.confirmPassword}
-                        onChange={handleChange}
-                        className=""
-                    />
-                    {formErrors.confirmPassword && (
-                        <Error error={formErrors.confirmPassword} />
-                    )}
-                    <br />
-                    <br />
-
-                    <Labels text="Username" htmlFor="username" />
-                    <br />
-                    <Inputs
-                        type="text"
-                        name="username"
-                        placeholder="johndoe"
-                        value={formData.username}
-                        onChange={handleChange}
-                        className=""
-                    />
-                    {formErrors.username && (
-                        <Error error={formErrors.username} />
-                    )}
-                    <br />
-                    <br />
-
-                    <Labels text="Twitter ID" htmlFor="twitter" />
-                    <br />
-                    <Inputs
-                        type="text"
-                        name="twitter"
-                        placeholder="@johndoe"
-                        value={formData.twitter}
-                        onChange={handleChange}
-                        className=""
-                    />
-                    {formErrors.twitter && <Error error={formErrors.twitter} />}
-                    <br />
-                    <br />
-
-                    <Labels text="Instagram ID" htmlFor="instagram" />
-                    <br />
-                    <Inputs
-                        type="text"
-                        name="instagram"
-                        placeholder="@johndoe"
-                        value={formData.instagram}
-                        onChange={handleChange}
-                        className=""
-                    />
-                    {formErrors.instagram && (
-                        <Error error={formErrors.instagram} />
-                    )}
-                    <br />
-                    <br />
-
-                    <Labels text="Facebook ID" htmlFor="facebook" />
-                    <br />
-                    <Inputs
-                        type="text"
-                        name="facebook"
-                        placeholder="johndoe"
-                        value={formData.facebook}
-                        onChange={handleChange}
-                        className=""
-                    />
-                    {formErrors.facebook && (
-                        <Error error={formErrors.facebook} />
-                    )}
-                    <br />
-                    <br />
-
+                    <div className="flex space-x-6 mb-6">
+                        <div className="flex-1">
+                            <Labels text="Instagram ID" htmlFor="instagram" />
+                            <br />
+                            <Inputs
+                                type="text"
+                                name="instagram"
+                                placeholder="@johndoe"
+                                value={formData.instagram}
+                                onChange={handleChange}
+                                className=""
+                            />
+                            {formErrors.instagram && (
+                                <Error error={formErrors.instagram} />
+                            )}
+                            <br />
+                            <br />
+                        </div>
+                        <div className="flex-1">
+                            <Labels text="Facebook ID" htmlFor="facebook" />
+                            <br />
+                            <Inputs
+                                type="text"
+                                name="facebook"
+                                placeholder="johndoe"
+                                value={formData.facebook}
+                                onChange={handleChange}
+                                className=""
+                            />
+                            {formErrors.facebook && (
+                                <Error error={formErrors.facebook} />
+                            )}
+                            <br />
+                            <br />
+                        </div>
+                    </div>
                     <Labels text="Bio" htmlFor="bio" />
                     <br />
                     <TextArea
