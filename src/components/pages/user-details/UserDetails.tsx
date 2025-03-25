@@ -64,7 +64,7 @@ function UserDetails() {
                                 content={`Username: ${fetchedUser.username}`}
                                 className="text-2xl"
                             />
-                            <Text
+                            {/* <Text
                                 type="pre"
                                 content={`Age: ${fetchedUser.age}`}
                                 className="text-2xl"
@@ -73,7 +73,7 @@ function UserDetails() {
                                 type="pre"
                                 content={`Gender: ${fetchedUser.gender}`}
                                 className="text-2xl"
-                            />
+                            /> */}
                         </div>
                     </div>
 

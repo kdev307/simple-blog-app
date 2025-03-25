@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import useAuth from "./useAuth";
-import API from "../utils/api";
+import useAuth from "./useAuth"; // Assuming this hook handles your login logic
 import { routes } from "../constants/routes";
 import { emailRegex } from "../constants/regex";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../firebase/firebase";
 
 interface LoginState {
     email: string;
@@ -20,12 +21,21 @@ const useLogin = () => {
 
     const emailRef = useRef<HTMLInputElement>(null);
 
+    const { login, loginWithGoogle } = useAuth();
+    const navigate = useNavigate();
+
     useEffect(() => {
         emailRef.current?.focus();
-    }, []);
 
-    const { login } = useAuth();
-    const navigate = useNavigate();
+        const unsubscribe = auth.onAuthStateChanged((user) => {
+            if (user) {
+                // Automatically navigate to home when the user is logged in
+                navigate(routes.home);
+            }
+        });
+
+        return () => unsubscribe(); // Clean up the subscription on unmount
+    }, [navigate]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -46,19 +56,35 @@ const useLogin = () => {
 
         try {
             setLoading(true);
-            const response = await API.get(
-                `/users?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+            const userCredential = await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
             );
-
-            const user = response.data[0];
-            if (!user) {
+            return userCredential.user;
+        } catch (error: any) {
+            console.error("Error during login:", error);
+            if (
+                error.code === "auth/user-not-found" ||
+                error.code === "auth/wrong-password"
+            ) {
                 return "Invalid credentials.";
+            } else {
+                return "Something went wrong. Please try again.";
             }
+        } finally {
+            setLoading(false);
+        }
+    };
 
-            return user;
+    const handleGoogleLogin = async () => {
+        try {
+            setLoading(true);
+            await loginWithGoogle();
+            navigate(routes.home); // Trigger navigation after successful Google login
         } catch (error) {
-            console.error("Error while checking user:", error);
-            return "Something went wrong. Please try again.";
+            console.error("Error during Google login:", error);
+            setError("Failed to log in with Google. Please try again.");
         } finally {
             setLoading(false);
         }
@@ -66,17 +92,21 @@ const useLogin = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setFormData((prevState) => ({
-            ...prevState,
-            error: null,
-        }));
+        setError(null);
 
-        const data = await validateUser(formData.email, formData.password);
-        if (typeof data === "string") {
-            setError(data);
+        const { email, password } = formData;
+        const userValidation = await validateUser(email, password);
+        if (typeof userValidation === "string") {
+            setError(userValidation);
         } else {
-            login(data);
-            navigate(routes.home);
+            try {
+                await login(email, password);
+                // Ensure the redirection happens only after login is successful
+                navigate(routes.home);
+            } catch (error) {
+                console.error("Error during login:", error);
+                setError("Failed to log in. Please try again.");
+            }
         }
     };
 
@@ -86,6 +116,7 @@ const useLogin = () => {
         error,
         handleChange,
         handleSubmit,
+        handleGoogleLogin,
         emailRef,
     };
 };

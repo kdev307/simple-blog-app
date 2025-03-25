@@ -2,12 +2,13 @@ import Headings from "../../atoms/headings/Headings";
 import Labels from "../../atoms/label/Labels";
 import Inputs from "../../atoms/input/Inputs";
 import { Link } from "react-router-dom";
-import Dropdown from "../../atoms/dropdown/Dropdown";
+// import Dropdown from "../../atoms/dropdown/Dropdown";
 import TextArea from "../../atoms/textarea/TextArea";
 import Buttons from "../../atoms/buttons/Buttons";
 import useRegister from "../../../hooks/useRegister";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
+import GoogleSignInButton from "../../atoms/buttons/SignInWithGoogle";
 
 function Register() {
     const {
@@ -15,6 +16,7 @@ function Register() {
         formErrors,
         handleChange,
         handleSubmit,
+        handleGoogleSignUp,
         loading,
         error,
         firstNameRef,
@@ -22,76 +24,125 @@ function Register() {
 
     return (
         <>
-            <div className="w-xl mx-auto mt-30 p-6 bg-[#fffff0] shadow-lg rounded-lg">
+            <div className="w-3/4 max-w-4xl mx-auto mt-30 p-8 bg-[#fffff0] shadow-lg rounded-lg">
                 <Headings
                     type="h2"
                     content="Register"
-                    classname="font-bold text-5xl m-4 p-4 text-center text-[#333]"
+                    classname="font-bold text-5xl p-6 text-center text-[#333]"
                 />
 
                 <form onSubmit={handleSubmit}>
-                    <Labels text="First Name" htmlFor="firstName" />
-                    <br />
-                    <Inputs
-                        type="text"
-                        name="firstName"
-                        placeholder="John"
-                        value={formData.firstName}
-                        onChange={handleChange}
-                        className=""
-                        ref={firstNameRef}
-                    />
-                    {formErrors.firstName && (
-                        <Error error={formErrors.firstName} />
-                    )}
-                    <br />
-                    <br />
+                    <div className="flex space-x-6 mb-6">
+                        <div className="flex-1">
+                            <Labels text="First Name" htmlFor="firstName" />
+                            <Inputs
+                                type="text"
+                                name="firstName"
+                                placeholder="John"
+                                value={formData.firstName}
+                                onChange={handleChange}
+                                ref={firstNameRef}
+                            />
+                            {formErrors.firstName && (
+                                <Error error={formErrors.firstName} />
+                            )}
+                        </div>
+                        <div className="flex-1">
+                            <Labels text="Last Name" htmlFor="lastName" />
+                            <Inputs
+                                type="text"
+                                name="lastName"
+                                placeholder="Doe"
+                                value={formData.lastName}
+                                onChange={handleChange}
+                            />
+                            {formErrors.lastName && (
+                                <Error error={formErrors.lastName} />
+                            )}
+                        </div>
+                    </div>
+                    <div className="mb-6">
+                        <Labels text="Email" htmlFor="email" />
+                        <Inputs
+                            type="email"
+                            name="email"
+                            placeholder="john.doe@example.com"
+                            value={formData.email}
+                            onChange={handleChange}
+                        />
+                        {formErrors.email && <Error error={formErrors.email} />}
+                    </div>
 
-                    <Labels text="Last Name" htmlFor="lastName" />
-                    <br />
-                    <Inputs
-                        type="text"
-                        name="lastName"
-                        placeholder="Doe"
-                        value={formData.lastName}
-                        onChange={handleChange}
-                        className=""
-                    />
-                    {formErrors.lastName && (
-                        <Error error={formErrors.lastName} />
-                    )}
-                    <br />
-                    <br />
+                    <div className="flex space-x-6 mb-6">
+                        <div className="flex-1">
+                            <Labels text="Password" htmlFor="password" />
+                            <Inputs
+                                type="password"
+                                name="password"
+                                placeholder="Enter password"
+                                value={formData.password}
+                                onChange={handleChange}
+                            />
+                            {formErrors.password && (
+                                <Error error={formErrors.password} />
+                            )}
+                        </div>
+                        <div className="flex-1">
+                            <Labels
+                                text="Confirm Password"
+                                htmlFor="confirmPassword"
+                            />
+                            <Inputs
+                                type="password"
+                                name="confirmPassword"
+                                placeholder="Re-enter password"
+                                value={formData.confirmPassword}
+                                onChange={handleChange}
+                            />
+                            {formErrors.confirmPassword && (
+                                <Error error={formErrors.confirmPassword} />
+                            )}
+                        </div>
+                    </div>
 
-                    <Labels text="Email" htmlFor="email" />
-                    <br />
-                    <Inputs
-                        type="email"
-                        placeholder="john.doe@example.com"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        className=""
-                    />
-                    {formErrors.email && <Error error={formErrors.email} />}
-                    <br />
-                    <br />
+                    {/* <div className="flex space-x-6 mb-6">
+                        <div className="flex-1">
+                            <Labels text="Age" htmlFor="age" />
+                            <Inputs
+                                type="number"
+                                name="age"
+                                placeholder="30"
+                                value={formData.age}
+                                onChange={handleChange}
+                                className=""
+                            />
+                            {formErrors.age && <Error error={formErrors.age} />}
+                        </div>
+                        <div className="flex-1">
+                            <Labels text="Gender" htmlFor="gender" />
+                            <Dropdown
+                                label=""
+                                name="gender"
+                                value={formData.gender}
+                                onChange={handleChange}
+                                options={["Male", "Female", "Other"]}
+                            />
+                            {formErrors.gender && (
+                                <Error error={formErrors.gender} />
+                            )}
+                        </div>
+                    </div> */}
 
-                    <Labels text="Password" htmlFor="password" />
-                    <br />
-                    <Inputs
-                        type="password"
-                        name="password"
-                        placeholder="Enter password"
-                        value={formData.password}
-                        onChange={handleChange}
-                        className=""
-                    />
-                    {formErrors.password && (
-                        <Error error={formErrors.password} />
-                    )}
-                    <br />
-                    <br />
+                    <div className="mb-6">
+                        <Labels text="Bio" htmlFor="bio" />
+                        <TextArea
+                            name="bio"
+                            value={formData.bio}
+                            onChange={handleChange}
+                            placeholder="Tell us a little about yourself"
+                        />
+                        {formErrors.bio && <Error error={formErrors.bio} />}
+                    </div>
 
                     <Labels text="Confirm Password" htmlFor="confirmPassword" />
                     <br />
@@ -106,32 +157,6 @@ function Register() {
                     {formErrors.confirmPassword && (
                         <Error error={formErrors.confirmPassword} />
                     )}
-                    <br />
-                    <br />
-                    <Labels text="Age" htmlFor="age" />
-                    <br />
-                    <Inputs
-                        type="number"
-                        name="age"
-                        placeholder="30"
-                        value={formData.age}
-                        onChange={handleChange}
-                        className=""
-                    />
-                    {formErrors.age && <Error error={formErrors.age} />}
-                    <br />
-                    <br />
-
-                    <Labels text="Gender" htmlFor="gender" />
-                    <br />
-                    <Dropdown
-                        label="Gender"
-                        name="gender"
-                        value={formData.gender}
-                        onChange={handleChange}
-                        options={["Male", "Female", "Other"]}
-                    />
-                    {formErrors.gender && <Error error={formErrors.gender} />}
                     <br />
                     <br />
 
@@ -211,9 +236,18 @@ function Register() {
                     {loading && <Loader />}
                     <Buttons content="Register" disabled={loading} />
                     {error && <Error error={error} />}
+                    <div className="flex items-center justify-center my-8">
+                        <div className="flex-grow border-t border-gray-300"></div>
+                        <span className="mx-4 text-xl font-semibold text-gray-600">
+                            OR
+                        </span>
+                        <div className="flex-grow border-t border-gray-300"></div>
+                    </div>
+                    <GoogleSignInButton onClick={handleGoogleSignUp} />
                 </form>
             </div>
-            <div className="w-xl mx-auto p-6 my-12 bg-[#fffff0] shadow-lg rounded-lg">
+
+            <div className="w-3/4 max-w-4xl mx-auto p-6 my-12 bg-[#fffff0] shadow-lg rounded-lg">
                 <p className="text-2xl text-center">
                     Already have an account?{" "}
                     <Link

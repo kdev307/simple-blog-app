@@ -7,10 +7,18 @@ import useLogin from "../../../hooks/useLogin";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 import { routes } from "../../../constants/routes";
+import GoogleSignInButton from "../../atoms/buttons/SignInWithGoogle";
 
 function Login() {
-    const { formData, loading, error, handleChange, handleSubmit, emailRef } =
-        useLogin();
+    const {
+        formData,
+        loading,
+        error,
+        handleChange,
+        handleSubmit,
+        handleGoogleLogin,
+        emailRef,
+    } = useLogin();
     return (
         <>
             <div className="w-xl mx-auto mt-30 p-6 bg-[#fffff0] shadow-lg rounded-lg">
@@ -28,7 +36,6 @@ function Login() {
                         placeholder="john.doe@example.com"
                         value={formData.email}
                         onChange={handleChange}
-                        className=""
                         ref={emailRef}
                     />
                     <br />
@@ -42,7 +49,6 @@ function Login() {
                         placeholder="Enter your password"
                         value={formData.password}
                         onChange={handleChange}
-                        className=""
                     />
                     <br />
                     <br />
@@ -50,6 +56,14 @@ function Login() {
                     {error && <Error error={error} />}
                     <Buttons content="Login" />
                 </form>
+                <div className="flex items-center justify-center my-8">
+                    <div className="flex-grow border-t border-gray-300"></div>
+                    <span className="mx-4 text-xl font-semibold text-gray-600">
+                        OR
+                    </span>
+                    <div className="flex-grow border-t border-gray-300"></div>
+                </div>
+                <GoogleSignInButton onClick={handleGoogleLogin} />
             </div>
             <div className="w-xl mx-auto p-6 my-12 bg-[#fffff0]  shadow-lg rounded-lg">
                 <p className="text-2xl text-center">

@@ -14,7 +14,10 @@ dist
 dist-ssr
 *.local
 .env
+<<<<<<< HEAD
 
+=======
+>>>>>>> firebase-authentication
 
 # Editor directories and files
 .vscode/*

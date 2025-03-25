@@ -8,7 +8,7 @@ interface InputProps {
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     onKeyDown?: (e: React.KeyboardEvent) => void;
     required?: boolean;
-    className: string;
+    className?: string;
 }
 
 const Inputs = React.forwardRef<HTMLInputElement, InputProps>(
