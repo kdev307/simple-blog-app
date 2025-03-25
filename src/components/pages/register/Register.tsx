@@ -8,7 +8,7 @@ import Buttons from "../../atoms/buttons/Buttons";
 import useRegister from "../../../hooks/useRegister";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
-import GoogleSignInButton from "../../atoms/buttons/SingInWithGoogle";
+import GoogleSignInButton from "../../atoms/buttons/SignInWithGoogle";
 
 function Register() {
     const {
@@ -16,6 +16,7 @@ function Register() {
         formErrors,
         handleChange,
         handleSubmit,
+        handleGoogleSignUp,
         loading,
         error,
         firstNameRef,
@@ -104,7 +105,7 @@ function Register() {
                         </div>
                     </div>
 
-                    <div className="flex space-x-6 mb-6">
+                    {/* <div className="flex space-x-6 mb-6">
                         <div className="flex-1">
                             <Labels text="Age" htmlFor="age" />
                             <Inputs
@@ -130,7 +131,7 @@ function Register() {
                                 <Error error={formErrors.gender} />
                             )}
                         </div>
-                    </div>
+                    </div> */}
 
                     <div className="mb-6">
                         <Labels text="Bio" htmlFor="bio" />
@@ -153,7 +154,7 @@ function Register() {
                         </span>
                         <div className="flex-grow border-t border-gray-300"></div>
                     </div>
-                    <GoogleSignInButton />
+                    <GoogleSignInButton onClick={handleGoogleSignUp} />
                 </form>
             </div>
 

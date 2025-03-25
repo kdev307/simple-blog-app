@@ -4,7 +4,11 @@ import useAuth from "./useAuth";
 // import API from "../utils/api";
 import { routes } from "../constants/routes";
 import { emailRegex } from "../constants/regex";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import {
+    // GoogleAuthProvider,
+    signInWithEmailAndPassword,
+    // signInWithPopup,
+} from "firebase/auth";
 import { auth } from "../firebase/firebase";
 
 interface LoginState {
@@ -26,7 +30,7 @@ const useLogin = () => {
         emailRef.current?.focus();
     }, []);
 
-    const { login } = useAuth();
+    const { login, loginWithGoogle } = useAuth();
     const navigate = useNavigate();
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -36,35 +40,6 @@ const useLogin = () => {
             [name]: value,
         }));
     };
-
-    // const validateUser = async (email: string, password: string) => {
-    //     if (!email || !password) {
-    //         return "Please fill in both fields.";
-    //     }
-
-    //     if (!emailRegex.test(email)) {
-    //         return "Please enter a valid email address.";
-    //     }
-
-    //     try {
-    //         setLoading(true);
-    //         const response = await API.get(
-    //             `/users?email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
-    //         );
-
-    //         const user = response.data[0];
-    //         if (!user) {
-    //             return "Invalid credentials.";
-    //         }
-
-    //         return user;
-    //     } catch (error) {
-    //         console.error("Error while checking user:", error);
-    //         return "Something went wrong. Please try again.";
-    //     } finally {
-    //         setLoading(false);
-    //     }
-    // };
 
     const validateUser = async (email: string, password: string) => {
         if (!email || !password) {
@@ -94,6 +69,19 @@ const useLogin = () => {
             } else {
                 return "Something went wrong. Please try again.";
             }
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleGoogleLogin = async () => {
+        try {
+            setLoading(true);
+            await loginWithGoogle();
+            navigate(routes.home);
+        } catch (error) {
+            console.error("Error during Google login:", error);
+            setError("Failed to log in with Google. Please try again.");
         } finally {
             setLoading(false);
         }
@@ -133,6 +121,7 @@ const useLogin = () => {
         error,
         handleChange,
         handleSubmit,
+        handleGoogleLogin,
         emailRef,
     };
 };

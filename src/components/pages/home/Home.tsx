@@ -54,7 +54,7 @@ function Home() {
                             content={`Username: ${user.username}`}
                             className="text-2xl"
                         />
-                        <Text
+                        {/* <Text
                             type="pre"
                             content={`Age: ${user.age}`}
                             className="text-2xl"
@@ -63,7 +63,7 @@ function Home() {
                             type="pre"
                             content={`Gender: ${user.gender}`}
                             className="text-2xl"
-                        />
+                        /> */}
                     </div>
                 </div>
 

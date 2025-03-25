@@ -3,6 +3,12 @@ import { useNavigate } from "react-router-dom";
 import { routes } from "../constants/routes";
 import API from "../utils/api";
 import { emailRegex, passwordRegex } from "../constants/regex";
+import {
+    GoogleAuthProvider,
+    onAuthStateChanged,
+    signInWithPopup,
+} from "firebase/auth";
+import { auth } from "../firebase/firebase";
 
 interface FormData {
     firstName: string;
@@ -10,9 +16,10 @@ interface FormData {
     email: string;
     password: string;
     confirmPassword: string;
-    age: string;
-    gender: string;
+    // age: string;
+    // gender: string;
     bio: string;
+    isExternalAuth: boolean;
 }
 
 interface FormErrors {
@@ -26,9 +33,10 @@ function useRegister() {
         email: "",
         password: "",
         confirmPassword: "",
-        age: "",
-        gender: "",
+        // age: "",
+        // gender: "",
         bio: "",
+        isExternalAuth: false,
     });
     const [formErrors, setFormErrors] = useState<FormErrors>({});
     const [loading, setLoading] = useState<boolean>(false);
@@ -38,6 +46,21 @@ function useRegister() {
 
     useEffect(() => {
         firstNameRef.current?.focus();
+
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const isGoogleUser = user.providerData.some(
+                    (provider) => provider.providerId === "google.com"
+                );
+                if (isGoogleUser) {
+                    setError(
+                        "You are logged in via Google. Please use Google login to access your account."
+                    );
+                    return;
+                }
+            }
+        });
+        return () => unsubscribe();
     }, []);
 
     const navigate = useNavigate();
@@ -84,15 +107,15 @@ function useRegister() {
             errors.confirmPassword = "Passwords do not match";
         }
 
-        if (!formData.age.trim()) {
-            errors.age = "Age is required";
-        } else if (isNaN(Number(formData.age)) || Number(formData.age) <= 0) {
-            errors.age = "Age must be a positive number";
-        }
+        // if (!formData.age.trim()) {
+        //     errors.age = "Age is required";
+        // } else if (isNaN(Number(formData.age)) || Number(formData.age) <= 0) {
+        //     errors.age = "Age must be a positive number";
+        // }
 
-        if (!formData.gender.trim()) {
-            errors.gender = "Gender is required";
-        }
+        // if (!formData.gender.trim()) {
+        //     errors.gender = "Gender is required";
+        // }
 
         if (!formData.bio.trim()) {
             errors.bio = "Bio is required";
@@ -100,6 +123,46 @@ function useRegister() {
 
         setFormErrors(errors);
         return Object.keys(errors).length === 0;
+    };
+
+    const handleGoogleSignUp = async () => {
+        const provider = new GoogleAuthProvider();
+        try {
+            setLoading(true);
+            const result = await signInWithPopup(auth, provider);
+            const user = result.user;
+
+            const registerData = {
+                firstName: user.displayName?.split(" ")[0] || "",
+                lastName: user.displayName?.split(" ")[1] || "",
+                email: user.email,
+                bio: "",
+                username: user.email,
+                profilePicture: user.photoURL || "https://i.pravatar.cc/1000/",
+                socialLinks: {
+                    twitter: "",
+                    facebook: "",
+                    instagram: "",
+                },
+                totalPosts: 0,
+                followers: 0,
+                following: 0,
+                subscriptionPlan: "Basic",
+                lastLogin: new Date().toISOString(),
+                isExternalAuth: true,
+            };
+
+            await API.post(routes.users, registerData);
+            alert("Google registration successful!");
+            navigate(routes.login);
+        } catch (error) {
+            console.error("Error during Google sign-up:", error);
+            alert(
+                "There was an error during Google registration. Please try again."
+            );
+        } finally {
+            setLoading(false);
+        }
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -112,14 +175,23 @@ function useRegister() {
         setLoading(true);
         setError(null);
 
+        const userExists = await checkIfUserExists(formData.email);
+        if (userExists) {
+            setError(
+                "You are logged in via Google. Please use Google login to access your account."
+            );
+            setLoading(false);
+            return;
+        }
+
         const registerData = {
             firstName: formData.firstName,
             lastName: formData.lastName,
             email: formData.email,
             password: formData.password,
             username: formData.email,
-            age: parseInt(formData.age),
-            gender: formData.gender,
+            // age: parseInt(formData.age),
+            // gender: formData.gender,
             bio: formData.bio,
             profilePicture: "https://i.pravatar.cc/1000/",
             socialLinks: {
@@ -132,18 +204,30 @@ function useRegister() {
             following: 0,
             subscriptionPlan: "Basic",
             lastLogin: new Date().toISOString(),
+            isExternalAuth: formData.isExternalAuth,
         };
 
         try {
             await API.post(routes.users, registerData);
             alert("Registration successful!");
             resetForm();
-            navigate(routes.login);
+            navigate(routes.home);
         } catch (error) {
             console.error("Error during registration:", error);
             alert("There was an error during registration. Please try again.");
         } finally {
             setLoading(false);
+        }
+    };
+
+    const checkIfUserExists = async (email: string) => {
+        try {
+            // Call your backend API to check if the user exists
+            const response = await API.get(`${routes.users}?email=${email}`);
+            return response.data.length > 0; // If response contains data, user exists
+        } catch (error) {
+            console.error("Error checking if user exists:", error);
+            return false; // Default to false if error occurs
         }
     };
 
@@ -154,9 +238,10 @@ function useRegister() {
             email: "",
             password: "",
             confirmPassword: "",
-            age: "",
-            gender: "",
+            // age: "",
+            // gender: "",
             bio: "",
+            isExternalAuth: false,
         });
         setFormErrors({});
     };
@@ -165,6 +250,7 @@ function useRegister() {
         formErrors,
         handleChange,
         handleSubmit,
+        handleGoogleSignUp,
         loading,
         error,
         firstNameRef,

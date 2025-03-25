@@ -7,11 +7,18 @@ import useLogin from "../../../hooks/useLogin";
 import Loader from "../../atoms/loader/Loader";
 import Error from "../../atoms/errors/Error";
 import { routes } from "../../../constants/routes";
-import GoogleSignInButton from "../../atoms/buttons/SingInWithGoogle";
+import GoogleSignInButton from "../../atoms/buttons/SignInWithGoogle";
 
 function Login() {
-    const { formData, loading, error, handleChange, handleSubmit, emailRef } =
-        useLogin();
+    const {
+        formData,
+        loading,
+        error,
+        handleChange,
+        handleSubmit,
+        handleGoogleLogin,
+        emailRef,
+    } = useLogin();
     return (
         <>
             <div className="w-xl mx-auto mt-30 p-6 bg-[#fffff0] shadow-lg rounded-lg">
@@ -56,7 +63,7 @@ function Login() {
                     </span>
                     <div className="flex-grow border-t border-gray-300"></div>
                 </div>
-                <GoogleSignInButton />
+                <GoogleSignInButton onClick={handleGoogleLogin} />
             </div>
             <div className="w-xl mx-auto p-6 my-12 bg-[#fffff0]  shadow-lg rounded-lg">
                 <p className="text-2xl text-center">

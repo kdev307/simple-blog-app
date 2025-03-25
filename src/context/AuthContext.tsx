@@ -43,8 +43,10 @@
 import { createContext, useEffect, useState } from "react";
 import { User } from "../types";
 import {
+    GoogleAuthProvider,
     onAuthStateChanged,
     signInWithEmailAndPassword,
+    signInWithPopup,
     signOut,
 } from "firebase/auth";
 import { auth } from "../firebase/firebase";
@@ -55,6 +57,7 @@ interface AuthContextProps {
     user: User | null;
     loading: boolean;
     login: (email: string, password: string) => Promise<void>;
+    loginWithGoogle: () => Promise<void>;
     logout: () => Promise<void>;
 }
 
@@ -106,6 +109,27 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
         }
     }
 
+    async function loginWithGoogle() {
+        const provider = new GoogleAuthProvider();
+        try {
+            setLoading(true);
+            const result = await signInWithPopup(auth, provider);
+            const user = result.user;
+
+            // No need to call `login` here with an empty password
+            // Firebase already has the user authenticated
+            setUser({
+                ...user,
+                lastLogin: user.metadata.lastSignInTime,
+            });
+        } catch (error) {
+            console.error("Error during Google login:", error);
+            throw new Error("Failed to log in with Google. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    }
+
     async function logout() {
         try {
             setLoading(true);
@@ -120,7 +144,9 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
     if (loading) return <Loader />;
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, logout }}>
+        <AuthContext.Provider
+            value={{ user, loading, login, loginWithGoogle, logout }}
+        >
             {children}
         </AuthContext.Provider>
     );

@@ -32,8 +32,8 @@ export interface User {
     firstName: string;
     lastName: string;
     username: string;
-    age: number;
-    gender: string;
+    // age: number;
+    // gender: string;
     bio: string;
     profilePicture: string;
     socialLinks: SocialLinks;
