@@ -1,14 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import useAuth from "./useAuth";
-// import API from "../utils/api";
+import useAuth from "./useAuth"; // Assuming this hook handles your login logic
 import { routes } from "../constants/routes";
 import { emailRegex } from "../constants/regex";
-import {
-    // GoogleAuthProvider,
-    signInWithEmailAndPassword,
-    // signInWithPopup,
-} from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase/firebase";
 
 interface LoginState {
@@ -26,12 +21,21 @@ const useLogin = () => {
 
     const emailRef = useRef<HTMLInputElement>(null);
 
-    useEffect(() => {
-        emailRef.current?.focus();
-    }, []);
-
     const { login, loginWithGoogle } = useAuth();
     const navigate = useNavigate();
+
+    useEffect(() => {
+        emailRef.current?.focus();
+
+        const unsubscribe = auth.onAuthStateChanged((user) => {
+            if (user) {
+                // Automatically navigate to home when the user is logged in
+                navigate(routes.home);
+            }
+        });
+
+        return () => unsubscribe(); // Clean up the subscription on unmount
+    }, [navigate]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -57,7 +61,6 @@ const useLogin = () => {
                 email,
                 password
             );
-
             return userCredential.user;
         } catch (error: any) {
             console.error("Error during login:", error);
@@ -78,7 +81,7 @@ const useLogin = () => {
         try {
             setLoading(true);
             await loginWithGoogle();
-            navigate(routes.home);
+            navigate(routes.home); // Trigger navigation after successful Google login
         } catch (error) {
             console.error("Error during Google login:", error);
             setError("Failed to log in with Google. Please try again.");
@@ -91,22 +94,14 @@ const useLogin = () => {
         e.preventDefault();
         setError(null);
 
-        // without firebase authentication
-        // const data = await validateUser(formData.email, formData.password);
-        // if (typeof data === "string") {
-        //     setError(data);
-        // } else {
-        //     login(data);
-        //     navigate(routes.home);
-        // }
-
-        // with firebase authentication
         const { email, password } = formData;
         const userValidation = await validateUser(email, password);
-        if (typeof userValidation === "string") setError(userValidation);
-        else {
+        if (typeof userValidation === "string") {
+            setError(userValidation);
+        } else {
             try {
                 await login(email, password);
+                // Ensure the redirection happens only after login is successful
                 navigate(routes.home);
             } catch (error) {
                 console.error("Error during login:", error);

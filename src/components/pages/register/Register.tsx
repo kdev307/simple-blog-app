@@ -2,7 +2,7 @@ import Headings from "../../atoms/headings/Headings";
 import Labels from "../../atoms/label/Labels";
 import Inputs from "../../atoms/input/Inputs";
 import { Link } from "react-router-dom";
-import Dropdown from "../../atoms/dropdown/Dropdown";
+// import Dropdown from "../../atoms/dropdown/Dropdown";
 import TextArea from "../../atoms/textarea/TextArea";
 import Buttons from "../../atoms/buttons/Buttons";
 import useRegister from "../../../hooks/useRegister";

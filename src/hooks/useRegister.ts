@@ -132,6 +132,15 @@ function useRegister() {
             const result = await signInWithPopup(auth, provider);
             const user = result.user;
 
+            const userExists = await checkIfUserExists(user.email);
+            if (userExists) {
+                setError(
+                    "This email is already registered. Please log in using Google."
+                );
+                setLoading(false);
+                return; // Stop further processing if the user already exists
+            }
+
             const registerData = {
                 firstName: user.displayName?.split(" ")[0] || "",
                 lastName: user.displayName?.split(" ")[1] || "",
@@ -153,8 +162,8 @@ function useRegister() {
             };
 
             await API.post(routes.users, registerData);
-            alert("Google registration successful!");
-            navigate(routes.login);
+            alert("Google authentication successful!");
+            navigate(routes.home);
         } catch (error) {
             console.error("Error during Google sign-up:", error);
             alert(
