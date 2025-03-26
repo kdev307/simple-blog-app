@@ -10,12 +10,85 @@ import ShimmerBlogs from "../../templates/ShimmerBlogs";
 
 function BlogList() {
     const [showBlogForm, setShowBlogForm] = useState<boolean>(false);
+    const [searchQuery, setSearchQuery] = useState("");
+    const [sortBy, setSortBy] = useState("alphabetical");
+    const [activeSort, setActiveSort] = useState("alphabetical");
+    const [sortOrder, setSortOrder] = useState("ascending");
 
     const { blogList: blogs, loading, error } = useFetchBlogs();
 
     const toggleBlogForm = () => {
         setShowBlogForm(!showBlogForm);
     };
+
+    const sortBlogs = (blogs: Blog[]) => {
+        let sortedBlogs = [...blogs];
+
+        if (sortBy === "alphabetical") {
+            sortedBlogs.sort((a, b) => {
+                const comparison = a.title.localeCompare(b.title);
+                return sortOrder === "ascending" ? comparison : -comparison;
+            });
+        } else if (sortBy === "author") {
+            sortedBlogs.sort((a, b) => {
+                const comparison = a.author.localeCompare(b.author);
+                return sortOrder === "ascending" ? comparison : -comparison;
+            });
+        } else if (sortBy === "datePublished") {
+            sortedBlogs.sort((a, b) => {
+                const comparison =
+                    new Date(a.datePublished).getTime() -
+                    new Date(b.datePublished).getTime();
+                return sortOrder === "ascending" ? comparison : -comparison;
+            });
+        }
+
+        return sortedBlogs;
+    };
+
+    const filteredAndSortedBlogs = sortBlogs(
+        blogs.filter((blog) => {
+            const query = searchQuery.toLowerCase();
+            return (
+                blog.title.toLowerCase().includes(query) ||
+                blog.author.toLowerCase().includes(query)
+            );
+        })
+    );
+
+    const sortButtons = [
+        {
+            sortName: "Title -- A to Z",
+            methodName: "alphabetical",
+            order: "ascending",
+        },
+        {
+            sortName: "Title - Z to A",
+            methodName: "alphabetical",
+            order: "descending",
+        },
+        {
+            sortName: "Author -- A to Z",
+            methodName: "author",
+            order: "ascending",
+        },
+        {
+            sortName: "Author -- Z to A",
+            methodName: "author",
+            order: "descending",
+        },
+        {
+            sortName: "Date Published -- Old to New",
+            methodName: "datePublished",
+            order: "ascending",
+        },
+        {
+            sortName: "Date Published -- New to Old",
+            methodName: "datePublished",
+            order: "descending",
+        },
+    ];
+
     return (
         <>
             <Headings
@@ -29,22 +102,68 @@ function BlogList() {
             ) : error ? (
                 <Error error={error} />
             ) : (
-                <div className="p-12 grid grid-cols-3 gap-12">
-                    {showBlogForm && (
-                        <div className="col-span-3">
-                            <Blogform
-                                toggleBlogForm={toggleBlogForm}
-                                // onSubmit={() => {}}
+                <div className="p-12">
+                    <div className=" flex items-start justify-start">
+                        <ul className="sort-btns flex justify-center items-center gap-4">
+                            {sortButtons.map((sortBtn, index) => (
+                                <li key={index}>
+                                    <button
+                                        className={`relative bg-transparent border-none p-2 cursor-pointer text-2xl
+                                        ${
+                                            activeSort === sortBtn.methodName &&
+                                            sortOrder === sortBtn.order
+                                                ? "text-[#5b4832] font-semibold"
+                                                : ""
+                                        } group w-[100%]`}
+                                        onClick={() => {
+                                            setActiveSort(sortBtn.methodName);
+                                            setSortOrder(sortBtn.order);
+                                            setSortBy(sortBtn.methodName);
+                                        }}
+                                    >
+                                        {sortBtn.sortName}
+                                        <span
+                                            className={`absolute left-0 right-0 bottom-[-0.2rem] h-[2px] bg-[#5b4832] 
+                                    ${
+                                        activeSort === sortBtn.methodName &&
+                                        sortOrder === sortBtn.order
+                                            ? "scale-x-100"
+                                            : "scale-x-0"
+                                    } group-hover:scale-x-100
+                                    transition-transform duration-300`}
+                                        ></span>
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                        <input
+                            type="text"
+                            placeholder="Search blogs..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            className="search-bar w-[30vw]  p-2 px-6 text-2xl border-2 border-[#5b4832] text-[#5b4832] bg-[#eee] rounded-lg shadow-md transition-all duration-1000 ease-in-out transform translate-x-[65%] sm_desk:translate-x-0 focus:border-[#5b4832] focus:outline-none focus:text-[#5b4832]"
+                        />
+                    </div>
+                    <div className="p-12 grid grid-cols-3 gap-12">
+                        {showBlogForm && (
+                            <div className="col-span-3">
+                                <Blogform
+                                    toggleBlogForm={toggleBlogForm}
+                                    // onSubmit={() => {}}
+                                />
+                            </div>
+                        )}
+
+                        {filteredAndSortedBlogs.map((blog: Blog) => (
+                            <BlogCard key={blog.id} blog={blog} />
+                        ))}
+
+                        <div className="flex flex-col items-center justify-center gap-8 border-2 p-12 rounded-lg border-[#8b6f4e]">
+                            <Buttons
+                                content="Add Blog"
+                                onClick={toggleBlogForm}
                             />
                         </div>
-                    )}
-
-                    {blogs.map((blog: Blog) => (
-                        <BlogCard key={blog.id} blog={blog} />
-                    ))}
-
-                    <div className="flex flex-col items-center justify-center gap-8 border-2 p-12 rounded-lg border-[#8b6f4e]">
-                        <Buttons content="Add Blog" onClick={toggleBlogForm} />
                     </div>
                 </div>
             )}
