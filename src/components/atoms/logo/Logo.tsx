@@ -7,7 +7,7 @@ function Logo() {
         <Link to={routes.home}>
             <Headings
                 type="h1"
-                content="Company Logo"
+                content="Blog App"
                 classname="font-bold text-5xl m-4 p-4 text-[#d67e3e]"
             />
         </Link>

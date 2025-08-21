@@ -30,7 +30,7 @@ function AppRoutes() {
                     path={routes.home}
                     element={
                         <AuthRoutes isPrivate={true}>
-                            <Layout className="min-h-[70rem]">
+                            <Layout className="min-h-[78rem]">
                                 <Home />
                             </Layout>
                         </AuthRoutes>
@@ -40,7 +40,7 @@ function AppRoutes() {
                     path={routes.login}
                     element={
                         <AuthRoutes isPrivate={false}>
-                            <Layout className="min-h-[62.4rem]">
+                            <Layout className="min-h-[68.1rem]">
                                 <Login />
                             </Layout>
                         </AuthRoutes>
