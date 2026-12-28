@@ -7,7 +7,7 @@ import { routes } from "../../../constants/routes";
 function Header() {
     const { user, logout } = useAuth();
     return (
-        <div className="px-6 py-3 flex items-center justify-between shadow-lg shadow-[#d1a6a1]">
+        <header className="sticky top-0 z-40 px-6 py-3 flex items-center justify-between bg-[#f9f3e9] shadow-lg shadow-[#d1a6a1]">
             <Logo />
             {user && (
                 <ul className=" px-4 flex items-center justify-center gap-24 text-3xl font-medium">
@@ -26,7 +26,7 @@ function Header() {
                 
                 {user && <Buttons content="Log Out" onClick={logout} />}
             </div>
-        </div>
+        </header>
     );
 }
 
