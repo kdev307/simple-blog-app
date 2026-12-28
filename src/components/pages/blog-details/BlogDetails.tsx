@@ -1,7 +1,11 @@
-import { Link, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import Headings from "../../atoms/headings/Headings";
 import Text from "../../atoms/text/Text";
 import Buttons from "../../atoms/buttons/Buttons";
+import Blogform from "../../organisms/blog-form/Blogform";
+import useBlogCRUD from "../../../hooks/useBlogCRUD";
+import { routes } from "../../../constants/routes";
 import useAuth from "../../../hooks/useAuth";
 import useFetchBlogDetails from "../../../hooks/useFetchBlogDetails";
 import Error from "../../atoms/errors/Error";
@@ -12,6 +16,18 @@ function BlogDetails() {
     const { blog, loading, error } = useFetchBlogDetails(id || "");
 
     const { user } = useAuth();
+    const navigate = useNavigate();
+    const [isEditing, setIsEditing] = useState<boolean>(false);
+    const { handleDelete } = useBlogCRUD({
+        toggleBlogForm: () => {},
+        editingBlog: null,
+    });
+
+    const handleDeleteClick = async () => {
+        if (await handleDelete(id || "")) {
+            navigate(routes.blogs);
+        }
+    };
 
     if (loading) {
         return <ShimmerBlogDetails />;
@@ -33,8 +49,14 @@ function BlogDetails() {
                 </Link>
                 {user && user.id === blog.userId && (
                     <div className="self-end flex items-center justify-center gap-8">
-                        <Buttons content="Edit" />
-                        <Buttons content="Delete" />
+                        <Buttons
+                            content="Edit"
+                            onClick={() => setIsEditing(true)}
+                        />
+                        <Buttons
+                            content="Delete"
+                            onClick={handleDeleteClick}
+                        />
                     </div>
                 )}
             </div>
@@ -104,6 +126,12 @@ function BlogDetails() {
                     </div>
                 ))}
             </div>
+            {isEditing && (
+                <Blogform
+                    toggleBlogForm={() => setIsEditing(false)}
+                    editingBlog={blog}
+                />
+            )}
         </div>
     );
 }

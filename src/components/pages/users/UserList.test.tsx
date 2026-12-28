@@ -2,9 +2,18 @@ import { render, screen } from "@testing-library/react";
 import UserList from "./UserList";
 import { beforeEach, describe, expect, jest, test } from "@jest/globals";
 import useFetchUsers from "../../../hooks/useFetchUsers";
+import useAuth from "../../../hooks/useAuth";
+import { MemoryRouter } from "react-router-dom";
 import { User } from "../../../types";
 
-jest.mock("../../../hooks/useFetchUsers");
+jest.mock("../../../hooks/useAuth", () => ({
+    __esModule: true,
+    default: jest.fn(),
+}));
+jest.mock("../../../hooks/useFetchUsers", () => ({
+    __esModule: true,
+    default: jest.fn(),
+}));
 
 const mockUsers: User[] = [
     {
@@ -14,8 +23,6 @@ const mockUsers: User[] = [
         firstName: "Ethan",
         lastName: "Hunt",
         username: "ethan.hunt",
-        age: 30,
-        gender: "Male",
         bio: "This is Ethan's bio",
         profilePicture: "https://i.pravatar.cc/1000",
         socialLinks: {
@@ -36,8 +43,6 @@ const mockUsers: User[] = [
         firstName: "Ilsa",
         lastName: "Faust",
         username: "ilsa.faust",
-        age: 28,
-        gender: "Female",
         bio: "This is Ilsa's bio",
         profilePicture: "https://i.pravatar.cc/1000",
         socialLinks: {
@@ -55,6 +60,7 @@ const mockUsers: User[] = [
 
 describe("User List", () => {
     beforeEach(() => {
+        (useAuth as jest.Mock).mockReturnValue({ user: { id: "me" } });
         (useFetchUsers as jest.Mock).mockReturnValue({
             userList: mockUsers,
             loading: false,
@@ -63,15 +69,15 @@ describe("User List", () => {
     });
 
     test("renders heading", () => {
-        render(<UserList />);
+        render(<UserList />, { wrapper: MemoryRouter });
         expect(
             screen.getByRole("heading", { name: "Fellow Bloggers" })
         ).toMatchObject({ textContent: "Fellow Bloggers" });
     });
 
     test("renders a list of bloggers", async () => {
-        render(<UserList />);
-        const users = await screen.findAllByRole("listitem");
+        render(<UserList />, { wrapper: MemoryRouter });
+        const users = await screen.findAllByRole("heading", { level: 3 });
         expect(users).toHaveLength(mockUsers.length);
     });
 });

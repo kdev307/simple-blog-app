@@ -34,7 +34,6 @@ function useBlogSubmit({ editingBlog, toggleBlogForm }: UseBlogFormProps) {
     if (!user) {
         throw new Error("User not found");
     }
-    const currentDate = new Date().toISOString();
     const navigate = useNavigate();
 
     const dispatch = useDispatch<AppDispatch>();
@@ -90,29 +89,26 @@ function useBlogSubmit({ editingBlog, toggleBlogForm }: UseBlogFormProps) {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        const blogData = {
-            userId: user.id,
-            title: formData.title,
-            author: user.firstName + " " + user.lastName,
-            datePublished: currentDate,
-            category: formData.category,
-            content: formData.content,
-            tags: formData.tags,
-            comments: [],
-            likes: 0,
-        };
-
         try {
             if (editingBlog) {
-                dispatch(
+                await dispatch(
                     editBlog({
                         id: editingBlog.id || "",
-                        blog: { ...blogData, id: editingBlog.id },
+                        blog: { ...editingBlog, ...formData },
                     })
-                );
+                ).unwrap();
                 alert("Blog updated successfully!");
             } else {
-                dispatch(addBlog(blogData)).unwrap();
+                await dispatch(
+                    addBlog({
+                        ...formData,
+                        userId: user.id,
+                        author: user.firstName + " " + user.lastName,
+                        datePublished: new Date().toISOString(),
+                        comments: [],
+                        likes: 0,
+                    })
+                ).unwrap();
                 alert("Blog added successfully!");
             }
             navigate(routes.blogs);
@@ -126,11 +122,13 @@ function useBlogSubmit({ editingBlog, toggleBlogForm }: UseBlogFormProps) {
 
     const handleDelete = async (id: string) => {
         try {
-            await dispatch(deleteBlog(id));
+            await dispatch(deleteBlog(id)).unwrap();
             alert("Blog deleted successfully!");
+            return true;
         } catch (error) {
             console.error("Error while deleting blog:", error);
             alert("Failed to delete blog. Please try again.");
+            return false;
         }
     };
 

@@ -40,9 +40,10 @@
 // export { AuthProvider, AuthContext };
 
 // with firebase authentication
-import { createContext, useEffect, useState } from "react";
+import { createContext, useCallback, useEffect, useRef, useState } from "react";
 import { User } from "../types";
 import {
+    User as FirebaseUser,
     GoogleAuthProvider,
     onAuthStateChanged,
     signInWithEmailAndPassword,
@@ -59,6 +60,7 @@ interface AuthContextProps {
     login: (email: string, password: string) => Promise<void>;
     loginWithGoogle: () => Promise<void>;
     logout: () => Promise<void>;
+    refreshUser: () => Promise<User | null>;
 }
 
 const AuthContext = createContext<AuthContextProps | undefined>(undefined);
@@ -67,67 +69,71 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
 
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-            if (firebaseUser) {
-                try {
-                    const response = await API.get(
-                        `/users?email=${firebaseUser.email}`
-                    );
-                    const dbUser = response.data[0];
+    const latestRequest = useRef(0);
 
+    // Loads the profile that belongs to a Firebase user. Only the most recent
+    // request updates the state, so a slow, older lookup cannot overwrite it.
+    const loadProfile = useCallback(
+        async (firebaseUser: FirebaseUser | null): Promise<User | null> => {
+            const request = ++latestRequest.current;
+            let profile: User | null = null;
+            try {
+                if (firebaseUser?.email) {
+                    const response = await API.get<User[]>("/users", {
+                        params: { email: firebaseUser.email },
+                    });
+                    const dbUser = response.data[0];
                     if (dbUser) {
-                        setUser({
+                        profile = {
                             ...dbUser,
                             lastLogin:
                                 firebaseUser.metadata.lastSignInTime ||
                                 dbUser.lastLogin,
-                        });
-                    } else {
-                        console.error("User not found in the database.");
-                        setUser(null);
+                        };
                     }
-                } catch (error) {
-                    console.error("Error fetching user data:", error);
-                    setUser(null);
                 }
-            } else setUser(null);
+                return profile;
+            } finally {
+                if (request === latestRequest.current) setUser(profile);
+            }
+        },
+        []
+    );
+
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+            try {
+                await loadProfile(firebaseUser);
+            } catch (error) {
+                console.error("Error fetching user data:", error);
+            }
             setLoading(false);
         });
         return () => unsubscribe();
-    }, []);
+    }, [loadProfile]);
 
-    async function login(email: string, password: string) {
-        try {
-            setLoading(true);
-            await signInWithEmailAndPassword(auth, email, password);
-        } catch (error) {
-            console.error("Error during login:", error);
-            throw error;
-        } finally {
-            setLoading(false);
+    const refreshUser = () => loadProfile(auth.currentUser);
+
+    async function requireProfile(firebaseUser: FirebaseUser) {
+        const profile = await loadProfile(firebaseUser);
+        if (!profile) {
+            await signOut(auth);
+            throw new Error("No account found. Please register first.");
         }
     }
 
-    async function loginWithGoogle() {
-        const provider = new GoogleAuthProvider();
-        try {
-            setLoading(true);
-            const result = await signInWithPopup(auth, provider);
-            const user = result.user;
+    async function login(email: string, password: string) {
+        const { user } = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+        await requireProfile(user);
+    }
 
-            // No need to call `login` here with an empty password
-            // Firebase already has the user authenticated
-            setUser({
-                ...user,
-                lastLogin: user.metadata.lastSignInTime,
-            });
-        } catch (error) {
-            console.error("Error during Google login:", error);
-            throw new Error("Failed to log in with Google. Please try again.");
-        } finally {
-            setLoading(false);
-        }
+    async function loginWithGoogle() {
+        const { user } = await signInWithPopup(auth, new GoogleAuthProvider());
+        await requireProfile(user);
     }
 
     async function logout() {
@@ -145,7 +151,14 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
 
     return (
         <AuthContext.Provider
-            value={{ user, loading, login, loginWithGoogle, logout }}
+            value={{
+                user,
+                loading,
+                login,
+                loginWithGoogle,
+                logout,
+                refreshUser,
+            }}
         >
             {children}
         </AuthContext.Provider>

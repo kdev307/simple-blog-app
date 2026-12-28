@@ -4,10 +4,11 @@
         "module": "esnext",
         "moduleResolution": "node",
         "jsx": "react-jsx",
+        "noEmit": true,
         "strict": true,
         "esModuleInterop": true,
         "skipLibCheck": true,
-        "types": ["jest", "@testing-library/jest-dom"]
+        "types": ["node", "jest", "@testing-library/jest-dom", "cypress"]
     },
     "include": ["src/**/*", "src/**/*.ts", "src/**/*.tsx"],
     "exclude": ["node_modules", "dist"]

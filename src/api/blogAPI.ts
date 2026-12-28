@@ -1,5 +1,5 @@
 import { routes } from "../constants/routes";
-import { Blog } from "../types";
+import { Blog, NewBlog } from "../types";
 import API from "../utils/api";
 
 export const fetchBlogsList = async (): Promise<Blog[]> => {
@@ -12,7 +12,7 @@ export const fetchBlogDetails = async (id: string): Promise<Blog> => {
     return response.data;
 };
 
-export const createBlog = async (blog: Blog): Promise<Blog> => {
+export const createBlog = async (blog: NewBlog): Promise<Blog> => {
     const response = await API.post(routes.blogs, blog);
     return response.data;
 };

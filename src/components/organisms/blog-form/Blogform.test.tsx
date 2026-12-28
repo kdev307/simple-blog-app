@@ -5,7 +5,10 @@ import useBlogSubmit from "../../../hooks/useBlogCRUD";
 import { expect, jest, describe, test, beforeEach } from "@jest/globals";
 
 // Mock the hook
-jest.mock("../../../hooks/useBlogCRUD");
+jest.mock("../../../hooks/useBlogCRUD", () => ({
+    __esModule: true,
+    default: jest.fn(),
+}));
 
 const mockBlog: Blog = {
     id: "blog1",
@@ -33,7 +36,7 @@ describe("Blogform Component", () => {
 
     test("renders blog form with initial data", () => {
         render(<Blogform toggleBlogForm={() => {}} editingBlog={mockBlog} />);
-        const titleInput = screen.getByDisplayValue(/Test Blog/i);
+        const titleInput = screen.getByDisplayValue("Test Blog");
         const contentInput = screen.getByDisplayValue(
             /This is a test blog content/i
         );

@@ -3,7 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { routes } from "../constants/routes";
 import API from "../utils/api";
 import { emailRegex, passwordRegex } from "../constants/regex";
+import useAuth from "./useAuth";
+import { getAuthErrorMessage } from "../utils/authErrors";
 import {
+    createUserWithEmailAndPassword,
+    deleteUser,
     GoogleAuthProvider,
     onAuthStateChanged,
     signInWithPopup,
@@ -72,6 +76,7 @@ function useRegister() {
     }, []);
 
     const navigate = useNavigate();
+    const { refreshUser } = useAuth();
 
     const handleChange = (
         e: React.ChangeEvent<
@@ -105,10 +110,10 @@ function useRegister() {
         if (!formData.password) {
             errors.password = "Password is required";
         } else if (formData.password.length < 8) {
-            return "Password must be at least 8 characters long.";
-        }
-        if (!passwordRegex.test(formData.password)) {
-            return "Password must contain at least one uppercase letter, one number, and one special character.";
+            errors.password = "Password must be at least 8 characters long.";
+        } else if (!passwordRegex.test(formData.password)) {
+            errors.password =
+                "Password must contain at least one uppercase letter, one number, and one special character.";
         }
 
         if (formData.password !== formData.confirmPassword) {
@@ -139,6 +144,9 @@ function useRegister() {
             setLoading(true);
             const result = await signInWithPopup(auth, provider);
             const user = result.user;
+            if (!user.email) {
+                throw new Error("Your Google account has no email address.");
+            }
 
             const userExists = await checkIfUserExists(user.email);
             if (userExists) {
@@ -170,6 +178,7 @@ function useRegister() {
             };
 
             await API.post(routes.users, registerData);
+            await refreshUser();
             alert("Google authentication successful!");
             navigate(routes.home);
         } catch (error) {
@@ -195,7 +204,7 @@ function useRegister() {
         const userExists = await checkIfUserExists(formData.email);
         if (userExists) {
             setError(
-                "You are logged in via Google. Please use Google login to access your account."
+                "This email is already registered. Please log in instead."
             );
             setLoading(false);
             return;
@@ -205,7 +214,6 @@ function useRegister() {
             firstName: formData.firstName,
             lastName: formData.lastName,
             email: formData.email,
-            password: formData.password,
             username: formData.username,
             // age: parseInt(formData.age),
             // gender: formData.gender,
@@ -225,13 +233,33 @@ function useRegister() {
         };
 
         try {
-            await API.post(routes.users, registerData);
+            const { user } = await createUserWithEmailAndPassword(
+                auth,
+                formData.email,
+                formData.password
+            );
+            try {
+                await API.post(routes.users, registerData);
+            } catch (error) {
+                // Without a profile the account is unusable, so undo it
+                await deleteUser(user);
+                throw new Error(
+                    "Could not save your profile. Please try again.",
+                    { cause: error }
+                );
+            }
+            await refreshUser();
             alert("Registration successful!");
             resetForm();
             navigate(routes.home);
         } catch (error) {
             console.error("Error during registration:", error);
-            alert("There was an error during registration. Please try again.");
+            setError(
+                getAuthErrorMessage(
+                    error,
+                    "There was an error during registration. Please try again."
+                )
+            );
         } finally {
             setLoading(false);
         }
@@ -240,7 +268,7 @@ function useRegister() {
     const checkIfUserExists = async (email: string) => {
         try {
             // Call your backend API to check if the user exists
-            const response = await API.get(`${routes.users}?email=${email}`);
+            const response = await API.get(routes.users, { params: { email } });
             return response.data.length > 0; // If response contains data, user exists
         } catch (error) {
             console.error("Error checking if user exists:", error);

@@ -17,7 +17,7 @@ export interface Blog {
     likes: number;
 }
 
-// export type NewBlog = Omit<Blog, "id">;
+export type NewBlog = Omit<Blog, "id">;
 
 export interface SocialLinks {
     twitter: string;
@@ -28,7 +28,7 @@ export interface SocialLinks {
 export interface User {
     id: string;
     email: string;
-    password: string;
+    password?: string;
     firstName: string;
     lastName: string;
     username: string;

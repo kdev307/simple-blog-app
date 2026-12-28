@@ -7,8 +7,14 @@ import { MemoryRouter } from "react-router-dom";
 import { jest, describe, test, beforeEach, expect } from "@jest/globals";
 
 // Mock the hooks
-jest.mock("../../../hooks/useAuth");
-jest.mock("../../../hooks/useFetchUserBlogs");
+jest.mock("../../../hooks/useAuth", () => ({
+    __esModule: true,
+    default: jest.fn(),
+}));
+jest.mock("../../../hooks/useFetchUserBlogs", () => ({
+    __esModule: true,
+    default: jest.fn(),
+}));
 
 const mockUser: User = {
     id: "user1",
@@ -17,8 +23,6 @@ const mockUser: User = {
     firstName: "John",
     lastName: "Doe",
     username: "johndoe",
-    age: 30,
-    gender: "Male",
     bio: "This is John's bio",
     profilePicture: "https://i.pravatar.cc/1000",
     socialLinks: {

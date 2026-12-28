@@ -767,23 +767,6 @@
             ],
             "comments": [],
             "likes": 0
-        },
-        {
-            "id": "3713",
-            "userId": "09ae",
-            "title": "Firebase Test",
-            "author": "Dev Kumar",
-            "datePublished": "2025-03-25T09:32:13.605Z",
-            "category": "Testing",
-            "content": "Testing few things after integrating firebase. Stuffs related to firebase login where the provider is Google.",
-            "tags": [
-                "FIrebase",
-                "Test",
-                "Demo",
-                "check"
-            ],
-            "comments": [],
-            "likes": 0
         }
     ]
 }

@@ -1,6 +1,9 @@
 function ShimmerUserDetails() {
     return (
-        <div className="p-10 flex items-center justify-center animate-pulse">
+        <div
+            className="p-10 flex items-center justify-center animate-pulse"
+            data-testid="shimmer-loading"
+        >
             <div className="px-12 py-8 w-full">
                 <div className="h-8 bg-[#dcd4ca] rounded w-1/4 mb-4"></div>
                 <div className="flex items-center justify-start gap-12 p-4">

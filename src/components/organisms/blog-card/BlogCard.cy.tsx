@@ -10,8 +10,6 @@ const mockUser: User = {
     firstName: "Mock",
     lastName: "User",
     username: "mockuser",
-    age: 999,
-    gender: "Male",
     bio: "Mock User Bio",
     profilePicture: "https://i.pravatar.cc/1000/u=433867",
     email: "mockuser@example.com",
@@ -47,7 +45,14 @@ describe("<BlogCard />", () => {
         cy.mount(
             <Provider store={store}>
                 <AuthProvider>
-                    <AuthContext.Provider value={{ user: mockUser }}>
+                    <AuthContext.Provider value={{
+                            user: mockUser,
+                            loading: false,
+                            login: async () => {},
+                            loginWithGoogle: async () => {},
+                            logout: async () => {},
+                            refreshUser: async () => mockUser,
+                        }}>
                         <MemoryRouter>
                             <BlogCard blog={mockBlog} />
                         </MemoryRouter>
