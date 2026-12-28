@@ -1,4 +1,3 @@
-import React from "react";
 import Logo from "./Logo";
 import { MemoryRouter } from "react-router-dom";
 
@@ -10,5 +9,6 @@ describe("<Logo />", () => {
                 <Logo />
             </MemoryRouter>
         );
+        cy.contains("h1", "Blog App");
     });
 });

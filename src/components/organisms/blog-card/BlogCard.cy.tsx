@@ -1,6 +1,6 @@
 import BlogCard from "./BlogCard";
 import { MemoryRouter } from "react-router-dom";
-import { AuthContext, AuthProvider } from "../../../context/AuthContext";
+import { AuthContext } from "../../../context/AuthContext";
 import { Provider } from "react-redux";
 import { store } from "../../../redux/app/store";
 import { Blog, User } from "../../../types";
@@ -44,21 +44,24 @@ describe("<BlogCard />", () => {
         // see: https://on.cypress.io/mounting-react
         cy.mount(
             <Provider store={store}>
-                <AuthProvider>
-                    <AuthContext.Provider value={{
-                            user: mockUser,
-                            loading: false,
-                            login: async () => {},
-                            loginWithGoogle: async () => {},
-                            logout: async () => {},
-                            refreshUser: async () => mockUser,
-                        }}>
-                        <MemoryRouter>
-                            <BlogCard blog={mockBlog} />
-                        </MemoryRouter>
-                    </AuthContext.Provider>
-                </AuthProvider>
-            </Provider>
+                <AuthContext.Provider
+                    value={{
+                        user: mockUser,
+                        loading: false,
+                        login: async () => {},
+                        loginWithGoogle: async () => {},
+                        logout: async () => {},
+                        refreshUser: async () => mockUser,
+                    }}
+                >
+                    <MemoryRouter>
+                        <BlogCard blog={mockBlog} />
+                    </MemoryRouter>
+                </AuthContext.Provider>
+            </Provider>,
         );
+        cy.contains("h3", mockBlog.title);
+        cy.contains("button", "Edit");
+        cy.contains("button", "Delete");
     });
 });
