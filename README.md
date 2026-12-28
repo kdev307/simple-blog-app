@@ -71,35 +71,25 @@ You need Node.js, npm and a Firebase project with the **Email/Password** and **G
    npm install
    ```
 
-2. Create a `.env` file in the project root with your Firebase web app config:
-
-   ```env
-   VITE_APP_API_KEY=
-   VITE_APP_AUTH_DOMAIN=
-   VITE_APP_PROJECT_ID=
-   VITE_APP_STORAGE_BUCKET=
-   VITE_APP_MESSAGING_SENDER_ID=
-   VITE_APP_APP_ID=
-   ```
-
-3. Start the mock API on port 5000:
+2. Copy the example env file, then fill in `.env` with your Firebase web app config (**Project settings → General → Your apps** in the Firebase console):
 
    ```bash
-   npm run server
+   cp .env.example .env
    ```
 
-4. In a second terminal, start the app, then open the URL Vite prints:
+3. Start the mock API (port 5000) and the app together, then open the URL Vite prints:
 
    ```bash
-   npm run dev
+   npm start
    ```
 
-> **Note:** The registration form saves the profile to `json-server` only. To log in with email and password, the same email must also exist as a user in your Firebase project. "Continue with Google" on the Register page handles both.
+   To run them separately, use `npm run server` and `npm run dev` in two terminals.
 
 ## Scripts
 
 | Command | Description |
 | --- | --- |
+| `npm start` | Start the mock API and the Vite dev server together |
 | `npm run dev` | Start the Vite dev server |
 | `npm run server` | Start the mock API from `src/database/db.json` |
 | `npm run build` | Type-check and build for production |
