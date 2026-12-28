@@ -9,8 +9,10 @@
         "build": "tsc -b && vite build",
         "lint": "eslint .",
         "preview": "vite preview",
-        "server": "json-server --watch ./src/database/db.json --port 5000",
-        "test": "jest"
+        "preserver": "node scripts/init-db.js",
+        "server": "json-server db.local.json --port 5000",
+        "test": "jest",
+        "test:components": "cypress run --component"
     },
     "dependencies": {
         "@reduxjs/toolkit": "^2.6.0",

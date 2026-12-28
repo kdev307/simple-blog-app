@@ -8,7 +8,7 @@ A blogging app where users can sign in, publish and manage their own blogs, and 
 - **Registration**: profile form with validation for required fields, email format, password strength and password confirmation.
 - **Personal home page**: your profile, bio, social links, stats, last login and your own blogs.
 - **Blogs**: browse all blogs as cards with tags, category, author, likes and comment count.
-- **Search and sort**: search blogs by title or author, and sort by title, author or publish date in either direction.
+- **Search, filter and sort**: search blogs by title or author, filter by category and tag, and sort by title, author or publish date in either direction.
 - **Create, edit and delete**: add blogs from a modal form with a tag input; edit and delete controls on blog cards appear only on your own blogs.
 - **Blog details**: full article with its tags and comments.
 - **Fellow bloggers**: browse other users and open their profiles to see their stats and blogs.
@@ -86,17 +86,20 @@ You need Node.js, npm and a Firebase project with the **Email/Password** and **G
 
    To run them separately, use `npm run server` and `npm run dev` in two terminals.
 
+The first run copies the sample data from `src/database/db.json` to `db.local.json`, which Git ignores. Delete `db.local.json` to reset your data.
+
 ## Scripts
 
 | Command | Description |
 | --- | --- |
 | `npm start` | Start the mock API and the Vite dev server together |
 | `npm run dev` | Start the Vite dev server |
-| `npm run server` | Start the mock API from `src/database/db.json` |
+| `npm run server` | Start the mock API from `db.local.json` |
 | `npm run build` | Type-check and build for production |
 | `npm run preview` | Preview the production build |
 | `npm run lint` | Run ESLint |
 | `npm test` | Run the Jest tests |
+| `npm run test:components` | Run the Cypress component tests |
 
 ## Project structure
 

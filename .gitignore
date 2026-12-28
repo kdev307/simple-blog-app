@@ -9,11 +9,14 @@ lerna-debug.log*
 
 node_modules
 coverage
-cypress
+cypress/downloads
+cypress/screenshots
+cypress/videos
 dist
 dist-ssr
 *.local
 .env
+db.local.json
 
 # Editor directories and files
 .vscode
