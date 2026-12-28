@@ -17,15 +17,21 @@ jest.mock("../../organisms/blog-card/BlogCard", () => ({
     default: ({ blog }: { blog: Blog }) => <h3>{blog.title}</h3>,
 }));
 
-const makeBlog = (title: string, author: string, date: string): Blog => ({
+const makeBlog = (
+    title: string,
+    author: string,
+    date: string,
+    category: string,
+    tags: string[],
+): Blog => ({
     id: title,
     userId: "user1",
     title,
     author,
     datePublished: date,
-    category: "Test",
+    category,
     content: "content",
-    tags: [],
+    tags,
     comments: [],
     likes: 0,
 });
@@ -38,13 +44,22 @@ const search = (value: string) =>
         target: { value },
     });
 
-describe("BlogList search and sort", () => {
+const choose = (label: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
+describe("BlogList search, sort and filter", () => {
     beforeEach(() => {
         (useFetchBlogs as jest.Mock).mockReturnValue({
             blogList: [
-                makeBlog("Banana", "Zoe", "2025-01-01T00:00:00Z"),
-                makeBlog("Cherry", "Adam", "2025-03-01T00:00:00Z"),
-                makeBlog("Apple", "Mia", "2025-02-01T00:00:00Z"),
+                makeBlog("Banana", "Zoe", "2025-01-01T00:00:00Z", "Food", [
+                    "yellow",
+                ]),
+                makeBlog("Cherry", "Adam", "2025-03-01T00:00:00Z", "Travel", [
+                    "red",
+                ]),
+                makeBlog("Apple", "Mia", "2025-02-01T00:00:00Z", "Food", [
+                    "red",
+                ]),
             ],
             loading: false,
             error: "",
@@ -74,9 +89,26 @@ describe("BlogList search and sort", () => {
         expect(titles()).toEqual(["Cherry"]);
     });
 
+    test("filters by category and tag together", () => {
+        choose("Category", "Food");
+        expect(titles()).toEqual(["Apple", "Banana"]);
+        choose("Tag", "red");
+        expect(titles()).toEqual(["Apple"]);
+        choose("Category", "");
+        expect(titles()).toEqual(["Apple", "Cherry"]);
+    });
+
+    test("combines filters with search", () => {
+        choose("Tag", "red");
+        search("cherry");
+        expect(titles()).toEqual(["Cherry"]);
+    });
+
     test("shows a message when nothing matches", () => {
         search("nothing");
         expect(titles()).toEqual([]);
-        expect(screen.getByText("No blogs match your search.")).toBeTruthy();
+        expect(
+            screen.getByText("No blogs match your search or filters."),
+        ).toBeTruthy();
     });
 });

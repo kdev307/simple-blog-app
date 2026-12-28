@@ -5,17 +5,30 @@ import BlogCard from "../../organisms/blog-card/BlogCard";
 import Headings from "../../atoms/headings/Headings";
 import { Blog } from "../../../types";
 import useFetchBlogs from "../../../hooks/useFetchBlogs";
+import Dropdown from "../../atoms/dropdown/Dropdown";
 import Error from "../../atoms/errors/Error";
 import ShimmerBlogs from "../../templates/ShimmerBlogs";
+
+const uniqueSorted = (values: string[]) =>
+    [...new Set(values)].sort((a, b) => a.localeCompare(b));
 
 function BlogList() {
     const [showBlogForm, setShowBlogForm] = useState<boolean>(false);
     const [searchQuery, setSearchQuery] = useState("");
+    const [category, setCategory] = useState("");
+    const [tag, setTag] = useState("");
     const [sortBy, setSortBy] = useState("alphabetical");
     const [activeSort, setActiveSort] = useState("alphabetical");
     const [sortOrder, setSortOrder] = useState("ascending");
 
     const { blogList: blogs, loading, error } = useFetchBlogs();
+
+    const categories = uniqueSorted(blogs.map((blog) => blog.category));
+    const tags = uniqueSorted(blogs.flatMap((blog) => blog.tags));
+
+    // Ignore a filter whose last matching blog was edited or deleted
+    const activeCategory = categories.includes(category) ? category : "";
+    const activeTag = tags.includes(tag) ? tag : "";
 
     const toggleBlogForm = () => {
         setShowBlogForm(!showBlogForm);
@@ -50,10 +63,12 @@ function BlogList() {
         blogs.filter((blog) => {
             const query = searchQuery.trim().toLowerCase();
             return (
-                blog.title.toLowerCase().includes(query) ||
-                blog.author.toLowerCase().includes(query)
+                (blog.title.toLowerCase().includes(query) ||
+                    blog.author.toLowerCase().includes(query)) &&
+                (!activeCategory || blog.category === activeCategory) &&
+                (!activeTag || blog.tags.includes(activeTag))
             );
-        })
+        }),
     );
 
     const sortButtons = [
@@ -145,6 +160,24 @@ function BlogList() {
                             className="search-bar w-[30vw] p-2 px-6 text-2xl border-2 border-[#5b4832] text-[#5b4832] bg-[#eee] rounded-lg shadow-md focus:border-[#5b4832] focus:outline-none focus:text-[#5b4832]"
                         />
                     </div>
+                    <div className="flex flex-wrap gap-6 px-12 pt-8">
+                        <Dropdown
+                            label="Category"
+                            name="category-filter"
+                            placeholder="All categories"
+                            value={activeCategory}
+                            onChange={(e) => setCategory(e.target.value)}
+                            options={categories}
+                        />
+                        <Dropdown
+                            label="Tag"
+                            name="tag-filter"
+                            placeholder="All tags"
+                            value={activeTag}
+                            onChange={(e) => setTag(e.target.value)}
+                            options={tags}
+                        />
+                    </div>
                     <div className="p-12 grid grid-cols-3 gap-12">
                         {showBlogForm && (
                             <div className="col-span-3">
@@ -159,10 +192,10 @@ function BlogList() {
                             <BlogCard key={blog.id} blog={blog} />
                         ))}
 
-                        {searchQuery.trim() &&
+                        {blogs.length > 0 &&
                             filteredAndSortedBlogs.length === 0 && (
                                 <p className="col-span-3 text-2xl text-center text-[#333]">
-                                    No blogs match your search.
+                                    No blogs match your search or filters.
                                 </p>
                             )}
 
