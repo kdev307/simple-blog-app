@@ -22,7 +22,7 @@ function BlogList() {
     };
 
     const sortBlogs = (blogs: Blog[]) => {
-        let sortedBlogs = [...blogs];
+        const sortedBlogs = [...blogs];
 
         if (sortBy === "alphabetical") {
             sortedBlogs.sort((a, b) => {
@@ -48,7 +48,7 @@ function BlogList() {
 
     const filteredAndSortedBlogs = sortBlogs(
         blogs.filter((blog) => {
-            const query = searchQuery.toLowerCase();
+            const query = searchQuery.trim().toLowerCase();
             return (
                 blog.title.toLowerCase().includes(query) ||
                 blog.author.toLowerCase().includes(query)
@@ -63,7 +63,7 @@ function BlogList() {
             order: "ascending",
         },
         {
-            sortName: "Title - Z to A",
+            sortName: "Title -- Z to A",
             methodName: "alphabetical",
             order: "descending",
         },
@@ -103,8 +103,8 @@ function BlogList() {
                 <Error error={error} />
             ) : (
                 <div className="p-12">
-                    <div className=" flex items-start justify-start">
-                        <ul className="sort-btns flex justify-center items-center gap-4">
+                    <div className="flex flex-wrap items-center justify-between gap-6 px-12">
+                        <ul className="sort-btns flex flex-wrap items-center gap-4">
                             {sortButtons.map((sortBtn, index) => (
                                 <li key={index}>
                                     <button
@@ -137,11 +137,12 @@ function BlogList() {
                             ))}
                         </ul>
                         <input
-                            type="text"
+                            type="search"
+                            aria-label="Search blogs by title or author"
                             placeholder="Search blogs..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="search-bar w-[30vw]  p-2 px-6 text-2xl border-2 border-[#5b4832] text-[#5b4832] bg-[#eee] rounded-lg shadow-md transition-all duration-1000 ease-in-out transform translate-x-[65%] sm_desk:translate-x-0 focus:border-[#5b4832] focus:outline-none focus:text-[#5b4832]"
+                            className="search-bar w-[30vw] p-2 px-6 text-2xl border-2 border-[#5b4832] text-[#5b4832] bg-[#eee] rounded-lg shadow-md focus:border-[#5b4832] focus:outline-none focus:text-[#5b4832]"
                         />
                     </div>
                     <div className="p-12 grid grid-cols-3 gap-12">
@@ -157,6 +158,13 @@ function BlogList() {
                         {filteredAndSortedBlogs.map((blog: Blog) => (
                             <BlogCard key={blog.id} blog={blog} />
                         ))}
+
+                        {searchQuery.trim() &&
+                            filteredAndSortedBlogs.length === 0 && (
+                                <p className="col-span-3 text-2xl text-center text-[#333]">
+                                    No blogs match your search.
+                                </p>
+                            )}
 
                         <div className="flex flex-col items-center justify-center gap-8 border-2 p-12 rounded-lg border-[#8b6f4e]">
                             <Buttons

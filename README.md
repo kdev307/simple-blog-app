@@ -8,6 +8,7 @@ A blogging app where users can sign in, publish and manage their own blogs, and 
 - **Registration**: profile form with validation for required fields, email format, password strength and password confirmation.
 - **Personal home page**: your profile, bio, social links, stats, last login and your own blogs.
 - **Blogs**: browse all blogs as cards with tags, category, author, likes and comment count.
+- **Search and sort**: search blogs by title or author, and sort by title, author or publish date in either direction.
 - **Create, edit and delete**: add blogs from a modal form with a tag input; edit and delete controls on blog cards appear only on your own blogs.
 - **Blog details**: full article with its tags and comments.
 - **Fellow bloggers**: browse other users and open their profiles to see their stats and blogs.
